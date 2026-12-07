@@ -1,0 +1,1398 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>千禧电子博物馆 · 电子产品 | 一席</title>
+<meta name="description" content="从 5 岁到现在，逐年走过我用过的电子产品。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23C7CFD8'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%237FE3E0'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Michroma&family=Noto+Sans+SC:wght@400;500;700&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Michroma&family=Noto+Sans+SC:wght@400;500;700&display=swap"></noscript>
+<style>
+/* ============================================================
+   千禧电子博物馆 / MILLENNIUM DEVICE MUSEUM
+   银白珠光 + 千禧彩色果冻玻璃 · 单一视觉主角：360° 环形银穹
+   ============================================================ */
+:root{
+  --pearl:#EDF1F4;
+  --alu:#C7CFD8;
+  --shade:#8E9AA8;
+  --ink:#1B2630;
+  --ink-soft:#4E6172;
+  --ink-faint:#7A8B9A;
+  --aqua:#7FE3E0;
+  --lilac:#C9A8FF;
+  --pink:#FF9EC4;
+  --glass-edge:rgba(255,255,255,.88);
+  --font-display:"Michroma","HarmonyOS Sans SC","PingFang SC",sans-serif;
+  --font-cn:"Noto Sans SC","HarmonyOS Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  --ease:cubic-bezier(.22,.81,.25,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{min-height:100%}
+body{
+  font-family:var(--font-cn);
+  color:var(--ink);
+  background:
+    radial-gradient(120vmax 80vmax at 12% -10%, rgba(127,227,224,.20), transparent 58%),
+    radial-gradient(110vmax 80vmax at 95% 10%, rgba(201,168,255,.18), transparent 60%),
+    linear-gradient(165deg,#F7FAFC 0%,#E8EEF3 45%,#DCE4EC 100%);
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:90;
+  background-image:radial-gradient(rgba(255,255,255,.55) .5px,transparent .5px);
+  background-size:4px 4px;opacity:.22;mix-blend-mode:screen;
+}
+button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid #2FA9A6;outline-offset:3px;border-radius:6px}
+
+/* ---------- 通用玻璃配方 ---------- */
+.mm-glass{
+  position:relative;
+  background:
+    linear-gradient(150deg,rgba(255,255,255,.66),rgba(255,255,255,.20) 52%,rgba(255,255,255,.40)),
+    linear-gradient(150deg,rgba(127,227,224,.15),rgba(201,168,255,.13));
+  border:1px solid var(--glass-edge);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.95),
+    inset 0 -1px 0 rgba(255,255,255,.30),
+    0 18px 48px rgba(58,79,100,.15);
+  backdrop-filter:blur(18px) saturate(1.35);
+  -webkit-backdrop-filter:blur(18px) saturate(1.35);
+}
+.mm-glass--sheen::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.62) 48%,transparent 66%);
+  transform:translateX(-120%);transition:transform .75s var(--ease);
+}
+.mm-glass--sheen:hover::after{transform:translateX(120%)}
+
+/* ---------- 页面骨架 ---------- */
+.mm-shell{
+  width:min(1680px,100%);margin:0 auto;padding:22px clamp(18px,3.2vw,54px) 26px;
+  display:flex;flex-direction:column;gap:18px;min-height:100vh;height:100vh;overflow:hidden;
+}
+/* 矮屏 / 移动端：恢复整页滚动，改由档案栏内部限高滚动 */
+@media (max-height:820px){
+  .mm-shell{height:auto;overflow:visible}
+  .mm-exhibit{grid-template-rows:auto}
+  .mm-dossier-body{max-height:58vh}
+}
+.mm-topbar{
+  display:flex;align-items:center;justify-content:space-between;gap:20px;
+  padding:0 8px;min-height:56px;
+  animation:mm-rise .8s var(--ease) both;
+}
+.mm-brand{display:flex;align-items:center;gap:14px}
+.mm-medal{
+  width:38px;height:38px;border-radius:50%;flex:none;
+  background:linear-gradient(135deg,#FFFFFF 0%,#94A2B2 42%,#F1F6FA 68%,#7A8898 100%);
+  border:1px solid rgba(255,255,255,.9);
+  box-shadow:0 4px 14px rgba(58,79,100,.25),inset 0 1px 2px rgba(255,255,255,.9);
+  display:grid;place-items:center;
+}
+.mm-medal i{
+  width:16px;height:16px;border-radius:50%;display:block;
+  background:var(--aqua);border:2px solid rgba(255,255,255,.92);
+  box-shadow:inset 0 0 6px rgba(30,110,120,.5),0 0 10px rgba(127,227,224,.7);
+}
+.mm-brand-text{display:flex;flex-direction:column;gap:3px}
+.mm-brand-cn{font-size:21px;font-weight:700;letter-spacing:.06em;line-height:1.2}
+.mm-brand-en{font-family:var(--font-display);font-size:8px;letter-spacing:.14em;color:var(--shade)}
+.mm-topright{display:flex;align-items:center;gap:14px}
+.mm-count{font-size:11px;color:var(--ink-faint);letter-spacing:.08em}
+.mm-btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:9px 17px;border-radius:20px;font-size:12px;letter-spacing:.04em;
+  transition:transform .25s var(--ease),box-shadow .25s var(--ease);
+}
+.mm-btn:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(58,79,100,.20)}
+.mm-btn--tour[aria-pressed="true"]{
+  background:linear-gradient(150deg,rgba(127,227,224,.62),rgba(201,168,255,.48));
+  color:#153F45;font-weight:700;
+}
+.mm-btn-dot{width:7px;height:7px;border-radius:50%;background:var(--aqua);box-shadow:0 0 8px var(--aqua)}
+
+/* ---------- 主展区 ---------- */
+.mm-exhibit{
+  display:grid;grid-template-columns:minmax(0,1fr) 360px;grid-template-rows:minmax(0,1fr);gap:20px;
+  flex:1;min-height:0;
+}
+.mm-panorama{
+  position:relative;overflow:hidden;border-radius:28px;min-height:520px;
+  background:linear-gradient(180deg,#FBFDFF 0%,#E9F0F6 43%,#B9C7D6 51.6%,#DFE8EF 57%,#F3F7FA 100%);
+  border:1px solid rgba(255,255,255,.9);
+  box-shadow:0 26px 70px rgba(58,79,100,.17),inset 0 1px 0 rgba(255,255,255,.95);
+  touch-action:pan-y;cursor:grab;
+  animation:mm-rise .9s .08s var(--ease) both;
+}
+.mm-panorama.is-dragging{cursor:grabbing}
+.mm-horizon{
+  position:absolute;left:0;right:0;top:51.6%;height:2px;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.95) 20%,#FFFFFF 50%,rgba(255,255,255,.95) 80%,transparent);
+  box-shadow:0 0 26px 5px rgba(127,227,224,.42);
+}
+.mm-floor{
+  position:absolute;left:-50%;width:200%;top:51.6%;height:78%;
+  background-image:
+    repeating-linear-gradient(90deg,rgba(96,124,146,.34) 0 1px,transparent 1px 86px),
+    repeating-linear-gradient(0deg,rgba(96,124,146,.26) 0 1px,transparent 1px 58px);
+  transform:perspective(460px) rotateX(67deg);transform-origin:top center;
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 18%,transparent 88%);
+  mask-image:linear-gradient(to bottom,transparent 0%,#000 18%,transparent 88%);
+  opacity:1;
+}
+.mm-blob{position:absolute;border-radius:50%;filter:blur(64px);pointer-events:none;mix-blend-mode:normal}
+.mm-blob--a{width:38%;aspect-ratio:1;left:-8%;top:8%;opacity:.52;
+  background:conic-gradient(from 20deg,rgba(127,227,224,.8),rgba(201,168,255,.7),rgba(255,158,196,.6),rgba(127,227,224,.8));
+  animation:mm-drift 22s ease-in-out infinite alternate}
+.mm-blob--b{width:34%;aspect-ratio:1;right:-6%;top:22%;opacity:.48;
+  background:conic-gradient(from 140deg,rgba(201,168,255,.8),rgba(127,227,224,.65),rgba(255,214,158,.6),rgba(201,168,255,.8));
+  animation:mm-drift 27s ease-in-out infinite alternate-reverse}
+.mm-flare{
+  position:absolute;left:18%;right:18%;top:26%;height:12px;border-radius:10px;pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.9) 48%,transparent);
+  filter:blur(12px);opacity:.75;
+  transform:translate(calc(var(--px,0) * -12px),calc(var(--py,0) * 10px));
+  transition:transform .35s ease;
+}
+.mm-sun{
+  position:absolute;left:50%;top:20%;width:min(34vw,420px);aspect-ratio:1;
+  transform:translateX(-50%) translate(calc(var(--px,0) * 16px),calc(var(--py,0) * 12px));
+  transition:transform .35s ease;
+  border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(222,244,250,.85) 0%,rgba(198,230,244,.36) 34%,transparent 70%);
+  filter:blur(10px);opacity:.75;
+}
+
+/* 环形舱 */
+.mm-ring{position:absolute;inset:0;pointer-events:none}
+.mm-pod{
+  position:absolute;left:0;top:0;width:112px;height:158px;border-radius:28px;
+  transform:translate(-50%,-50%);transform-origin:center center;
+  pointer-events:auto;overflow:hidden;
+  border:1.5px solid rgba(255,255,255,.86);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -2px 8px rgba(255,255,255,.28),0 16px 34px rgba(58,79,100,.18);
+  backdrop-filter:blur(10px) saturate(1.4);-webkit-backdrop-filter:blur(10px) saturate(1.4);
+  transition:left .82s var(--ease),top .82s var(--ease),opacity .82s var(--ease),filter .82s var(--ease),scale .82s var(--ease),box-shadow .3s ease;
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:12px;padding:18px 12px;
+  font-size:12px;letter-spacing:.08em;color:var(--ink);
+}
+.mm-pod::before{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(155deg,rgba(255,255,255,.72),rgba(255,255,255,.05) 48%,rgba(255,255,255,.34));
+}
+.mm-pod-year{position:relative;font-family:var(--font-display);font-size:12px;z-index:1}
+.mm-pod-ghost{
+  position:relative;z-index:1;width:58px;height:88px;border-radius:15px;
+  background:linear-gradient(160deg,rgba(255,255,255,.9),rgba(255,255,255,.16));
+  border:1px solid rgba(255,255,255,.9);
+  box-shadow:inset 0 1px 3px rgba(255,255,255,.9),0 8px 18px rgba(58,79,100,.16);
+}
+.mm-pod:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 0 0 3px rgba(255,255,255,.7),0 20px 40px rgba(58,79,100,.24)}
+.mm-pod[aria-current="true"]{opacity:0!important;pointer-events:none}
+
+/* 中央展柜 */
+.mm-case{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:min(430px,46%);padding:22px;border-radius:34px;z-index:60;
+  display:flex;flex-direction:column;align-items:center;gap:12px;
+  background:
+    linear-gradient(155deg,rgba(255,255,255,.72),rgba(255,255,255,.24) 52%,rgba(255,255,255,.46)),
+    linear-gradient(155deg,rgba(127,227,224,.22),rgba(201,168,255,.20));
+  border:2px solid rgba(255,255,255,.92);
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.98),0 26px 64px rgba(58,79,100,.24),0 0 44px rgba(127,227,224,.28);
+  backdrop-filter:blur(22px) saturate(1.4);-webkit-backdrop-filter:blur(22px) saturate(1.4);
+  animation:mm-case-in 1s .3s var(--ease) both;
+}
+.mm-case::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(112deg,transparent 28%,rgba(255,255,255,.55) 46%,transparent 62%);
+  transform:translateX(-130%);
+}
+.mm-case.is-switching::after{animation:mm-sweep .72s var(--ease)}
+.mm-case-year{font-family:var(--font-display);font-size:11px;color:var(--ink-soft);letter-spacing:.16em}
+.mm-case-image{
+  position:relative;width:100%;aspect-ratio:4/3;border-radius:22px;overflow:hidden;
+  background:linear-gradient(160deg,#DDE9F0,#B9CDDC);
+  border:1px solid rgba(255,255,255,.9);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9);
+}
+.mm-case-image img{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .35s ease,filter .7s ease}
+.mm-case-image::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.30),transparent 32%,rgba(255,255,255,.16));
+}
+.mm-image-tag{
+  position:absolute;left:10px;bottom:10px;z-index:2;
+  padding:5px 10px;border-radius:12px;font-size:10px;letter-spacing:.04em;
+  background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.9);color:var(--ink-soft);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+}
+.mm-case-name{font-size:20px;font-weight:700;letter-spacing:.02em;text-align:center;line-height:1.35}
+.mm-case-sub{font-size:11px;color:var(--ink-soft);text-align:center}
+.mm-case.is-switching .mm-case-image img,
+.mm-case.is-switching .mm-case-name,
+.mm-case.is-switching .mm-case-sub,
+.mm-case.is-switching .mm-case-year{opacity:.15;transition:opacity .18s ease}
+
+/* 全景内文字 */
+.mm-stage-year{
+  position:absolute;left:34px;top:26px;z-index:5;font-family:var(--font-display);
+  font-size:clamp(38px,4.4vw,66px);line-height:1;letter-spacing:.02em;pointer-events:none;
+  background:linear-gradient(180deg,#65768A 0%,#C2CED9 20%,#4F5F70 44%,#DCE6EF 58%,#41505F 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  text-shadow:0 2px 10px rgba(255,255,255,.35);
+}
+.mm-stage-hint{
+  position:absolute;left:36px;top:calc(26px + clamp(38px,4.4vw,66px) + 12px);z-index:5;
+  max-width:210px;font-size:11px;line-height:1.8;color:var(--ink-soft);pointer-events:none;
+}
+.mm-stage-axis{
+  position:absolute;right:26px;bottom:22px;z-index:5;font-family:var(--font-display);
+  font-size:9px;letter-spacing:.12em;color:rgba(60,85,105,.55);pointer-events:none;
+}
+
+/* ---------- 档案栏 ---------- */
+.mm-dossier{
+  border-radius:28px;padding:18px 22px;display:flex;flex-direction:column;gap:9px;min-height:0;
+  overflow:hidden;min-width:0;
+  animation:mm-rise .9s .16s var(--ease) both;
+}
+.mm-dossier-head{display:flex;flex-direction:column;gap:4px}
+.mm-dossier-title{font-size:19px;font-weight:700;letter-spacing:.06em}
+.mm-dossier-index{font-family:var(--font-display);font-size:8px;letter-spacing:.14em;color:var(--ink-faint)}
+.mm-device-name{font-size:17px;font-weight:700;line-height:1.4}
+.mm-device-plate{font-family:var(--font-display);font-size:8px;letter-spacing:.08em;color:var(--ink-faint);line-height:1.7}
+.mm-tabs{display:flex;gap:6px;flex-wrap:wrap}
+.mm-tab{
+  flex:1 1 auto;min-width:62px;padding:8px 10px;border-radius:14px;font-size:12px;
+  border:1px solid rgba(255,255,255,.7);background:rgba(255,255,255,.30);
+  color:var(--ink-soft);transition:background .28s ease,color .28s ease,transform .2s var(--ease);
+}
+.mm-tab:hover{transform:translateY(-2px)}
+.mm-tab[aria-selected="true"]{
+  background:linear-gradient(150deg,rgba(127,227,224,.68),rgba(201,168,255,.42));
+  color:#123F46;font-weight:700;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 6px 16px rgba(58,79,100,.14);
+}
+.mm-panel{
+  display:none;border-radius:18px;padding:16px 17px;min-height:196px;
+  background:rgba(255,255,255,.34);border:1px solid rgba(255,255,255,.72);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.85);
+}
+.mm-dossier-body{
+  flex:0 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;
+  padding-right:4px;margin-right:-4px;scrollbar-width:thin;
+  scrollbar-color:rgba(142,154,168,.45) transparent;
+}
+.mm-dossier-body.is-more{
+  -webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 22px),transparent 100%);
+  mask-image:linear-gradient(to bottom,#000 calc(100% - 22px),transparent 100%);
+}
+.mm-dossier-body::-webkit-scrollbar{width:4px}
+.mm-dossier-body::-webkit-scrollbar-thumb{background:rgba(142,154,168,.4);border-radius:2px}
+.mm-dossier-body::-webkit-scrollbar-track{background:transparent}
+.mm-panel.is-active{display:block;opacity:1;animation:mm-panel-in .38s var(--ease)}
+.mm-panel{opacity:0}
+.mm-spec{display:grid;grid-template-columns:auto 1fr;gap:7px 20px;font-size:12px;line-height:1.5}
+.mm-spec dt{color:var(--ink-faint)}
+.mm-spec dd{color:var(--ink);font-weight:500;overflow-wrap:anywhere}
+.mm-note{
+  margin-top:14px;padding-top:13px;border-top:1px solid rgba(255,255,255,.85);
+  font-size:12px;line-height:1.9;color:var(--ink-soft);
+}
+.mm-note p{margin:0}
+.mm-note p + p{margin-top:9px}
+.mm-note p:first-child{color:var(--ink);font-weight:500}
+.mm-gallery-img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;display:block;border:1px solid rgba(255,255,255,.9)}
+.mm-gallery-cap{margin-top:12px;font-size:11px;line-height:1.8;color:var(--ink-soft)}
+.mm-price-label{font-size:11px;color:var(--ink-faint)}
+.mm-price-value{
+  display:block;margin:8px 0 12px;font-family:var(--font-display);
+  font-size:clamp(26px,2.6vw,34px);color:#5C2740;letter-spacing:.01em;
+}
+.mm-price-note{font-size:11px;line-height:1.8;color:var(--ink-soft)}
+.mm-price-box{
+  margin-top:13px;border-radius:16px;padding:12px 15px;
+  background:linear-gradient(150deg,rgba(255,158,196,.28),rgba(255,255,255,.30));
+  border:1px solid rgba(255,255,255,.85);
+}
+.mm-params-source{
+  margin-top:14px;padding-top:11px;border-top:1px solid rgba(255,255,255,.85);
+  font-size:10px;line-height:1.7;color:var(--ink-faint);
+}
+.mm-next{
+  width:100%;text-align:left;
+  border-radius:14px;padding:10px 14px;display:flex;flex-direction:row;align-items:center;
+  justify-content:space-between;gap:10px;margin-top:auto;flex:none;
+  background:linear-gradient(150deg,rgba(255,255,255,.38),rgba(127,227,224,.14) 55%,rgba(201,168,255,.16));
+  border:1px solid rgba(255,255,255,.82);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9);
+  transition:transform .22s var(--ease),box-shadow .22s var(--ease),background .22s var(--ease),border-color .22s var(--ease);
+}
+.mm-next:hover{
+  transform:translateY(-2px);border-color:rgba(127,227,224,.85);
+  background:linear-gradient(150deg,rgba(255,255,255,.56),rgba(127,227,224,.26) 55%,rgba(201,168,255,.24));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 12px 26px rgba(58,79,100,.18);
+}
+.mm-next:active{transform:translateY(0)}
+.mm-next-label{font-size:10px;color:var(--ink-faint);white-space:nowrap}
+.mm-next-right{display:flex;align-items:center;gap:7px;min-width:0}
+.mm-next-name{font-size:12px;font-weight:700;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mm-next-arrow{flex:none;font-size:17px;line-height:1;color:#2FA9A6;transition:transform .22s var(--ease)}
+.mm-next:hover .mm-next-arrow{transform:translateX(3px)}
+
+
+/* ---------- 时间轴 ---------- */
+.mm-timeline{
+  display:grid;grid-template-columns:150px minmax(0,1fr) 132px;gap:24px;align-items:center;
+  padding:16px 22px;border-radius:24px;
+  animation:mm-rise .9s .24s var(--ease) both;
+}
+.mm-time-label{display:flex;flex-direction:column;gap:4px}
+.mm-time-title{font-size:13px;font-weight:700}
+.mm-time-sub,.mm-time-keys{font-size:10px;color:var(--ink-faint);line-height:1.5}
+.mm-scrub{display:flex;flex-direction:column;gap:7px;min-width:0}
+.mm-range{
+  -webkit-appearance:none;appearance:none;width:100%;height:12px;border-radius:8px;margin:0;
+  background:linear-gradient(90deg,var(--aqua) 0%,var(--lilac) var(--progress,0%),rgba(255,255,255,.85) var(--progress,0%),rgba(160,175,190,.55) 100%);
+  border:1px solid rgba(255,255,255,.9);
+  box-shadow:inset 0 1px 3px rgba(58,79,100,.22),0 1px 0 rgba(255,255,255,.9);
+  cursor:pointer;
+}
+.mm-range::-webkit-slider-thumb{
+  -webkit-appearance:none;width:26px;height:26px;border-radius:50%;
+  background:linear-gradient(140deg,#FFFFFF,#97A6B5 46%,#E9F1F6 64%,#78879A);
+  border:2px solid rgba(255,255,255,.98);
+  box-shadow:0 3px 12px rgba(58,79,100,.32),0 0 16px rgba(127,227,224,.75),inset 0 1px 2px rgba(255,255,255,.9);
+  cursor:grab;
+}
+.mm-range::-moz-range-thumb{
+  width:26px;height:26px;border-radius:50%;
+  background:linear-gradient(140deg,#FFFFFF,#97A6B5 46%,#E9F1F6 64%,#78879A);
+  border:2px solid rgba(255,255,255,.98);
+  box-shadow:0 3px 12px rgba(58,79,100,.32),0 0 16px rgba(127,227,224,.75);cursor:grab;
+}
+.mm-ticks{display:flex;justify-content:space-between;align-items:flex-end;height:12px;padding:0 2px}
+.mm-tick{
+  width:1px;height:7px;background:rgba(120,140,160,.42);border:0;padding:0;
+  transition:height .25s ease,background .25s ease;
+}
+.mm-tick.is-past{background:rgba(47,169,166,.72);height:9px}
+.mm-tick.is-current{height:12px;width:2px;background:#2FA9A6;box-shadow:0 0 8px #2FA9A6}
+.mm-yearmarks{position:relative;height:13px;font-family:var(--font-display);font-size:8.5px;color:var(--ink-faint);letter-spacing:.04em}
+.mm-yearmarks span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}
+.mm-yearmarks span:first-child{transform:none}
+.mm-yearmarks span:last-child{transform:translateX(-100%)}
+.mm-yearmarks span.is-now{color:#2F7E7C;font-weight:700}
+.mm-odo{
+  border-radius:18px;padding:11px 14px;text-align:center;
+  display:flex;flex-direction:column;gap:2px;
+}
+.mm-odo-year{
+  font-family:var(--font-display);font-size:25px;color:#20394A;line-height:1.2;
+  display:block;transition:transform .3s var(--ease),opacity .3s ease;
+}
+.mm-odo-year.is-rolling{transform:translateY(-7px) scale(.94);opacity:.35}
+.mm-odo-age{font-size:10px;color:var(--ink-faint)}
+.mm-source-note{
+  grid-column:1/-1;font-size:10px;color:var(--ink-faint);text-align:center;
+  padding-top:4px;border-top:1px solid rgba(255,255,255,.7);line-height:1.6;
+}
+
+/* ---------- 动效 ---------- */
+@keyframes mm-rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes mm-case-in{from{opacity:0;transform:translate(-50%,-46%) scale(.94)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+@keyframes mm-panel-in{from{transform:translateY(9px)}to{transform:none}}
+@keyframes mm-sweep{from{transform:translateX(-130%)}to{transform:translateX(130%)}}
+@keyframes mm-drift{from{transform:translate(0,0) rotate(0deg)}to{transform:translate(7%,9%) rotate(28deg)}}
+
+/* ---------- 响应式 ---------- */
+@media (max-width:1180px){
+  .mm-exhibit{grid-template-columns:minmax(0,1fr) 320px}
+  .mm-dossier{padding:18px}
+  .mm-case{width:min(400px,56%)}
+}
+@media (max-width:920px){
+  /* 窄屏改为单列自然文档流：取消桌面端的一屏锁定与单行网格，避免展厅/档案/时间轴互相压盖 */
+  .mm-shell{height:auto;min-height:100vh;overflow:visible}
+  .mm-exhibit{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;grid-auto-rows:auto;flex:none}
+  .mm-panorama{min-height:480px}
+  .mm-dossier{min-height:0;height:auto;align-self:start;overflow:visible}
+  .mm-dossier-body{max-height:none;overflow:visible}
+  .mm-panel{min-height:0}
+  .mm-timeline{grid-template-columns:1fr 118px;gap:14px}
+  .mm-time-label{grid-column:1/-1;flex-direction:row;align-items:baseline;gap:10px}
+  .mm-time-keys{display:none}
+  .mm-stage-year{font-size:44px}
+  .mm-stage-hint{top:88px}
+}
+@media (max-width:620px){
+  .mm-shell{padding:14px 12px 18px;gap:12px}
+  .mm-topbar{flex-wrap:wrap;gap:10px}
+  .mm-brand-cn{font-size:17px}
+  .mm-count{display:none}
+  .mm-panorama{min-height:420px;border-radius:20px}
+  .mm-case{width:min(300px,76%);padding:15px;gap:8px;border-radius:24px}
+  .mm-case-name{font-size:16px}
+  .mm-case-sub{font-size:10px}
+  .mm-pod{width:82px;height:120px;border-radius:20px;padding:12px 8px;gap:8px}
+  .mm-pod-ghost{width:36px;height:56px;border-radius:10px}
+  .mm-pod-year{font-size:9px}
+  .mm-stage-year{left:20px;top:18px;font-size:36px}
+  .mm-stage-hint{display:none}
+  .mm-stage-axis{display:none}
+  .mm-dossier{border-radius:20px;padding:16px}
+  .mm-tabs{display:grid;grid-template-columns:repeat(2,1fr)}
+  .mm-timeline{grid-template-columns:minmax(0,1fr);padding:14px 16px}
+  .mm-odo{grid-column:1/-1;flex-direction:row;justify-content:center;align-items:baseline;gap:12px}
+  .mm-yearmarks{font-size:8px}
+  .mm-yearmarks span{display:none}
+  .mm-yearmarks span.is-key{display:block}
+  .mm-yearlist-item{font-size:11px;padding:6px 9px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+
+/* ---------- 全息剪影 / 官方图 ---------- */
+.mm-sil,.mm-gallery-sil{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:4% 6%}
+.mm-sil svg,.mm-gallery-sil svg{width:100%;height:100%;display:block}
+.mm-case-image img{display:none}
+.mm-case-image.has-photo img{display:block;object-fit:contain;padding:2% 3%}
+.mm-case-image.has-photo{background:linear-gradient(160deg,#FFFFFF,#F2F7FA)}
+.mm-case-image.has-photo .mm-sil{display:none}
+.mm-case-image.has-photo::after{opacity:.5}
+
+/* ---------- 本年索引 ---------- */
+.mm-yearlist{display:flex;flex-direction:column;gap:6px;flex:none}
+.mm-yearlist[hidden]{display:none}
+.mm-yearlist-title{font-size:11px;color:var(--ink-faint);letter-spacing:.04em}
+.mm-yearlist-items{display:flex;flex-direction:column;gap:4px}
+.mm-yearlist-item{
+  display:flex;align-items:center;gap:8px;width:100%;text-align:left;appearance:none;cursor:pointer;
+  padding:6px 10px;border-radius:10px;font:inherit;font-size:11.5px;color:var(--ink-soft);
+  background:rgba(255,255,255,.26);border:1px solid rgba(255,255,255,.62);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.7);
+  transition:background .22s ease,color .22s ease,transform .18s ease;
+}
+.mm-yearlist-item::before{
+  content:"";width:6px;height:6px;border-radius:50%;flex:none;
+  background:rgba(127,227,224,.55);box-shadow:0 0 0 3px rgba(127,227,224,.14);
+}
+.mm-yearlist-item:hover{background:rgba(255,255,255,.52);transform:translateX(2px)}
+.mm-yearlist-item.is-on{background:rgba(127,227,224,.42);border-color:rgba(255,255,255,.92);color:#173F49;font-weight:600}
+.mm-yearlist-item.is-on::before{background:#3FB8B4;box-shadow:0 0 0 3px rgba(63,184,180,.2)}
+.mm-yearlist-item:focus-visible{outline:2px solid rgba(127,227,224,.95);outline-offset:2px}
+.mm-pod-count{
+  position:absolute;right:9px;top:9px;z-index:2;padding:1px 6px;border-radius:9px;
+  font-family:var(--font-display);font-size:9px;color:#2E5361;
+  background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.92);
+}
+
+/* ---------- 影像页画框 ---------- */
+.mm-gallery-frame{
+  position:relative;width:100%;aspect-ratio:4/3;border-radius:14px;overflow:hidden;
+  border:1px solid rgba(255,255,255,.9);
+  background:linear-gradient(160deg,#E8F1F6,#C6D7E2);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9);
+}
+.mm-gallery-frame img{display:none}
+.mm-gallery-frame.has-photo img{display:block;width:100%;height:100%;object-fit:contain;padding:5%;background:#FBFDFE;border:0;border-radius:0}
+.mm-gallery-frame.has-photo .mm-gallery-sil{display:none}
+
+</style>
+</head>
+<body>
+<main class="mm-shell">
+
+  <header class="mm-topbar">
+    <div class="mm-brand">
+      <span class="mm-medal" aria-hidden="true"><i></i></span>
+      <span class="mm-brand-text">
+        <span class="mm-brand-cn">千禧电子博物馆</span>
+        <span class="mm-brand-en">MILLENNIUM DEVICE MUSEUM</span>
+      </span>
+    </div>
+    <div class="mm-topright">
+      <span class="mm-count" id="mmCount">藏品 32 件 · 2010 前—2026</span>
+      <button class="mm-btn mm-glass mm-glass--sheen mm-btn--tour" id="mmTour" aria-pressed="false" type="button">
+        <span class="mm-btn-dot" aria-hidden="true"></span>自动巡览
+      </button>
+      <a class="mm-btn mm-glass mm-glass--sheen" href="index.html">返回桌面</a>
+    </div>
+  </header>
+
+  <section class="mm-exhibit">
+    <div class="mm-panorama" id="mmPanorama" aria-label="360 度银穹全景展厅，可左右拖动切换年份">
+      <div class="mm-sun" aria-hidden="true"></div>
+      <div class="mm-blob mm-blob--a" aria-hidden="true"></div>
+      <div class="mm-blob mm-blob--b" aria-hidden="true"></div>
+      <div class="mm-flare" aria-hidden="true"></div>
+      <div class="mm-horizon" aria-hidden="true"></div>
+      <div class="mm-floor" aria-hidden="true"></div>
+      <div class="mm-stage-year" id="mmStageYear" aria-hidden="true">2010</div>
+      <p class="mm-stage-hint">拖动场景，或用下方滑块逐年切换</p>
+      <span class="mm-stage-axis" aria-hidden="true">CHROME DOME / 360°</span>
+
+      <div class="mm-ring" id="mmRing"></div>
+
+      <article class="mm-case" id="mmCase" aria-live="polite">
+        <span class="mm-case-year" id="mmCaseYear">2010 前</span>
+        <div class="mm-case-image" id="mmCaseFrame">
+          <div class="mm-sil" id="mmCaseSil" aria-hidden="true"></div>
+          <img id="mmCaseImg" alt="">
+          <span class="mm-image-tag" id="mmImageTag">全息剪影</span>
+        </div>
+        <h2 class="mm-case-name" id="mmCaseName">任天堂 红白机</h2>
+        <p class="mm-case-sub" id="mmCaseSub">5 岁 · 家里第一台会发光的机器</p>
+      </article>
+    </div>
+
+    <aside class="mm-dossier mm-glass" aria-label="展品档案">
+      <div class="mm-dossier-head">
+        <h2 class="mm-dossier-title">展品档案</h2>
+        <span class="mm-dossier-index" id="mmArchiveIndex">ARCHIVE / 2010</span>
+      </div>
+
+      <div>
+        <div class="mm-device-name" id="mmDeviceName">步步高点读机 T800</div>
+        <div class="mm-device-plate" id="mmDevicePlate">BBK / 2010 / LEARNING DEVICE</div>
+      </div>
+
+      <div class="mm-tabs" role="tablist" aria-label="展品信息标签页">
+        <button class="mm-tab" role="tab" id="mmTab-overview" aria-controls="mmPanel-overview" aria-selected="true" data-tab="overview" type="button">概览</button>
+        <button class="mm-tab" role="tab" id="mmTab-specs" aria-controls="mmPanel-specs" aria-selected="false" data-tab="specs" type="button">规格</button>
+        <button class="mm-tab" role="tab" id="mmTab-gallery" aria-controls="mmPanel-gallery" aria-selected="false" data-tab="gallery" type="button">影像</button>
+        <button class="mm-tab" role="tab" id="mmTab-params" aria-controls="mmPanel-params" aria-selected="false" data-tab="params" type="button">参数</button>
+      </div>
+
+      <div class="mm-dossier-body" id="mmBody">
+      <section class="mm-panel is-active" role="tabpanel" id="mmPanel-overview" aria-labelledby="mmTab-overview">
+        <dl class="mm-spec" id="mmSpecBrief"></dl>
+        <div class="mm-price-box" id="mmPriceBox">
+          <span class="mm-price-label">我的入手价与来处</span>
+          <strong class="mm-price-value" id="mmPriceValue">¥ 1,398</strong>
+          <p class="mm-price-note" id="mmPriceNote"></p>
+        </div>
+        <p class="mm-note" id="mmNote"></p>
+      </section>
+      <section class="mm-panel" role="tabpanel" id="mmPanel-specs" aria-labelledby="mmTab-specs" hidden>
+        <dl class="mm-spec" id="mmSpecFull"></dl>
+      </section>
+      <section class="mm-panel" role="tabpanel" id="mmPanel-gallery" aria-labelledby="mmTab-gallery" hidden>
+        <div class="mm-gallery-frame" id="mmGalleryFrame">
+          <div class="mm-gallery-sil" id="mmGallerySil" aria-hidden="true"></div>
+          <img class="mm-gallery-img" id="mmGalleryImg" alt="">
+        </div>
+        <p class="mm-gallery-cap" id="mmGalleryCap"></p>
+      </section>
+      <section class="mm-panel" role="tabpanel" id="mmPanel-params" aria-labelledby="mmTab-params" hidden>
+        <dl class="mm-spec" id="mmParamsFull"></dl>
+        <p class="mm-params-source" id="mmParamsSource"></p>
+      </section>
+      </div>
+
+      <div class="mm-yearlist" id="mmYearList" hidden></div>
+
+      <button class="mm-next" id="mmNext" type="button" title="跳到下一件藏品">
+        <span class="mm-next-label">下一件</span>
+        <span class="mm-next-right">
+          <span class="mm-next-name" id="mmNextName">2011 · 黑色笔记本电脑</span>
+          <span class="mm-next-arrow" aria-hidden="true">›</span>
+        </span>
+      </button>
+    </aside>
+  </section>
+
+  <footer class="mm-timeline mm-glass">
+    <div class="mm-time-label">
+      <span class="mm-time-title">时间轴</span>
+      <span class="mm-time-sub">从 5 岁到现在</span>
+      <span class="mm-time-keys">左右方向键也可逐年切换</span>
+    </div>
+    <div class="mm-scrub">
+      <input class="mm-range" id="mmRange" type="range" min="0" max="15" step="1" value="0" aria-label="选择年份" aria-valuetext="2010 前，5 岁">
+      <div class="mm-ticks" id="mmTicks" aria-hidden="true"></div>
+      <div class="mm-yearmarks" aria-hidden="true"><span>2010 前</span><span>2014</span><span>2019</span><span>2023</span><span>2026</span></div>
+    </div>
+    <div class="mm-odo mm-glass">
+      <span class="mm-odo-year" id="mmOdoYear">2010</span>
+      <span class="mm-odo-age" id="mmOdoAge">5 岁</span>
+    </div>
+    <p class="mm-source-note">32 件藏品，来自我自己的记忆 · 参数取自中关村在线产品库、品牌官网、百科及数码媒体公开资料 · 图片取自 Wikimedia Commons、中关村在线及本人收藏（部分经 AI 修复），其余为按形态绘制的全息剪影</p>
+  </footer>
+</main>
+
+<script>
+/* ============================================================
+   藏品数据 · 我自己的电子设备史
+   结构：ERA[年] → devices[设备]
+   设备字段：name / en / form / hue / price / priceNote（本人入手价与来处，概览页展示）
+            sub / note / specs[[label,value]...]（个人向规格）
+            params[[label,value]...] / paramSource（全网查证的发布时间、发布售价与完整配置，参数页展示）
+            officialImage / credit
+   officialImage 为空时显示该形态的全息剪影；填入图片路径后自动切换
+   ============================================================ */
+const ERA = [
+  { year:2010, label:"2010 前", age:5, hue:0, devices:[
+    { name:"任天堂 红白机", en:"FAMILY COMPUTER / 8-BIT", form:"console-home",
+      price:"未记录", priceNote:"我爹买的。那个年代的国产兼容机，家里没细说多少钱",
+      sub:"我最早接触的电子产品",
+      note:"红白机和 PSP 都是我爹买的，最开始是放在家里打游戏用，当时还邀请我亲戚来一起去玩，在我开始有记忆的时候，红白机连着一大坨方块电视机，上面显示的是超级玛丽，我妈经常说是顶蘑菇。\n\n那就是我第一次接触到游戏这个概念，后来应该是坏掉了丢了，但是游戏光盘至今还在。也是我最早接触的电子产品和游戏设备。",
+      specs:[["类别","8 位家用主机"],["来源","我爹买的"],["去向","不清楚"],["手柄","有线双手柄"],["接口","AV 三色线"],["形态","卡带插槽 + 复位键"]],
+      params:[["发布时间", "1983年7月15日（日本）"], ["发布售价", "14,800 日元（日本首发价）"], ["配置", "处理器：Ricoh 2A03（6502 核心），1.79MHz，8 位"], ["配置", "图形：Ricoh 2C02 PPU，256×240，同屏约 25 色"], ["配置", "内存：2KB 主存 + 2KB 显存"], ["配置", "音频：PSG 五声道（2 脉冲 / 1 三角 / 1 噪声 / 1 DPCM）"], ["配置", "介质：ROM 卡带（可扩展磁盘机）"], ["配置", "手柄：十字键 + A/B + Start/Select，2P 手柄带麦克风"], ["配置", "功耗 / 重量：约 4W / 约 1.5kg"]],
+      paramSource:"百度百科、维基百科",
+      officialImage:"assets/electronics/fc.png", credit:"图：Evan-Amos / 公有领域" },
+    { name:"索尼 PSP-1000", en:"SONY / PSP-1000 / HANDHELD", form:"handheld",
+      price:"未记录", priceNote:"也是我爹买的，跟红白机一起躺在柜子里",
+      sub:"和红白机一起，被我爹买回家",
+      note:"和红白机一样，是我爹买的，后来坏掉了没法开机了，过了几年我爹还买过一次，但是质量不好还是坏掉了，这玩意当时还算是很有市场的，几百块钱才能买一个呢。\n\n它和红白机一起，是我最早接触的游戏设备。",
+      specs:[["品牌","索尼"],["型号","PSP-1000"],["屏幕","4.3 英寸"],["介质","UMD 光盘"],["来源","我爹买的"],["去向","已坏已丢"]],
+      params:[["发布时间", "2004年12月12日（日本）"], ["发布售价", "19,800 日元（含税 20,790 日元）/ 美国 249.99 美元"], ["配置", "屏幕：4.3 英寸 16:9 TFT，480×272，1677 万色"], ["配置", "处理器：PSP CPU（MIPS R4000 核心），1–333MHz"], ["配置", "内存：32MB 主存 + 4MB 内嵌，2MB 显存"], ["配置", "存储：UMD 光盘（最大 1.8GB）+ Memory Stick Duo"], ["配置", "无线：802.11b Wi-Fi、红外、USB 2.0"], ["配置", "电池：1800mAh 可拆锂电，游戏约 4–6 小时"], ["配置", "机身：约 170×74×23mm / 约 280g"]],
+      paramSource:"百度百科、维基百科",
+      officialImage:"assets/electronics/psp.jpg", credit:"图：Evan-Amos / 公有领域" }
+  ]},
+  { year:2011, label:"2011", age:6, hue:26, devices:[
+    { name:"黑色笔记本电脑", en:"UNKNOWN / 2011 / LAPTOP", form:"laptop",
+      price:"闲置转赠", priceNote:"亲戚家淘汰下来的那一台",
+      sub:"第一次接触电脑",
+      note:"型号我早就忘了，大概是华硕或者戴尔那个年代的机器，只记得是黑色的、很厚。\n\n这是我这辈子第一次接触电脑。那时候我经常买《植物大战僵尸》的攻略书，书里附赠游戏光盘，我就把它塞进光驱，玩上了当时最流行的《植物大战僵尸》一代，痴迷得不行。\n\n电脑系统也老是出问题，有一次亲戚教我修了一遍，我一学就会，后来就都是自己折腾了。\n\n后来它坏了，被当废品卖掉。",
+      specs:[["品牌","已遗忘（华硕 / 戴尔之间）"],["来源","亲戚送的闲置"],["去向","已坏并卖出"],["第一次","接触电脑"],["启蒙","攻略书附赠的光盘"],["系统","Windows"]],
+      params:[["发布时间", "约 2011 年（型号未确认）"], ["发布售价", "未查到（同期入门本约 3,300–3,900 元）"], ["配置", "说明：型号已遗忘，以下为同期 14 英寸入门本参考配置"], ["配置", "屏幕：14 英寸 16:9，1366×768，LED 背光"], ["配置", "处理器：Intel 酷睿 i3（380M / 2310M 等），双核四线程"], ["配置", "内存：2GB DDR3"], ["配置", "硬盘：320GB 5400 转 + DVD 刻录光驱"], ["配置", "显卡：Intel HD Graphics 或入门独显（HD 5470 / 5650）"], ["配置", "网络：802.11b/g/n + 千兆网卡"], ["配置", "电池 / 重量：6 芯锂电约 48Wh / 约 2.2kg"], ["配置", "系统：DOS 或 Windows 7 Home Basic"]],
+      paramSource:"泡泡网、IT168 同期机型资料",
+      officialImage:"assets/electronics/dell-laptop-2011.png", credit:"图：本人收藏，AI 修复" }
+  ]},
+  { year:2012, label:"2012", age:7, hue:54, devices:[
+    { name:"尼采 4S", en:"NINCE / 2012 / ANDROID PHONE", form:"phone",
+      price:"¥ 499", priceNote:"我爹在菜市场的手机店买的",
+      sub:"仿 iPhone 4S 的国产山寨机",
+      note:"一台仿 iPhone 4S 的国产山寨机，499 块，我爹在菜市场的手机店里买的。\n\n那会儿这种机器特别流行，能装一大堆山寨游戏，我的童年基本就长在里面。它的套路也很清楚：下游戏免费，玩游戏收钱。\n\n最聪明的做法是先把卡拔掉再玩——扣费短信发不出去，就扣不到钱。没人教过我，这是我自己琢磨出来的。现在回头看，那大概是我最早的破解思路。\n\n后来它被摔坏，丢掉了。",
+      specs:[["品牌","尼采"],["型号","4S"],["类别","仿 iPhone 4S 的山寨安卓机"],["来源","菜市场手机店，我爹买的"],["去向","摔坏后丢弃"],["绝招","拔掉卡再玩，扣不到费"]],
+      params:[["发布时间", "约 2012–2013 年（型号未确认）"], ["发布售价", "无官方统一价（同期高仿机电商参考约 560 元）"], ["配置", "说明：未查到确切「尼采 4S」，以下为同期高仿 iPhone 4S 机型参考"], ["配置", "屏幕：3.5 英寸 TFT，480×320，电容多点触控"], ["配置", "处理器：联发科单核 800MHz–960MHz（部分标 MTK6573）"], ["配置", "内存 / 存储：512MB RAM + 8GB ROM，支持 MicroSD"], ["配置", "摄像头：前置 30 万 / 后置 200 万（部分标 500 万）"], ["配置", "网络：GSM 900/1800，GPRS / EDGE"], ["配置", "电池：约 1600mAh"], ["配置", "系统：Android 2.3"], ["配置", "机身：约 115.2×58.6×9.3mm / 约 110–127g"]],
+      paramSource:"3533 手机世界、齐鲁晚报",
+      officialImage:"assets/electronics/nince4s-iphone4s.png", credit:"图：Zach Vega / CC BY-SA 3.0（同款黑色 iPhone 4S 示意）" }
+  ]},
+  { year:2013, label:"2013", age:8, hue:86, devices:[
+    { name:"万鸿学习平板", en:"WANHONG / 2013 / LEARNING TABLET", form:"tablet",
+      price:"约 ¥ 2,000", priceNote:"我爹花掉大概半个月工资，还因为这事迟到被领导说了几句",
+      sub:"名义上学习，实际是安卓 2.0",
+      note:"学校说要买点读机（其实不买也根本就没有事）。但是我爹来了波豪华大礼包，直接给我买了这台万鸿学习平板，两千上下——大概是他半个月的工资；为了这件事他还迟到了，被领导批评了。\n\n这是我第一次接触真正意义上的安卓设备。表面上是拿来学习的，我却频繁用里面那套安卓 2.0 系统打游戏，就此接触了那个年代一批单机游戏的潮流。\n\n而且当时三年级还经常带去学校玩，这一度让我成为了班上最有名气的人，逢人便问我今天带了吗，这也让我幼小的虚荣心变得愈发膨胀起来。\n\n后来我求到了隔壁家的 WiFi 密码，第一次上网。但它的性能实在太弱，装不下几个游戏，下载的时候只能眼巴巴看着进度条。\n\n电池早就坏了。",
+      specs:[["品牌","万鸿"],["类别","学习平板"],["系统","安卓 2.0"],["来源","我爹买的，学校要求买点读机"],["去向","电池已坏"],["真相","学习机外壳，游戏机内核"],["第一次","真正意义上的安卓设备 / 第一次上网"]],
+      params:[["发布时间", "约 2013 年（型号未确认）"], ["发布售价", "未查到明确首发价（同品牌万虹 F16 点读机参考 998 元）"], ["配置", "说明：「万鸿」疑为「万虹」笔误，安卓 2.0 未见公开资料佐证"], ["配置", "屏幕：10.1 英寸，1280×800（A60 参考）"], ["配置", "存储：内置 16GB，支持 32GB 扩展"], ["配置", "处理器：标称四核（具体型号未查到）"], ["配置", "接口：USB 2.0"], ["配置", "电池：聚合物锂电池"], ["配置", "功能：同步点读、电子词典、MP3/MP4、手写、整句翻译"]],
+      paramSource:"百度百科、太平洋电脑网",
+      officialImage:"", credit:"" }
+  ]},
+  { year:2014, label:"2014", age:9, hue:118, devices:[
+    { name:"TCL J326T", en:"TCL / J326T / ANDROID", form:"phone",
+      price:"¥ 299", priceNote:"我妈买的。买之前我闹了很久，因为全班都有手机就我没有",
+      sub:"第一部真正属于我的手机",
+      note:"299 块，我妈买的。买之前我跟她闹了一场，理由很直白：全班都有手机，就我没有。\n\n在这之前我一直用按键机。TCL J326T 是我人生意义上第一部可以插卡打电话、归属权完全属于我自己的智能手机。\n\n那时候网络不普及，也没地方连 WiFi，我只能拿话费下游戏，隔三差五把手机下到停机，把我爹气得火冒三丈——据说有一次他前脚刚给我交完话费，出门就收到了欠费通知。\n\n我下载的第一个游戏是《我的世界》0.10.0，后来也陆续接触到一些破解游戏。\n\n它现在还在，还能开机。",
+      specs:[["品牌","TCL"],["型号","J326T"],["类别","安卓入门机"],["来源","我妈买的"],["去向","还在，还能开机"],["首次","完整归属权的智能手机"],["首个游戏","我的世界 0.10.0"]],
+      params:[["发布时间", "2014年4月"], ["发布售价", "299 元（官方报价）"], ["配置", "屏幕：4 英寸 TFT，800×480，233ppi"], ["配置", "处理器：展讯 SC8825C 双核 1.2GHz"], ["配置", "内存 / 存储：256MB RAM + 512MB ROM，支持 MicroSD 至 32GB"], ["配置", "摄像头：后置 200 万像素，无前置"], ["配置", "电池：1500mAh 可拆卸"], ["配置", "网络：移动 3G（TD-SCDMA）+ 2G，双卡"], ["配置", "系统：Android 4.0"], ["配置", "机身：121.5×63×10.7mm"]],
+      paramSource:"中关村在线、百度百科",
+      officialImage:"assets/electronics/tcl-j326t.png", credit:"图：本人收藏，AI 抠图并修复为熄屏黑屏" }
+  ]},
+  { year:2015, label:"2015", age:10, hue:150, devices:[
+    { name:"华为 C8816", en:"HUAWEI / C8816 / ANDROID", form:"phone",
+      price:"闲置转赠", priceNote:"表叔送的闲置手机",
+      sub:"第一次注册 QQ 和微信",
+      note:"表叔送的闲置机。手机性能只能说将就，5 寸屏幕在当时算不错的尺寸了。\n\n后来有段时间流行打王者，因为需要 QQ 账号，我在这里第一次注册了 QQ；再后来注册了微信号，然后到处给亲戚发微信骚扰，纯纯黑历史。\n\n完整的上网生活就是从这部手机开始的：我接触到了大量童年级的单机游戏和网游，玩得最多的是《部落冲突》和《王者荣耀》，也喜欢在《我的世界》里建房子、种田。还在网上跟人对吵过「多玩我的世界盒子比葫芦侠的《我的世界》厉害」，说葫芦侠那个是盗版——实际上背地里两个我都玩。\n\n现在还在，已经无法开机，屏幕还碎了。",
+      specs:[["品牌","华为"],["型号","C8816"],["屏幕","5 英寸"],["来源","表叔送的闲置"],["去向","还在，已无法开机"],["常玩","部落冲突 / 王者荣耀 / 我的世界"],["首次","注册 QQ 与微信"]],
+      params:[["发布时间", "2014 年"], ["发布售价", "约 880 元（电信营业厅）；ZOL 停产前参考价 488 元"], ["配置", "屏幕：5 英寸 IPS，960×540，220ppi"], ["配置", "处理器：高通骁龙四核 1.2GHz，Adreno 203"], ["配置", "内存 / 存储：1GB RAM + 4GB ROM，支持 MicroSD 至 32GB"], ["配置", "摄像头：前置 30 万 / 后置 800 万，LED 补光"], ["配置", "电池：2000mAh 可拆卸"], ["配置", "网络：电信 3G（CDMA2000），单卡"], ["配置", "系统：Android 4.3"], ["配置", "机身：141.5×73×9.2mm / 167g"], ["配置", "版本：另有 C8816D（骁龙 MSM8612）"]],
+      paramSource:"中关村在线",
+      officialImage:"assets/electronics/huawei-c8816.png", credit:"图：本人收藏，AI 去除钢化膜" }
+  ]},
+  { year:2016, label:"2016", age:11, hue:182, devices:[
+    { name:"金立 F100L", en:"GIONEE / F100L / ANDROID", form:"phone",
+      price:"¥ 899", priceNote:"我跟我妈去沃尔玛大超市买的",
+      sub:"16GB，当年能下好多游戏",
+      note:"899 块，我跟我妈去沃尔玛大超市买的。\n\n16GB 的存储空间在当时已经可以下好多游戏了，我狠狠玩了一阵《我的世界》和《王者荣耀》。\n\n用了一年，升上初中，它被我妈征用去当她的主机。初中课程难度飙升，我经常求她把手机拿给我扫作业答案，成绩也因此一落千丈。\n\n它现在还留着，已经无法开机。",
+      specs:[["品牌","金立"],["型号","F100L"],["存储","16 GB"],["来源","沃尔玛超市，我妈买的"],["去向","升初中后被我妈征用，现已无法开机"],["用途","我的世界 / 王者荣耀 / 扫作业答案"]],
+      params:[["发布时间", "2016年10月"], ["发布售价", "约 500 元级（电商上市价）；ZOL 参考价 599 元"], ["配置", "屏幕：5 英寸 IPS，1280×720，294ppi"], ["配置", "处理器：联发科 MT6735 四核 1.2–1.3GHz，Mali-T720 MP2"], ["配置", "内存 / 存储：1GB RAM + 16GB ROM，支持 MicroSD 至 128GB"], ["配置", "摄像头：前置 200 万 / 后置 500 万，LED 补光"], ["配置", "电池：2400mAh（不可拆卸）"], ["配置", "网络：移动 / 联通双 4G 双卡双待"], ["配置", "系统：Android 5.1"], ["配置", "机身：143.7×70.5×8.1mm / 约 151g"]],
+      paramSource:"中关村在线、TOP 数码网",
+      officialImage:"assets/electronics/gionee-f100l.png", credit:"图：本人收藏，AI 去除钢化膜" }
+  ]},
+  { year:2018, label:"2018", age:13, hue:212, devices:[
+    { name:"乐丰 T7+", en:"LEPHONE / T7+ / ANDROID", form:"phone",
+      price:"闲置转赠", priceNote:"大姨家压箱底的那台，我求大姨爹送我的",
+      sub:"走投无路时的救兵",
+      note:"那阵子我手上没有手机可用，走投无路，在大姨家翻到了这台压在箱底的乐丰 T7+，然后跟大姨爹开口，请他送我。\n\n它的性能糟糕得不行，却陪我过渡了最艰难的那段上网时间。也是靠着模拟器，我才深度接触了很多以前的老游戏。\n\n现在还在，还能勉强开机。",
+      specs:[["品牌","乐丰 lephone"],["型号","T7+"],["来源","大姨家闲置，大姨爹送的"],["去向","还在，还能勉强开机"],["用途","模拟器老游戏"],["身份","走投无路时的救兵"]],
+      params:[["发布时间", "约 2016 年（第三方资料；藏家记忆为 2018 年前后）"], ["发布售价", "未查到国行官方首发价（海外参考约 72 美元）"], ["配置", "说明：运营商定制 / 白牌机，权威资料缺失，以下多源数据互相冲突"], ["配置", "屏幕：5.0 英寸 TFT，480×854"], ["配置", "处理器：1.3GHz（具体型号未标注）"], ["配置", "内存 / 存储：1GB RAM + 8GB ROM，支持 MicroSD 至 32GB"], ["配置", "摄像头：前置 200 万 / 后置 200 万或 800 万（来源冲突）"], ["配置", "电池：2000mAh 可拆卸"], ["配置", "系统：Android 6.0"], ["配置", "网络：移动 TD-LTE / TD-SCDMA / CDMA2000 / GSM，双卡"], ["配置", "机身：约 143.6×72.5×9.5mm / 约 158–172g"]],
+      paramSource:"hardreset.info、TechInsights、苏宁易购",
+      officialImage:"assets/electronics/lephone-t7plus.png", credit:"图：本人收藏，AI 抠图并摆正" },
+    { name:"小米 2A", en:"XIAOMI / MI 2A / MIUI", form:"phone",
+      price:"闲置转赠", priceNote:"小姨家的闲置手机",
+      sub:"短暂当过主力机",
+      note:"小姨家的闲置机。性能比乐丰那台山寨机强，加上有现代感的 UI 和交互设计，还有当时能拿来打王者的性能，一度被我当作主力机使用，乐丰就退成了备用机。\n\n现在还在，已无法开机。",
+      specs:[["品牌","小米"],["型号","2A"],["来源","小姨家闲置"],["去向","还在，已无法开机"],["系统","MIUI"],["角色","短暂的主力机"]],
+      params:[["发布时间", "2013年4月9日发布，4月26日上市"], ["发布售价", "1,499 元（1GB+16GB）"], ["配置", "屏幕：4.5 英寸 IPS，1280×720，326ppi"], ["配置", "处理器：高通骁龙 S4 Pro（MSM8260A Pro）双核 1.7GHz，Adreno 320"], ["配置", "内存 / 存储：1GB RAM + 16GB ROM"], ["配置", "摄像头：后置 800 万 f/2.0 / 前置 200 万"], ["配置", "电池：2000mAh 可拆卸"], ["配置", "系统：MIUI V5（Android 4.1）"], ["配置", "网络：WCDMA / GSM，支持 NFC、5GHz Wi-Fi"], ["配置", "机身：133×66.5×9.5mm / 133g"], ["配置", "音频：米音 HiFi（与 Dirac 联合开发）"]],
+      paramSource:"中国网科技、中关村在线、百度百科",
+      officialImage:"assets/electronics/mi2a.png", credit:"图：本人收藏，AI 去除钢化膜" },
+    { name:"联想 A308t", en:"LENOVO / A308t / ANDROID", form:"phone",
+      price:"闲置转赠", priceNote:"我妈不知道从哪弄来的手机",
+      sub:"我的第一台 MP3",
+      note:"我妈不知道从哪儿弄来的一台手机。金立坏掉之后我妈就临时拿这台手机接打电话，后来不用了就归我了。是很老的安卓系统。\n\n因为身边手机存储都很紧张，这台插上内存卡以后拿来当 MP3 正合适，那一批流传到现在的老照片也一起装了进去。\n\n没有这部手机，后来百度网盘里那些老照片、老视频可能就没有源头了。它现在还在，已无法开机。",
+      specs:[["品牌","联想"],["型号","A308t"],["来源","我妈弄来的"],["去向","还在，已无法开机"],["角色","内存卡 MP3"],["遗产","老照片的源头"]],
+      params:[["发布时间", "约 2013 年上市，2015 年 5 月停产"], ["发布售价", "未查到官方首发价（电商 / 合约约 200–399 元）"], ["配置", "屏幕：4.0 英寸 TFT，480×800，约 233ppi"], ["配置", "处理器：联发科 MT6572 双核 1.3GHz"], ["配置", "内存 / 存储：256MB RAM + 512MB ROM，支持 MicroSD 至 32GB"], ["配置", "摄像头：后置 200 万像素"], ["配置", "电池：1500mAh 可拆卸"], ["配置", "系统：Android 2.3"], ["配置", "网络：GSM + TD-SCDMA（移动 3G），双卡"], ["配置", "机身：124×63.5×11.5mm / 117g"]],
+      paramSource:"百度百科、CNMO",
+      officialImage:"assets/electronics/lenovo-a308t.png", credit:"图：本人收藏，AI 修复" }
+  ]},
+  { year:2019, label:"2019", age:14, hue:244, devices:[
+    { name:"iPhone 5", en:"APPLE / IPHONE 5 / IOS", form:"phone",
+      price:"表哥赠予", priceNote:"经他许可给我用，中间被小姨爹拿走，后来又回到我手上",
+      sub:"第一台真正上手的苹果",
+      note:"我表哥的闲置手机，经过他许可后给我用；中间被小姨爹拿走，后来又回到了我手上。\n\n这是我第一台真正接触的苹果手机，从它身上学到了 iOS 的系统操作，也打破了我对苹果手机的一些刻板印象。\n\n它是我买到魅族16x之前搭配乐丰和小米手机的又一台过渡机，性能还算能日常用，只不过因为系统限制装不了破解的单机游戏，那些只能在之前的老手机上玩。\n\n现在还在，能开机，但屏幕已经严重脱胶。",
+      specs:[["品牌","Apple"],["型号","iPhone 5"],["来源","表哥闲置，经许可赠予"],["去向","还在，能开机（屏幕严重脱胶）"],["系统","iOS"],["限制","装不了破解单机"]],
+      params:[["发布时间", "2012年9月13日发布，12月14日国行上市"], ["发布售价", "国行 16GB 5,288 元 / 32GB 6,088 元 / 64GB 6,888 元"], ["配置", "屏幕：4.0 英寸 Retina LCD，1136×640，326ppi，500nit"], ["配置", "处理器：Apple A6 双核"], ["配置", "内存 / 存储：1GB LPDDR2 + 16 / 32 / 64GB"], ["配置", "摄像头：后置 800 万 f/2.4 / 前置 120 万，均支持 1080p"], ["配置", "电池：1440mAh（5.47Wh），视频播放最长 10 小时"], ["配置", "系统：iOS 6（最高可升 iOS 10.3.4）"], ["配置", "网络：首款支持 LTE 的 iPhone，802.11a/b/g/n + 蓝牙 4.0"], ["配置", "机身：123.8×58.6×7.6mm / 112g，铝金属 + Lightning 接口"]],
+      paramSource:"Apple 中国新闻室、百度百科",
+      officialImage:"assets/electronics/iphone5.png", credit:"图：Zach Vega / CC BY-SA 3.0" },
+    { name:"魅族 EP2x", en:"MEIZU / EP2x / EARPHONE", form:"earbuds",
+      price:"¥ 129", priceNote:"去魅族手机店没买到手机，先买了这副耳机",
+      sub:"第一次为耳机花这么多钱",
+      note:"那天去魅族手机店是想买手机的，手机没买成，先把这副耳机买了。这是我第一次为一副耳机花这么多钱。\n\n结果回来上网一查，才发现自己是按原价买的，纯纯大冤种。\n\n音质中规中矩，至少不是我这个价位该有的水平——129 块，它没给到。后来常搭配魅族 16X 用，线材质量很一般，坏了就丢掉了。",
+      specs:[["品牌","魅族"],["型号","EP2x"],["类型","入耳式有线"],["来源","魅族线下店"],["去向","已坏丢弃"],["搭档","魅族 16X"]],
+      params:[["发布时间", "2016年11月7日"], ["发布售价", "129 元"], ["配置", "佩戴：官方标为半入耳式"], ["配置", "发声单元：14.2mm 动圈，双料合成振膜 + 钕铁硼磁石"], ["配置", "频响：20Hz–20kHz"], ["配置", "阻抗：32Ω"], ["配置", "灵敏度：105±3dB @1kHz"], ["配置", "接口：L 型 3.5mm"], ["配置", "线控：三键一体线控麦克风（主要适配安卓）"], ["配置", "线材 / 重量：TPE + 凯夫拉，1.2m / 13.3g"], ["配置", "型号：E507A"]],
+      paramSource:"魅族商城、百度百科",
+      officialImage:"assets/electronics/meizu-ep2x.png", credit:"图：本人收藏，AI 去除背景" },
+    { name:"魅族 16X", en:"MEIZU / 16X / FLAGSHIP KILLER", form:"phone",
+      price:"压岁钱 + 生活费", priceNote:"自己攒的，人生第一部自己存钱买的手机",
+      sub:"自己攒钱买的，也是撑得最久的一台",
+      note:"我自己攒压岁钱和生活费买的，是人生里第一部靠自己存钱买下的手机。\n\n因为要存钱买手机，我花了很多功夫去了解手机圈，学到了不少参数知识；也正是那时候发现魅族的中端机性价比不错，于是又去疯狂翻它的历史，加入了魅族社区并长期活跃——那是我最早加入的网络社区论坛，大概也算我最早一批对某个圈子狂热起来的粉丝。\n\n手机配置确实优越，我甚至跟我妈保证这手机能用五年不卡（其实当年魅族老总黄章只宣称魅族 16 系统五年不卡）。买到手后我发了很多条 QQ 空间去炫耀。\n\n那段时间也是我接上前面几年网络代差的时期：接触了大量更先进的网游，也是我最早一批手机摄影作品的发源史。\n\n它一直陪从我初二下，加上初中复读那一年，直到高二才换手机——是活生生的个人经历活化石，勉强（被迫）达到了用五年的目标。\n\n现在还在，能开机，功能完好，只是屏幕已经失灵。",
+      specs:[["品牌","魅族"],["型号","16X"],["来源","自己攒压岁钱与生活费"],["去向","还在，能开机，屏幕已失灵"],["社区","魅族社区早期活跃"],["承诺","用五年不卡（基本做到了）"],["跨度","初二下 → 复读一年 → 高二"]],
+      params:[["发布时间", "2018年9月19日发布，9月26日开售"], ["发布售价", "6GB+64GB 2,098 元 / 6GB+128GB 2,398 元"], ["配置", "屏幕：6.0 英寸三星 AMOLED，2160×1080，402ppi，屏占比 90.62%"], ["配置", "处理器：高通骁龙 710 八核（10nm），Adreno 616"], ["配置", "内存 / 存储：6GB LPDDR4X + 64 / 128GB"], ["配置", "摄像头：后置 1200 万 IMX380（OIS）+ 2000 万 IMX350；前置 2000 万"], ["配置", "电池：3100mAh，24W mCharge 快充"], ["配置", "系统：Flyme 7.1.4（Android 8.1）"], ["配置", "网络：全网通 4G，双频 Wi-Fi，蓝牙 5.0"], ["配置", "机身：151×73.5×7.5mm / 154g"], ["配置", "特色：屏下光学指纹、线性马达、3.5mm 耳机孔"]],
+      paramSource:"魅族官网、中关村在线、百度百科",
+      officialImage:"assets/electronics/zol-meizu16x.jpg", credit:"图：中关村在线 / 魅族 16X 产品库" },
+    { name:"iPhone 4S", en:"APPLE / IPHONE 4S / SECOND HAND", form:"phone",
+      price:"二手", priceNote:"我自己在拼多多买的第一部二手手机",
+      sub:"纯收藏，现在当怀念版",
+      note:"这是我自己在拼多多买的第一部二手手机。\n\n它没有什么实用的价值，纯粹出于两点：怀念那个年代的手机尺寸，以及弥补以前用苹果手机的那点奢侈之心。\n\n因为要当 MP3 用，我下载了虾米音乐；结果过了几年虾米音乐倒闭，这部手机反而意外地把虾米的界面保留了下来，只是已经不能联网了。\n\n后来复读时我偷偷把它带到寝室，当了一段时间的 MP3，一直到中考结束后。\n\n现在还能开机，已经封网，作为怀念版留着。",
+      specs:[["品牌","Apple"],["型号","iPhone 4S"],["来源","拼多多二手，第一台二手手机"],["去向","已封网，作怀念版收藏"],["特别","仍保留虾米音乐界面"],["用途","复读时的 MP3"]],
+      params:[["发布时间", "2011年10月5日发布，2012年1月13日国行上市"], ["发布售价", "国行 16GB 4,988 元 / 32GB 5,888 元 / 64GB 6,788 元"], ["配置", "屏幕：3.5 英寸 Retina LCD，960×640，326ppi"], ["配置", "处理器：Apple A5 双核"], ["配置", "内存 / 存储：512MB + 16 / 32 / 64GB"], ["配置", "摄像头：后置 800 万 f/2.4，1080p；前置 30 万"], ["配置", "电池：1430mAh（5.29Wh），3G 通话 8 小时"], ["配置", "系统：iOS 5（最高可升 iOS 9）"], ["配置", "网络：UMTS / GSM / CDMA，802.11b/g/n + 蓝牙 4.0"], ["配置", "机身：115.2×58.6×9.3mm / 140g，不锈钢 + 玻璃"], ["配置", "特色：Siri、30 针接口"]],
+      paramSource:"Apple 中国新闻室、百度百科",
+      officialImage:"assets/electronics/iphone4s.png", credit:"图：Zach Vega / CC BY-SA 3.0" }
+  ]},
+  { year:2020, label:"2020", age:15, hue:276, devices:[
+    { name:"魅蓝 Max", en:"MEIZU / M3 MAX / PHABLET", form:"phone",
+      price:"¥ 300（二手）", priceNote:"拼多多买的第二部二手手机",
+      sub:"人称小平板",
+      note:"拼多多上买的第二部二手手机，三百块。\n\n当时魅族 16X 存储有限，而我又本来就有同时用几台手机的习惯，于是就又添了这一台。屏幕尺寸不错，电池也还行，有「小平板」的美誉。\n\n我往里装了一些老游戏。后来系统迭代飞快，一部分老游戏已经没法在新手机上玩了，这部手机反而意外地保留了下来。\n\n现在还能开机，功能完好。",
+      specs:[["品牌","魅族"],["型号","魅蓝 Max"],["屏幕","6.0 英寸"],["来源","拼多多二手，三百块"],["去向","还能开机，功能完好"],["外号","小平板"]],
+      params:[["发布时间", "2016年9月5日发布，9月15日上市"], ["发布售价", "1,699 元（3GB+64GB）"], ["配置", "屏幕：6.0 英寸 IPS 1080P（魅族首款 6 英寸机型）"], ["配置", "处理器：联发科 Helio P10（MT6755）八核 1.8GHz"], ["配置", "内存 / 存储：3GB + 64GB，支持 128GB TF 扩展"], ["配置", "摄像头：后置 1300 万 IMX258（PDAF）/ 前置 500 万"], ["配置", "电池：4100mAh，mCharge 24W，30 分钟充 45%"], ["配置", "系统：Flyme 5（Android M）"], ["配置", "网络：新全网通六模十八频，VoLTE"], ["配置", "机身：163.4×81.6×7.94mm，金属一体化"], ["配置", "特色：mBack 指纹 Home 键"]],
+      paramSource:"央广网、环球网、新浪科技",
+      officialImage:"assets/electronics/meilanmax.png", credit:"图：Ut tbkbob / CC BY-SA 4.0" },
+    { name:"小米双动圈耳机", en:"XIAOMI / DUAL DRIVER / EARPHONE", form:"earbuds",
+      price:"¥ 41.5", priceNote:"网上买的，蓝色款",
+      sub:"低音无敌，一条线已废",
+      note:"41.5 块，网上买的蓝色款。\n\n之前我一直买山寨耳机，秉持「坏了不心疼」的原则，但这次还是入手了。低音效果无敌，中高频一般。后来在 MP3 没法调音的那段时间里，它一度成了最优解。\n\n现在还在，还能听，但是有一只耳朵的线已经严重损坏。",
+      specs:[["品牌","小米"],["类型","双动圈入耳"],["来源","网购，41.5 元"],["去向","还能听，一只线严重损坏"],["长处","低音"],["短板","中高频"]],
+      params:[["发布时间", "2020 年"], ["发布售价", "129 元"], ["配置", "型号：SDQEJ06WM，万魔（1MORE）代工"], ["配置", "发声单元：双动圈，10mm + 8mm"], ["配置", "频响：20Hz–40kHz"], ["配置", "阻抗：32Ω"], ["配置", "额定功率：5mW"], ["配置", "接口：L 型 3.5mm 镀金"], ["配置", "线材 / 重量：编织 + TPE，1.25m / 约 18g"], ["配置", "结构：左右腔体磁吸，三键线控带麦"]],
+      paramSource:"什么值得买等电商评测",
+      officialImage:"assets/electronics/mi-dual-driver.png", credit:"图：本人收藏" }
+  ]},
+  { year:2021, label:"2021", age:16, hue:308, devices:[
+    { name:"漫步者 H230P", en:"EDIFIER / H230P / EARPHONE", form:"earbuds",
+      price:"¥ 55", priceNote:"网上买的，复读时英语听力要用",
+      sub:"考完听力就闲置了",
+      note:"55 块，网上买的。\n\n复读时我那个小米耳机被老师没收了，而英语听力又需要用耳机，所以买了这个。结果音质表现让我大失所望，后面听力考完后就闲置了。\n\n现在还在，功能完好。",
+      specs:[["品牌","漫步者"],["型号","H230P"],["类型","入耳式有线"],["来源","网购，55 元"],["去向","闲置但完好"],["用途","英语听力"]],
+      params:[["发布时间", "3.5mm 版 2016 年（Type-C 版未查到）"], ["发布售价", "3.5mm 版约 37–55 元；Type-C 版官方商城 99 元"], ["配置", "类型：动圈入耳式"], ["配置", "单元：12.4mm 大动态单元（Type-C 版）"], ["配置", "频响：20Hz–40kHz（Type-C 版）"], ["配置", "声压级：94±3dB(A)"], ["配置", "音频认证：Hi-Res 金标"], ["配置", "麦克风：高清全指向，三键线控"], ["配置", "防水：IP54（Type-C 版）"], ["配置", "线长：1.1m，双边长短线"]],
+      paramSource:"中关村在线、漫步者官方商城",
+      officialImage:"assets/electronics/zol-edifier_h230p.jpg", credit:"图：中关村在线 / 漫步者 H230P 产品库" },
+    { name:"漫步者 GM360 Pro", en:"EDIFIER / GM360 PRO / IEM", form:"earbuds",
+      price:"¥ 199", priceNote:"复读时来不及挑，第一次花钱买贵的耳机",
+      sub:"第一次听出分频与空间感",
+      note:"在网上买的有线耳机，199 块。\n\n当时在复读，上一个耳机表现太拉胯，我自己也来不及慢慢挑耳机，所以这是第一次花钱买了个贵的。结果到货后表现优异——我第一次听出了分频和空间音效，也才知道百元耳机和几十块钱耳机的区别在哪。\n\n用了一年多后坏了一只。因为不能换线，只能废弃。要是线没坏，我还能继续用下去。",
+      specs:[["品牌","漫步者"],["型号","GM360 Pro"],["类型","入耳式有线"],["来源","网购，199 元"],["去向","单边损坏，无法换线而废弃"],["第一次","听出分频与空间音效"]],
+      params:[["发布时间", "2022 年"], ["发布售价", "199 元"], ["配置", "换能原理：圈铁混合"], ["配置", "发声单元：Φ6mm×4 动圈 + 2 动铁（官网标 6mm×4 动圈）"], ["配置", "频响：20Hz–20kHz"], ["配置", "阻抗：16Ω"], ["配置", "灵敏度：100±3dB"], ["配置", "接口：3.5mm 四极 L 型，线长 1.3m"], ["配置", "音频认证：Hi-Res 小金标"], ["配置", "状态：已停产（与 GM360 双动圈版不同）"]],
+      paramSource:"漫步者官网、百度百科、中关村在线",
+      officialImage:"assets/electronics/zol-edifier_gm360.jpg", credit:"图：中关村在线 / 漫步者 GM360 Pro 产品库" },
+    { name:"漫步者 W820NB", en:"EDIFIER / W820NB / HEADPHONES", form:"headphone",
+      price:"¥ 309", priceNote:"自费购买，慕名而买",
+      sub:"第一次接触降噪和通透",
+      note:"上高中后慕名而买的，309 块，是我第一个非山寨的头戴耳机。\n\n音质还行。第一次接触主动降噪和主动通透的设计，让人眼前一亮，空间音效果不错；搭配有线连接模式之后，还能激活 Hi-Res 音质和空间音增强，体验感拉满。\n\n耳塞舒适，只不过戴久以后容易头闷，久听实际上很难做到。\n\n它仍在身边，是我现在头戴的第一选择。",
+      specs:[["品牌","漫步者"],["型号","W820NB"],["类型","头戴蓝牙"],["来源","自费，309 元"],["去向","仍在身边，头戴首选"],["功能","主动降噪 / 通透 / Hi-Res / 空间音"]],
+      params:[["发布时间", "2021年6月"], ["发布售价", "399 元"], ["配置", "佩戴：头戴式全包耳，蛋白皮耳套"], ["配置", "发声单元：40mm 镀钛复合振膜"], ["配置", "频响：20Hz–40kHz"], ["配置", "降噪：混合主动降噪最高 38dB，支持环境声监听"], ["配置", "蓝牙：5.0，BES2300，AAC / SBC"], ["配置", "续航：降噪开约 29h，关约 49h；Type-C 约 1.5h 充满"], ["配置", "重量：约 220g"], ["配置", "游戏模式：延迟低至 80ms"], ["配置", "认证：Hi-Res 金标，降噪 A 级证书"]],
+      paramSource:"漫步者官网",
+      officialImage:"assets/electronics/zol-edifier_w820nb.jpg", credit:"图：中关村在线 / 漫步者 W820NB 产品库" }
+  ]},
+  { year:2022, label:"2022", age:17, hue:340, devices:[
+    { name:"红米 K40 游戏增强版", en:"REDMI / K40 GAMING / 5G", form:"phone",
+      price:"¥ 1,468（二手）", priceNote:"自己攒钱在网上买的二手",
+      sub:"带实体肩键的电竞手机",
+      note:"魅族 16X 用到高二以后，性能和内存、电池都不够用了，于是我计划换一台手机。\n\n那台机器的性能是够用的，我买的是电竞手机，附带的游戏双按键设计着实让人惊喜。\n\n只是好景不长：手机还在，但用了不到一年，被我爹误卷进衣服堆里，一起进了洗衣机，洗碎了，现在只剩碎裂的机壳了。",
+      specs:[["品牌","红米"],["型号","K40 游戏增强版"],["来源","二手自购，1468 元"],["去向","被洗衣机洗碎"],["特点","磁动力实体肩键"],["结局","好景不长"]],
+      params:[["发布时间", "2021年4月27日发布，4月30日开售"], ["发布售价", "6GB+128GB 1,999 元起（顶配 12+256GB 2,699 元）"], ["配置", "处理器：联发科天玑 1200（6nm），Mali-G77 MC9"], ["配置", "屏幕：6.67 英寸 OLED 柔性直屏，2400×1080，120Hz，三指 480Hz 触控"], ["配置", "电池 / 快充：5065mAh + 67W，约 42 分钟充满"], ["配置", "肩键：弹出式磁动力实体肩键，寿命约 150 万次"], ["配置", "散热：11540mm² 航天复合散热膜 + VC"], ["配置", "影像：后置 6400 万主摄 + 800 万超广角 + 200 万微距；前置 1600 万"], ["配置", "机身：161.94×76.93×8.3mm / 205g"], ["配置", "其他：JBL 双扬、X 轴马达、NFC、红外、IP53"]],
+      paramSource:"中关村在线、百度百科",
+      officialImage:"assets/electronics/zol-redmi_k40g.jpg", credit:"图：中关村在线 / Redmi K40 游戏增强版 产品库" },
+    { name:"联想 小新 Air 15", en:"LENOVO / IDEAPAD AIR 15 / LAPTOP", form:"laptop",
+      price:"¥ 4,200", priceNote:"我妈在电脑城买的",
+      sub:"时隔十一年，再一次有电脑用",
+      note:"高二时因为要信息技术期末考，我被老师唬住了，在压力之下让家里买了电脑；4200 块，我妈在电脑城买的。\n\n这也是时隔十一年后，我再一次得到电脑用。但当时我不懂电脑，于是吃了不懂电脑的亏：买来以后绝大部分 3A 游戏都没法玩，甚至后来打开一些软件都很卡，我那时候在拼多多几块钱收藏的一大堆 Steam 游戏只能全部作废，它主要只是传歌曲文件时比较方便。\n\n后来我选了计算机专业，正好跟着我一起去学校，可因为它性能卡顿得极其严重，严重影响了学习进度。最夸张的时候，一放假回家，一个假期都没有打开过它。\n\n更换新电脑后，它现在闲置在家（留在老家），还能用。",
+      specs:[["品牌","联想"],["型号","小新 Air 15"],["来源","电脑城，我妈买的，4200 元"],["去向","闲置在老家，还能用"],["教训","不懂参数就别买电脑"],["用途","传歌 / 上课"]],
+      params:[["发布时间", "2022年5月24日"], ["发布售价", "i5-1240P / 16GB / 512GB 首发 4,599 元（藏家 4,200 元为渠道价）"], ["配置", "处理器：12 代酷睿 i5-1240P，12 核 16 线程，最高 4.5GHz"], ["配置", "显卡：英特尔锐炬 Xe 核显"], ["配置", "内存 / 存储：16GB 双通道 + 512GB PCIe 4.0 SSD"], ["配置", "屏幕：15.6 英寸，1920×1080，100% sRGB，300nit，DC 调光"], ["配置", "重量 / 厚度：约 1.75kg / 16.9mm"], ["配置", "电池 / 充电：76Wh，65W PD"], ["配置", "接口：双全功能 USB-C、数字小键盘、1080P 摄像头带物理防窥"], ["配置", "无线：Wi-Fi 6"]],
+      paramSource:"中关村在线、联想新品发布会",
+      officialImage:"assets/electronics/lenovo-air15.jpg", credit:"图：本人收藏，AI 去除广告文字" }
+  ]},
+  { year:2023, label:"2023", age:18, hue:12, devices:[
+    { name:"天使吉米 OLA BASS", en:"TANCHJIM / OLA BASS / IEM", form:"earbuds",
+      price:"¥ 211", priceNote:"自费购买，第一次认真研究耳机圈",
+      sub:"有功也有过",
+      note:"211 块自费。那是我第一次认真研究耳机圈，经过多家对比后入手的这款。\n\n低音效果确实不错，包装盒的设计也让人惊喜，只可惜直接听的时候听感一般，需要专门调音才行——低音下潜的潜力无敌，但必须专门去调试才能发挥出来。\n\n挂耳式设计新颖，入耳体验却一般，中间发生过几次入耳后耳朵疼痛的情况。中途自带的银线损坏，导致一只耳机没声，好在它可换线，换了线以后又复活了；只是新换的天使吉米耳套之后，右耳容易脱落。\n\n这副耳机在我这里，属于有功有过。现在仍在身边，偶尔拿来当低音调音用。",
+      specs:[["品牌","天使吉米"],["型号","OLA BASS"],["类型","入耳式可换线"],["来源","自费，211 元"],["去向","仍在身边，偶尔调音用"],["改件","换银线 + 换耳套"]],
+      params:[["发布时间", "2022年12月（OLA 标准版 2021 年）"], ["发布售价", "海外首发 42.99 美元（带麦版）；国内参考约 208 元"], ["配置", "发声单元：10mm 动圈，DMT4 架构，聚合物石墨烯振膜"], ["配置", "频响：7Hz–45kHz"], ["配置", "阻抗：16Ω±10%"], ["配置", "灵敏度：126dB/Vrms"], ["配置", "失真：＜0.3%"], ["配置", "接口 / 换线：3.5mm，0.78mm 双针，4N 镀银 OFC Litz 线 1.25m"], ["配置", "腔体：透明 PC + 航空级铝合金面板"], ["配置", "调音：BASS 低频增强版"], ["配置", "状态：已停产"]],
+      paramSource:"HifiGo、太平洋科技",
+      officialImage:"assets/electronics/tanchjim-ola-bass.png", credit:"图：本人收藏，AI 去除文字并修复" },
+    { name:"红米 K20 Pro", en:"REDMI / K20 PRO / SECOND HAND", form:"phone",
+      price:"¥ 587（二手）", priceNote:"自费买的过渡机",
+      sub:"便宜一半，还能用到现在",
+      note:"上一部红米手机坏掉之后，魅族 16X 只能被迫继续当主力用。家里许诺会重新给我买一部，但我想到要上高三了，没必要买好的，于是过了一年，自费买了这台比上一台红米便宜一半多的手机来过渡。\n\n其实红米 K20 Pro 是我 2020 年上学那会儿就出的手机，和我的魅族 16X 只差了一年，但是时至今日还能用，确实不错。\n\n它仍在当备用机使用。",
+      specs:[["品牌","红米"],["型号","K20 Pro"],["来源","二手自购，587 元"],["去向","仍在当备用机"],["特点","升降式前摄"],["角色","最省的一次决策"]],
+      params:[["发布时间", "2019年5月28日发布，6月1日首卖"], ["发布售价", "6GB+64GB 2,499 元起（8+256GB 2,999 元）"], ["配置", "屏幕：6.39 英寸三星 AMOLED，2340×1080，403ppi，屏占比 91.9%"], ["配置", "处理器：高通骁龙 855（7nm），Adreno 640"], ["配置", "内存 / 存储：6 / 8GB LPDDR4x + 64 / 128 / 256GB UFS 2.1"], ["配置", "摄像头：后置 4800 万 IMX586 + 1300 万超广角 + 800 万长焦；前置 2000 万升降式"], ["配置", "电池 / 快充：4000mAh，27W 快充（标配 18W）"], ["配置", "系统：MIUI 10（Android 9）"], ["配置", "网络：全网通 5.0，双卡双 VoLTE，双频 GPS"], ["配置", "机身：156.7×74.3×8.8mm / 191g"], ["配置", "特色：第七代屏下指纹、NFC、Hi-Res Audio、3.5mm 耳机孔"]],
+      paramSource:"小米官网、百度百科",
+      officialImage:"assets/electronics/zol-redmi_k20pro.jpg", credit:"图：中关村在线 / Redmi K20 Pro 产品库" }
+  ]},
+  { year:2024, label:"2024", age:19, hue:44, devices:[
+    { name:"红米 K70", en:"REDMI / K70 / 16G + 1TB", form:"phone",
+      price:"¥ 2,999", priceNote:"高考后我妈买的",
+      sub:"从此没再为存储删过东西",
+      note:"高考后许诺的手机更换计划，2999 块，我妈买的。\n\n这次我特意选了大内存（16G + 1TB），放弃了同价位的红米 K70 Pro。下游戏来玩，性能确实强悍；首次接触 120W 快充，十几分钟就充满电的实力着实让人惊喜，当然电池小也是一大硬伤。\n\n现在仍然庆幸选了这么大内存的手机：在此之后再也没有发生过空间不足要删东西的事，存了一大堆生活记录也不用管空间。缺点就是以后换手机也得继续选 1TB 的才兜得住。\n\n现在性能仍然够用，但电池已经不太行了。像素中规中矩，却承担了我后来旅行各地时的重要见证者。\n\n它是继魅族 16X 之后的又一阶段活化石，我计划用到大学毕业再换。",
+      specs:[["品牌","红米"],["型号","K70"],["内存","16 GB"],["存储","1 TB"],["快充","120 W"],["来源","我妈买的，高考后，2999 元"],["去向","至今主力机"]],
+      params:[["发布时间", "2023年11月29日发布，12月1日上市"], ["发布售价", "12+256GB 2,499 元起；16GB+1TB 3,399 元（藏家所购版本）"], ["配置", "屏幕：6.67 英寸 OLED 柔性直屏，3200×1440，120Hz，峰值 4000nit，3840Hz PWM 调光"], ["配置", "处理器：高通骁龙 8 Gen 2，最高 3.19GHz"], ["配置", "内存 / 存储：16GB LPDDR5X + 1TB UFS 4.0（藏家版本）"], ["配置", "摄像头：后置 5000 万光影猎人 800（OIS）+ 800 万超广角 + 200 万微距；前置 1600 万"], ["配置", "电池 / 快充：5000mAh + 120W，约 19–20 分钟充满"], ["配置", "系统：小米澎湃 OS"], ["配置", "网络：5G 全网通，Wi-Fi 7，蓝牙 5.4，NFC，红外"], ["配置", "机身：160.86×74.95×8.21mm / 209g"], ["配置", "散热：5000mm² 环形冷泵 VC"]],
+      paramSource:"中关村在线、百度百科",
+      officialImage:"assets/electronics/zol-redmi_k70.jpg", credit:"图：中关村在线 / Redmi K70 产品库" },
+    { name:"小米手环 8", en:"XIAOMI / SMART BAND 8", form:"band",
+      price:"¥ 179.9", priceNote:"网上自费购买",
+      sub:"第一个正经智能手环",
+      note:"179.9 块，网上自费买的。在这之前我只买过一个山寨版的手环，纯粹装装样子。\n\n对于睡眠记录、心率记录，尤其收消息这一块特别方便，不用再看手机，高级感这一块拉满了。\n\n只不过好景不长：防水效果差，游过几次泳以后就脱胶了；再后来心率和睡眠等检测数据也失效了，只能收发消息；现在连开机也开不了了。",
+      specs:[["品牌","小米"],["型号","手环 8"],["来源","自费网购，179.9 元"],["去向","已坏，闲置废弃"],["长处","收消息 / 睡眠与心率"],["教训","标称防水和游泳池是两回事"]],
+      params:[["发布时间", "2023年4月18日"], ["发布售价", "标准版 249 元 / NFC 版 299 元"], ["配置", "屏幕：1.62 英寸 AMOLED，192×490，326PPI，最高 600nit"], ["配置", "续航：190mAh，典型约 15 天，磁吸快充约 1 小时"], ["配置", "防水：5ATM（50 米）"], ["配置", "传感器：光学心率及血氧、六轴运动传感器"], ["配置", "NFC：标准版无，NFC 版支持"], ["配置", "重量：约 27g（含腕带）"], ["配置", "兼容：Android 6.0 / iOS 12.0 以上"], ["配置", "特色：150+ 运动模式、AOD 息屏、快拆腕带"]],
+      paramSource:"中关村在线、快懂百科",
+      officialImage:"assets/electronics/zol-mi_band8.jpg", credit:"图：中关村在线 / 小米手环 8 产品库" },
+    { name:"漫步者 X3 Plus", en:"EDIFIER / X3 PLUS / TWS", form:"tws",
+      price:"¥ 99（二手）", priceNote:"漫步者官方二手旗舰店买的",
+      sub:"一两个月就报废了",
+      note:"出于高频率的上下课通勤使用，当时我决定不再用有线耳机，转而盯向蓝牙耳机。\n\n鉴于上一个漫步者耳机的使用体验，这次我也没怎么挑；新品太贵，于是我就在漫步者官方二手旗舰店买了它，99 块。\n\n音质中规中矩，但操作有点失灵，直到后来完全失灵——仅仅只过了一两个月。关键是漫步者 App 里没有这款耳机的信息，我也不愿意再去折腾。\n\n现已废弃在家。",
+      specs:[["品牌","漫步者"],["型号","X3 Plus"],["类型","真无线"],["来源","官方二手店，99 元"],["去向","已坏，废弃在家"],["问题","触控失灵，App 无此型号"]],
+      params:[["发布时间", "2022 年"], ["发布售价", "官方首发价未查到（电商原价约 139–159 元）"], ["配置", "类型：入耳式真无线（TWS）"], ["配置", "蓝牙：5.2，支持 aptX / SBC"], ["配置", "频响：20Hz–20kHz"], ["配置", "声压级：94±3dB SPL(A)"], ["配置", "续航：约 8h（耳机）+ 20h（充电盒）= 28h"], ["配置", "麦克风：CVC 8.0 通话降噪"], ["配置", "防水：IP55"], ["配置", "操作：触控，低延时游戏模式（无主动降噪）"]],
+      paramSource:"漫步者官网、中关村在线",
+      officialImage:"assets/electronics/edifier-x3plus.png", credit:"图：本人收藏，AI 抠图去文字" },
+    { name:"红米 Buds 6", en:"REDMI / BUDS 6 / TWS", form:"tws",
+      price:"¥ 182", priceNote:"自费买的新品",
+      sub:"煲机之后是我听过最好的",
+      note:"作为上一个蓝牙耳机之后的替代品，这一次我直接毫不犹豫多花了点钱，182 块买了新品。\n\n音质效果还行。经过长期煲机后，搭配小米杜比音效和内置系统音效，再和耳机内置 EQ 联调，音质效果表现优异，甚至听感已经胜过我身边所有耳机。\n\n买了一年后有一只耳机没声了，在保期内免费更换了一只新的，为售后点赞。它现在仍是主耳机。",
+      specs:[["品牌","红米"],["型号","Buds 6"],["类型","真无线"],["来源","自费新品，182 元"],["去向","主耳机，一直在用"],["售后","保内免费换新一次"]],
+      params:[["发布时间", "2024年9月26日"], ["发布售价", "199 元"], ["配置", "型号：M2429E1"], ["配置", "发声单元：12.4mm 镀钛动圈 + 5.5mm 压电陶瓷（圈瓷双单元）"], ["配置", "降噪：混合主动降噪最高 49dB，2000Hz 带宽，三档降噪 + 三档通透"], ["配置", "麦克风：双麦 AI 通话降噪，9m/s 抗风噪"], ["配置", "续航：单次最长 10h，含盒 42h；快充 10 分钟约 4 小时"], ["配置", "蓝牙：5.4，约 10m"], ["配置", "防水：IP54（充电盒不防水）"], ["配置", "重量：单耳约 5.0g，含盒 43.2g"], ["配置", "音效：Sound ID 个性化调音、360° 空间音频"]],
+      paramSource:"小米官网、百度百科",
+      officialImage:"assets/electronics/zol-redmi_buds6.jpg", credit:"图：中关村在线 / Redmi Buds 6 产品库" }
+  ]},
+  { year:2025, label:"2025", age:20, hue:76, devices:[
+    { name:"红米 Pad Pro", en:"REDMI / PAD PRO / 8G + 256G", form:"tablet",
+      price:"¥ 1,444.15", priceNote:"国补价，自费分期买的",
+      sub:"时隔多年，又有一块自己的大屏",
+      note:"这是我多年以来再一次接触个人平板——上一次还是 2013 年那台学习平板，中间还有我爹自己买的小平板。而且这一次是我自费买的，8G + 256G，国补价 1444.15。\n\n但因为我早就对电子产品脱敏了，买之前一直希望有一块大屏幕可以使用，结果买之后刚到手，甚至有段时间搁置着，不知道能拿来干什么。最开始我纠结于大屏幕要不要能上电脑，最终仍然决定顺应念头就分期购买了。\n\n出于对小米生态的需要，我放弃了参数更好的联想平板。如果不是打游戏的话，这个平板已经够用了。",
+      specs:[["品牌","红米"],["型号","Pad Pro"],["内存","8 GB"],["存储","256 GB"],["来源","自费 + 国补，1444.15 元"],["去向","仍在使用"]],
+      params:[["发布时间", "2024年4月10日"], ["发布售价", "8GB+256GB Wi-Fi 版首发 1,799 元（正价 1,899 元）"], ["配置", "屏幕：12.1 英寸 LCD，2560×1600，120Hz，600nit"], ["配置", "处理器：高通骁龙 7s Gen 2，Adreno 710"], ["配置", "内存 / 存储：8GB + 256GB，支持 microSD 至 1.5TB"], ["配置", "电池 / 充电：10000mAh，33W，支持反向充电"], ["配置", "重量 / 厚度：571g / 7.52mm"], ["配置", "系统：Xiaomi HyperOS（Android 14）"], ["配置", "扬声器：对称式四扬声器，杜比视界 / 全景声"], ["配置", "影像：前置 800 万 + 后置 800 万"], ["配置", "其他：Wi-Fi 6、蓝牙 5.2、灵感触控笔"]],
+      paramSource:"中关村在线、机锋网",
+      officialImage:"assets/electronics/zol-redmi_padpro.jpg", credit:"图：中关村在线 / Redmi Pad Pro 产品库" },
+    { name:"小米手环 10", en:"XIAOMI / SMART BAND 10", form:"band",
+      price:"¥ 269", priceNote:"分期自费购买",
+      sub:"升级明显，然后不见了",
+      note:"自从手环 8 坏掉以后，出于对手环的需求，没过多久我又自费分期买了这个，269 块。\n\n手环 10 相比 8 的升级让人惊喜：不仅检测性能变强，在屏幕、机身材质和系统适配性上也做了不少升级，睡眠检测也更稳了。\n\n只不过自带表带依旧有个小毛病，戴久了容易皮肤过敏。后来 26 年暑假回家，因为皮肤敏感暂时搁置；再后来家里来人频繁，等我自己再去取的时候，手环在哪儿都已经找不到了，我怀疑被人偷走了。",
+      specs:[["品牌","小米"],["型号","手环 10"],["来源","自费分期，269 元"],["去向","已消失（疑似被拿走）"],["升级","屏幕 / 材质 / 睡眠检测"],["问题","表带戴久过敏"]],
+      params:[["发布时间", "2025年6月26日前后"], ["发布售价", "标准版 269 元 / NFC 版 319 元 / 陶瓷版 379 元"], ["配置", "屏幕：1.72 英寸 AMOLED，2.0mm 极窄四等边，最高 1500nit，5–60Hz 可变刷新率"], ["配置", "续航：典型 21 天，AOD 9 天"], ["配置", "防水：5ATM（50 米）"], ["配置", "传感器：心率、血氧、压力、睡眠，九轴传感器"], ["配置", "NFC：标准版无，NFC 版支持"], ["配置", "重量：标准版约 15.95g"], ["配置", "系统：Xiaomi HyperOS 2.0"], ["配置", "特色：游泳实时心率与 AI 泳姿识别、睡眠趋势报告"]],
+      paramSource:"中关村在线、快科技",
+      officialImage:"assets/electronics/zol-mi_band10.jpg", credit:"图：中关村在线 / 小米手环 10 产品库" }
+  ]},
+  { year:2026, label:"2026", age:21, hue:106, devices:[
+    { name:"红米 G Pro 2024", en:"REDMI / G PRO 2024 / GAMING LAPTOP", form:"laptop",
+      price:"¥ 5,188（二手）", priceNote:"家里出资，由我自己挑选",
+      sub:"第一台高性能游戏本",
+      note:"作为上一台联想笔记本的迭代，这是我人生第一台高性能游戏本。家里出资，由我挑选，最后花了 5188。\n\n我把自己梳理的一套电脑参数知识用上，结合四五千价位的反复挑选和品牌依赖性，最终定位了这款；随后在多个平台比对，最后选定在转转上买。运气不错，捡漏到一款成色不错、价格还是次低的一款，甚至还在保，仅屏幕有一点小瑕疵，在接受范围内。\n\n它为后来项目进度的学习和多 AI agent 跑重型任务稳住了阵脚，绝大部分游戏也能稳稳高画质运行。",
+      specs:[["品牌","红米"],["型号","G Pro 2024"],["内存","16 GB"],["存储","1 TB"],["来源","二手（转转），5188 元"],["去向","现阶段主力机"],["成色","在保，屏幕小瑕疵"]],
+      params:[["发布时间", "2024年3月4日（i7 版 7月12日开售）"], ["发布售价", "16GB+1TB：i9-14900HX 版 8,999 元 / i7-14650HX 版首销 7,299 元"], ["配置", "处理器：14 代酷睿 i9-14900HX（24 核 32 线程，最高 5.8GHz）或 i7-14650HX"], ["配置", "显卡：RTX 4060，140W 满功耗"], ["配置", "内存 / 存储：16GB DDR5 5600 + 1TB PCIe 4.0 SSD"], ["配置", "屏幕：16 英寸，2560×1600，240Hz，500nit，100% sRGB，G-SYNC，HDR400"], ["配置", "重量 / 厚度：约 2.7kg / 28mm"], ["配置", "散热：液金 + 9558mm² 立体 VC + 三热管双风扇，整机 210W"], ["配置", "接口：雷电 4、HDMI 2.1、Mini DP 1.4、2.5G 网口、SD 读卡器"], ["配置", "电池 / 充电：80Wh，330W 适配器"]],
+      paramSource:"中关村在线、百度百科",
+      officialImage:"assets/electronics/redmi-gpro2024.png", credit:"图：本人收藏，AI 抠图去广告" },
+    { name:"小米手环 10 Pro", en:"XIAOMI / SMART BAND 10 PRO", form:"band",
+      price:"¥ 339.15", priceNote:"国补价，忍短痛买了新品",
+      sub:"第一次用上 NFC",
+      note:"继上次手环 10 丢失以后，出于对手环功能的依赖，我在一百多的二手 9 Pro 和三百的 10 Pro 新品之间权衡了很久，最终决定忍短痛入手新品，国补价 339.15。\n\n这是我第一次接触大屏小米手环。性能以及功能比前一个手环有所提升，大屏幕的观感也更好。\n\n关键是这款自带 NFC 版——之前我一直舍不得单独买 NFC 版。虽然现在使用情景仍然不多，但这也是我第一次用上 NFC，之后坐地铁和开门禁，着实过了把瘾。",
+      specs:[["品牌","小米"],["型号","手环 10 Pro"],["来源","自费 + 国补，339.15 元"],["去向","仍在使用"],["首次","NFC 门禁 / 地铁"],["屏幕","大屏手环"]],
+      params:[["发布时间", "2026年5月21日"], ["发布售价", "429 元起（首销 399 元起），全系标配 NFC"], ["配置", "屏幕：1.74 英寸 AMOLED 微曲屏，336PPI，峰值 2000nit，最高 60Hz"], ["配置", "续航：380mAh 硅碳负极电池，典型 21 天，磁吸快充 25 分钟充至 80%"], ["配置", "防水：5ATM（50 米）"], ["配置", "传感器：双灯组双 PD（PPG），心率准确度 98.2%，睡眠 HRV"], ["配置", "NFC：全系标配"], ["配置", "定位：独立 GNSS 五星定位，150+ 运动模式"], ["配置", "机身 / 重量：9.7mm 厚 / 约 21.6g（铝合金版）"], ["配置", "系统：HyperOS，双设备消息同步（支持小米 + iPhone）"]],
+      paramSource:"小米官网、中关村在线",
+      officialImage:"assets/electronics/zol-mi_band10pro.jpg", credit:"图：中关村在线 / 小米手环 10 Pro 产品库" }
+  ]}
+];
+const POD_TINTS = [
+  [127,227,224],[201,168,255],[255,158,196],[160,214,255],[186,240,201],[255,214,158]
+];
+const N = ERA.length;
+const REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const $ = id => document.getElementById(id);
+
+let era = 0, dev = 0;
+let fractional = 0;
+let switching = false;
+let autoplay = false, autoTimer = null;
+
+const TOTAL = ERA.reduce((n, e) => n + e.devices.length, 0);
+const yearText = e => (e.year <= 2010 ? "2010 前" : String(e.year));
+
+/* ---------- 形态剪影 ---------- */
+let silSeq = 0;
+function silSVG(form, hue){
+  const uid = "sil" + (++silSeq);
+  const tint = "hsl(" + hue + " 80% 68%)";
+  const g = '<defs><linearGradient id="' + uid + '" x1="0" y1="0" x2="0.35" y2="1">'
+    + '<stop offset="0" stop-color="#ffffff" stop-opacity=".96"/>'
+    + '<stop offset=".48" stop-color="' + tint + '" stop-opacity=".55"/>'
+    + '<stop offset="1" stop-color="#ffffff" stop-opacity=".82"/></linearGradient></defs>';
+  const plinth = '<ellipse cx="160" cy="212" rx="86" ry="9" fill="' + tint + '" opacity=".22"/>';
+  const S = 'fill="url(#' + uid + ')" stroke="#ffffff" stroke-width="2.5" stroke-opacity=".92"';
+  const SCR = 'fill="#26333F" fill-opacity=".72"';
+  let body = "";
+  switch (form){
+    case "console-home":
+      body = '<rect x="88" y="76" width="144" height="60" rx="8" ' + S + '/>'
+           + '<rect x="110" y="90" width="100" height="14" rx="3" fill="#26333F" fill-opacity=".28" stroke="#ffffff" stroke-width="1.5" stroke-opacity=".7"/>'
+           + '<g transform="rotate(-9 86 168)"><rect x="56" y="150" width="58" height="34" rx="13" ' + S + '/>'
+           + '<path d="M85 158v18M76 167h18" stroke="#26333F" stroke-opacity=".45" stroke-width="3" stroke-linecap="round"/></g>'
+           + '<g transform="rotate(9 234 168)"><rect x="206" y="150" width="58" height="34" rx="13" ' + S + '/>'
+           + '<circle cx="220" cy="167" r="4" fill="#26333F" fill-opacity=".35"/><circle cx="250" cy="167" r="4" fill="#26333F" fill-opacity=".35"/></g>';
+      break;
+    case "handheld":
+      body = '<rect x="40" y="86" width="240" height="102" rx="48" ' + S + '/>'
+           + '<rect x="102" y="104" width="116" height="66" rx="5" ' + SCR + '/>'
+           + '<circle cx="76" cy="138" r="13" fill="#ffffff" fill-opacity=".65" stroke="#ffffff" stroke-width="2"/>'
+           + '<circle cx="76" cy="138" r="5" fill="#26333F" fill-opacity=".4"/>'
+           + '<circle cx="244" cy="126" r="6" fill="#ffffff" fill-opacity=".7"/><circle cx="244" cy="148" r="6" fill="#ffffff" fill-opacity=".7"/>';
+      break;
+    case "laptop":
+      body = '<rect x="94" y="56" width="132" height="94" rx="7" ' + S + '/>'
+           + '<rect x="104" y="66" width="112" height="72" rx="3" ' + SCR + '/>'
+           + '<path d="M62 150h196l14 24H48z" ' + S + '/>'
+           + '<path d="M74 162h172" stroke="#ffffff" stroke-opacity=".8" stroke-width="2"/>';
+      break;
+    case "phone":
+      body = '<rect x="112" y="40" width="96" height="166" rx="18" ' + S + '/>'
+           + '<rect x="120" y="58" width="80" height="126" rx="4" ' + SCR + '/>'
+           + '<circle cx="160" cy="192" r="6" fill="#ffffff" fill-opacity=".75" stroke="#ffffff" stroke-width="1.5"/>';
+      break;
+    case "tablet":
+      body = '<rect x="84" y="48" width="152" height="152" rx="11" ' + S + '/>'
+           + '<rect x="94" y="60" width="132" height="112" rx="3" ' + SCR + '/>'
+           + '<circle cx="160" cy="186" r="6" fill="#ffffff" fill-opacity=".75"/>';
+      break;
+    case "band":
+      body = '<rect x="146" y="34" width="28" height="64" rx="13" fill="#ffffff" fill-opacity=".7" stroke="#ffffff" stroke-width="2"/>'
+           + '<rect x="146" y="146" width="28" height="64" rx="13" fill="#ffffff" fill-opacity=".7" stroke="#ffffff" stroke-width="2"/>'
+           + '<rect x="132" y="86" width="56" height="76" rx="20" ' + S + '/>'
+           + '<rect x="141" y="97" width="38" height="48" rx="9" ' + SCR + '/>';
+      break;
+    case "earbuds":
+      body = '<g transform="rotate(-15 118 92)"><ellipse cx="118" cy="92" rx="21" ry="26" ' + S + '/>'
+           + '<circle cx="118" cy="92" r="7" fill="#26333F" fill-opacity=".26"/></g>'
+           + '<g transform="rotate(13 206 80)"><ellipse cx="206" cy="80" rx="19" ry="24" ' + S + '/>'
+           + '<circle cx="206" cy="80" r="6" fill="#26333F" fill-opacity=".26"/></g>'
+           + '<path d="M118 118c-2 26 8 40 32 48" stroke="#ffffff" stroke-width="4" fill="none" stroke-opacity=".95" stroke-linecap="round"/>'
+           + '<path d="M206 104c-8 24-26 42-46 60" stroke="#ffffff" stroke-width="4" fill="none" stroke-opacity=".95" stroke-linecap="round"/>'
+           + '<path d="M160 168v28" stroke="#ffffff" stroke-width="4" stroke-opacity=".95" stroke-linecap="round"/>'
+           + '<rect x="153" y="190" width="14" height="22" rx="6" ' + S + '/>';
+      break;
+    case "headphone":
+      body = '<path d="M84 148c0-46 34-74 76-74s76 28 76 74" stroke="url(#' + uid + ')" stroke-width="15" fill="none" stroke-linecap="round"/>'
+           + '<rect x="62" y="132" width="44" height="70" rx="20" ' + S + '/>'
+           + '<rect x="214" y="132" width="44" height="70" rx="20" ' + S + '/>'
+           + '<path d="M84 152v34M236 152v34" stroke="#26333F" stroke-opacity=".22" stroke-width="3"/>';
+      break;
+    case "tws":
+      body = '<rect x="137" y="94" width="12" height="30" rx="6" ' + S + '/>'
+           + '<ellipse cx="143" cy="92" rx="15" ry="13" ' + S + '/>'
+           + '<rect x="172" y="88" width="12" height="26" rx="6" ' + S + '/>'
+           + '<ellipse cx="178" cy="86" rx="14" ry="12" ' + S + '/>'
+           + '<rect x="106" y="126" width="108" height="78" rx="26" ' + S + '/>'
+           + '<path d="M112 154h96" stroke="#ffffff" stroke-width="2" stroke-opacity=".85"/>'
+           + '<circle cx="160" cy="182" r="3.5" fill="#26333F" fill-opacity=".22"/>';
+      break;
+    default:
+      body = '<rect x="106" y="66" width="108" height="128" rx="14" ' + S + '/>';
+  }
+  return '<svg viewBox="0 0 320 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">'
+    + g + plinth + body + '</svg>';
+}
+
+/* ---------- 环形舱 ---------- */
+const ring = $("mmRing");
+const podCurrent = new Array(ERA.length).fill(null);
+const podEls = ERA.map((e, i) => {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.className = "mm-pod";
+  b.setAttribute("aria-label", yearText(e) + " 年，" + e.age + " 岁，共 " + e.devices.length + " 件藏品");
+  const tint = POD_TINTS[i % POD_TINTS.length];
+  b.style.background = "linear-gradient(155deg,rgba(" + tint.join(",") + ",.42),rgba(" + tint.join(",") + ",.18)),rgba(255,255,255,.22)";
+  b.innerHTML = '<span class="mm-pod-year">' + (e.year <= 2010 ? "≤2010" : e.year) + '</span>'
+    + '<span class="mm-pod-ghost" aria-hidden="true"></span>'
+    + (e.devices.length > 1 ? '<span class="mm-pod-count">×' + e.devices.length + '</span>' : '');
+  b.addEventListener("click", () => { if (!switching) setEra(i); });
+  ring.appendChild(b);
+  return b;
+});
+
+function positionPods(center){
+  for (let i = 0; i < N; i++){
+    let rel = i - center;
+    while (rel > N / 2) rel -= N;
+    while (rel < -N / 2) rel += N;
+    const t = rel * (2 * Math.PI / N);
+    const depth = (Math.cos(t) + 1) / 2;
+    const x = 50 + 33.5 * Math.sin(t);
+    const y = 40.5 + 16 * depth;
+    const scale = .4 + .6 * depth;
+    const el = podEls[i];
+    el.style.left = x + "%";
+    el.style.top = y + "%";
+    el.style.scale = scale.toFixed(3);
+    el.style.opacity = Math.abs(rel) < .45 ? 0 : (.16 + .78 * depth).toFixed(3);
+    el.style.filter = "blur(" + ((1 - depth) * 2.4).toFixed(2) + "px)";
+    el.style.zIndex = String(Math.round(10 + 40 * depth));
+    const isCurrent = Math.abs(rel) < .45;
+    if (podCurrent[i] !== isCurrent){
+      podCurrent[i] = isCurrent;
+      el.setAttribute("aria-current", isCurrent ? "true" : "false");
+    }
+  }
+}
+
+/* ---------- 时间轴刻度 ---------- */
+const ticks = $("mmTicks");
+for (let i = 0; i < N; i++){
+  const s = document.createElement("span");
+  s.className = "mm-tick";
+  s.dataset.i = i;
+  ticks.appendChild(s);
+}
+const marks = document.querySelector(".mm-yearmarks");
+if (marks){
+  marks.innerHTML = ERA.map((e, i) => {
+    const pos = (i / (N - 1)) * 100;
+    const key = (i % 4 === 0) || i === N - 1;
+    const cls = (i === N - 1 ? "is-now " : "") + (key ? "is-key" : "");
+    return '<span class="' + cls.trim() + '" style="left:' + pos.toFixed(3) + '%">'
+      + (e.year <= 2010 ? "2010 前" : e.year) + '</span>';
+  }).join("");
+}
+function paintTicks(){
+  [...ticks.children].forEach((el, i) => {
+    el.className = "mm-tick" + (i === era ? " is-current" : i < era ? " is-past" : "");
+  });
+}
+
+function updateFade(){
+  const b = $("mmBody");
+  if (!b) return;
+  const more = b.scrollHeight - b.scrollTop - b.clientHeight > 24;
+  b.classList.toggle("is-more", more);
+}
+
+/* ---------- 内容渲染 ---------- */
+function specRow(r){ return "<dt>" + r[0] + "</dt><dd>" + r[1] + "</dd>"; }
+function specHTML(rows){ return rows.map(specRow).join(""); }
+function paramHTML(rows){
+  if (!rows || !rows.length) return "<dt>公开参数</dt><dd>暂无公开资料</dd>";
+  return rows.map(r => {
+    if (r[0] === "配置"){
+      const i = r[1].indexOf("：");
+      if (i > 0) return "<dt>" + r[1].slice(0, i) + "</dt><dd>" + r[1].slice(i + 1) + "</dd>";
+    }
+    return specRow(r);
+  }).join("");
+}
+
+function renderContent(){
+  const e = ERA[era];
+  const d = e.devices[dev];
+
+  $("mmCaseYear").textContent = yearText(e);
+  $("mmStageYear").textContent = e.year <= 2010 ? "2010" : String(e.year);
+  $("mmCaseName").textContent = d.name;
+  $("mmCaseSub").textContent = e.age + " 岁 · " + d.sub;
+
+  $("mmDeviceName").textContent = d.name;
+  $("mmDevicePlate").textContent = d.en;
+  $("mmArchiveIndex").textContent = "ARCHIVE / " + yearText(e) + (e.devices.length > 1 ? " · " + (dev + 1) + "/" + e.devices.length : "");
+  $("mmNote").innerHTML = d.note.split("\n\n").map(t => "<p>" + t + "</p>").join("");
+  const body = $("mmBody");
+  if (body) body.scrollTop = 0;
+  const briefRows = d.specs.filter(r => r[0] === "来源" || r[0] === "去向");
+  $("mmSpecBrief").innerHTML = specHTML(briefRows.length ? briefRows : d.specs.slice(0, 2));
+  $("mmSpecFull").innerHTML = specHTML(d.specs);
+  $("mmParamsFull").innerHTML = paramHTML(d.params);
+  $("mmParamsSource").textContent = "发布信息来自中关村在线产品库、品牌官网、百科及数码媒体公开资料；发布时间与发布售价为当年官方口径，可能与本人实际入手价不同。资料来源：" + (d.paramSource || "公开网络资料");
+  const pv = $("mmPriceValue");
+  pv.textContent = d.price;
+  const isMoney = /^¥/.test(d.price);
+  pv.style.fontFamily = isMoney ? "" : "var(--font-cn)";
+  pv.style.fontSize = isMoney ? "" : "22px";
+  $("mmPriceNote").textContent = d.priceNote;
+
+  /* 中央展柜图像 */
+  const frame = $("mmCaseFrame");
+  const caseImg = $("mmCaseImg");
+  const caseSil = $("mmCaseSil");
+  if (d.officialImage){
+    frame.classList.add("has-photo");
+    if (caseImg.getAttribute("src") !== d.officialImage) caseImg.src = d.officialImage;
+    caseImg.alt = d.name + " 官方产品照";
+    caseSil.innerHTML = "";
+    $("mmImageTag").textContent = "官方图 · " + yearText(e);
+  } else {
+    frame.classList.remove("has-photo");
+    caseImg.removeAttribute("src");
+    caseImg.alt = "";
+    caseSil.innerHTML = silSVG(d.form, e.hue);
+    $("mmImageTag").textContent = "全息剪影 · 待补官方图";
+  }
+
+  /* 影像标签页 */
+  const gal = $("mmGalleryImg");
+  const galSil = $("mmGallerySil");
+  const galFrame = $("mmGalleryFrame");
+  if (d.officialImage){
+    galFrame.classList.add("has-photo");
+    if (gal.getAttribute("src") !== d.officialImage) gal.src = d.officialImage;
+    gal.alt = d.name + " 官方产品照";
+    galSil.innerHTML = "";
+  } else {
+    galFrame.classList.remove("has-photo");
+    gal.removeAttribute("src");
+    gal.alt = "";
+    galSil.innerHTML = silSVG(d.form, e.hue);
+  }
+  $("mmGalleryCap").textContent = d.officialImage
+    ? d.name + " · " + e.year + " 年 · " + (d.credit || "图片来源见藏品说明")
+    : "这一格还没有官方图。现在显示的是按设备形态绘制的全息剪影 —— 把照片放进 assets/electronics/，再填进数据里的 officialImage 就会换成实拍。";
+
+  /* 本年索引 */
+  const yl = $("mmYearList");
+  if (e.devices.length > 1){
+    yl.hidden = false;
+    yl.innerHTML = '<span class="mm-yearlist-title">' + yearText(e) + " 年，这一年有 " + e.devices.length + " 件</span>"
+      + '<div class="mm-yearlist-items">' + e.devices.map((x, i) =>
+        '<button type="button" class="mm-yearlist-item' + (i === dev ? " is-on" : "") + '" data-dev="' + i + '">'
+        + '<span>' + x.name + '</span></button>').join("") + "</div>";
+    [...yl.querySelectorAll(".mm-yearlist-item")].forEach(b =>
+      b.addEventListener("click", () => setDevice(Number(b.dataset.dev))));
+  } else {
+    yl.hidden = true;
+    yl.innerHTML = "";
+  }
+
+  /* 下一件 */
+  let nx, nxLabel;
+  if (dev + 1 < e.devices.length){ nx = e.devices[dev + 1]; nxLabel = yearText(e) + " · "; }
+  else { const ne = ERA[(era + 1) % N]; nx = ne.devices[0]; nxLabel = yearText(ne) + " · "; }
+  $("mmNextName").textContent = nxLabel + nx.name;
+
+  requestAnimationFrame(() => requestAnimationFrame(updateFade));
+
+  const range = $("mmRange");
+  range.value = era;
+  range.style.setProperty("--progress", (era / (N - 1) * 100) + "%");
+  range.setAttribute("aria-valuetext", yearText(e) + " 年，" + e.age + " 岁，" + e.devices.length + " 件藏品");
+  $("mmOdoYear").textContent = e.year <= 2010 ? "2010" : String(e.year);
+  $("mmOdoAge").textContent = e.age + " 岁";
+  $("mmCount").textContent = "藏品 " + TOTAL + " 件 · " + N + " 个年份";
+  paintTicks();
+}
+
+/* ---------- 切换 ---------- */
+function setEra(i, opts){
+  i = Math.max(0, Math.min(N - 1, Math.round(i)));
+  if (i === era && !(opts && opts.force)){ positionPods(i); return; }
+  era = i; dev = 0;
+  fractional = i;
+  $("mmCase").classList.add("is-switching");
+  const odo = $("mmOdoYear");
+  odo.classList.add("is-rolling");
+  switching = true;
+  positionPods(i);
+  window.setTimeout(() => {
+    renderContent();
+  updateFade();
+    $("mmCase").classList.remove("is-switching");
+    odo.classList.remove("is-rolling");
+    switching = false;
+  }, REDUCED ? 0 : 170);
+  try {
+    const q = new URLSearchParams(location.search);
+    q.set("year", String(ERA[i].year));
+    history.replaceState(null, "", location.pathname + "?" + q.toString());
+  } catch (err) { /* file:// 下部分浏览器禁止改写地址，忽略 */ }
+}
+
+function setDevice(k){
+  const e = ERA[era];
+  if (k < 0 || k >= e.devices.length || k === dev) return;
+  dev = k;
+  $("mmCase").classList.add("is-switching");
+  window.setTimeout(() => {
+    renderContent();
+    $("mmCase").classList.remove("is-switching");
+  }, REDUCED ? 0 : 140);
+}
+
+/* ---------- 标签页 ---------- */
+const tabBtns = [...document.querySelectorAll(".mm-tab")];
+const panelEls = [...document.querySelectorAll(".mm-panel")];
+function setTab(name){
+  tabBtns.forEach(b => {
+    const on = b.dataset.tab === name;
+    b.setAttribute("aria-selected", on ? "true" : "false");
+    b.tabIndex = on ? 0 : -1;
+  });
+  panelEls.forEach(p => {
+    const on = p.id === "mmPanel-" + name;
+    p.classList.toggle("is-active", on);
+    if (on) p.removeAttribute("hidden"); else p.setAttribute("hidden", "");
+  });
+  requestAnimationFrame(() => requestAnimationFrame(updateFade));
+}
+tabBtns.forEach(b => {
+  b.addEventListener("click", () => setTab(b.dataset.tab));
+  b.addEventListener("keydown", e => {
+    if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+    e.preventDefault();
+    const k = (tabBtns.indexOf(b) + (e.key === "ArrowRight" ? 1 : tabBtns.length - 1)) % tabBtns.length;
+    tabBtns[k].focus(); setTab(tabBtns[k].dataset.tab);
+  });
+});
+
+/* ---------- 交互 ---------- */
+$("mmRange").addEventListener("input", e => setEra(Number(e.target.value)));
+
+/* 下一件：同年切下一件，跨年则跳到下一年首件，无需手动拖动滑块 */
+$("mmNext").addEventListener("click", () => {
+  if (switching) return;
+  stopTour();
+  if (dev + 1 < ERA[era].devices.length) setDevice(dev + 1);
+  else setEra((era + 1) % N);
+});
+
+document.addEventListener("keydown", e => {
+  if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
+  if (e.key === "ArrowRight"){ e.preventDefault(); stopTour(); setEra(era + 1); }
+  else if (e.key === "ArrowLeft"){ e.preventDefault(); stopTour(); setEra(era - 1); }
+  else if (e.key === "ArrowDown"){ e.preventDefault(); setDevice(dev + 1); }
+  else if (e.key === "ArrowUp"){ e.preventDefault(); setDevice(dev - 1); }
+});
+
+const mmBodyEl = $("mmBody");
+if (mmBodyEl) mmBodyEl.addEventListener("scroll", updateFade, { passive:true });
+window.addEventListener("resize", () => requestAnimationFrame(updateFade));
+
+const pan = $("mmPanorama");
+let drag = null;
+let pendingMove = null, moveRAF = 0;
+function flushMove(){
+  moveRAF = 0;
+  if (!pendingMove) return;
+  const { x, y } = pendingMove;
+  pendingMove = null;
+  if (drag){
+    fractional = drag.base - (x - drag.x) / 115;
+    positionPods(fractional);
+  } else {
+    const r = pan.getBoundingClientRect();
+    const px = ((x - r.left) / r.width - .5) * 2;
+    const py = ((y - r.top) / r.height - .5) * 2;
+    pan.style.setProperty("--px", px.toFixed(3));
+    pan.style.setProperty("--py", py.toFixed(3));
+  }
+}
+pan.addEventListener("pointerdown", e => {
+  if (e.target.closest(".mm-pod")) return;
+  drag = { x:e.clientX, base:fractional };
+  pan.setPointerCapture(e.pointerId);
+  pan.classList.add("is-dragging");
+  stopTour();
+});
+pan.addEventListener("pointermove", e => {
+  pendingMove = { x:e.clientX, y:e.clientY };
+  if (!moveRAF) moveRAF = requestAnimationFrame(flushMove);
+});
+pan.addEventListener("pointerup", e => {
+  if (!drag) return;
+  fractional = drag.base - (e.clientX - drag.x) / 115;
+  drag = null;
+  pendingMove = null;
+  if (moveRAF){ cancelAnimationFrame(moveRAF); moveRAF = 0; }
+  pan.classList.remove("is-dragging");
+  setEra(Math.round(fractional));
+});
+pan.addEventListener("pointercancel", () => {
+  if (!drag) return;
+  drag = null;
+  pendingMove = null;
+  if (moveRAF){ cancelAnimationFrame(moveRAF); moveRAF = 0; }
+  pan.classList.remove("is-dragging");
+  positionPods(era);
+});
+let wheelLock = false;
+pan.addEventListener("wheel", e => {
+  if (Math.abs(e.deltaX) < 12 && Math.abs(e.deltaY) < 12) return;
+  e.preventDefault();
+  if (wheelLock) return;
+  wheelLock = true; stopTour();
+  setEra(era + ((e.deltaX || e.deltaY) > 0 ? 1 : -1));
+  window.setTimeout(() => { wheelLock = false; }, 320);
+}, { passive:false });
+
+/* ---------- 自动巡览 ---------- */
+const tourBtn = $("mmTour");
+function stopTour(){
+  if (!autoplay) return;
+  autoplay = false;
+  window.clearInterval(autoTimer);
+  tourBtn.setAttribute("aria-pressed", "false");
+}
+tourBtn.addEventListener("click", () => {
+  if (autoplay){ stopTour(); return; }
+  autoplay = true;
+  tourBtn.setAttribute("aria-pressed", "true");
+  autoTimer = window.setInterval(() => setEra((era + 1) % N), 2800);
+});
+document.addEventListener("visibilitychange", () => { if (document.hidden) stopTour(); });
+
+/* ---------- 启动 ---------- */
+(function init(){
+  const params = new URLSearchParams(location.search);
+  const y = Number(params.get("year"));
+  const found = ERA.findIndex(e => e.year === y);
+  era = found >= 0 ? found : 0;
+  fractional = era;
+  $("mmRange").max = String(N - 1);
+  setTab("overview");
+  renderContent();
+  positionPods(era);
+})();
+
+</script>
+<script>
+/* 双桌面：从书桌进来时，返回目标改回书桌，文案统一「返回桌面」 */
+(function () {
+  if (new URLSearchParams(location.search).get('from') !== 'desk') return;
+  const back = document.querySelector('a.mm-btn[href="index.html"]');
+  if (!back) return;
+  back.href = 'desk.html?resume=1';
+  back.textContent = '← 返回桌面';
+})();
+</script>
+</body>
+</html>

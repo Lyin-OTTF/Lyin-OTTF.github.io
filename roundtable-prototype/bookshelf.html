@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>书架 · 读过的与在读的</title>
+<script>
+/* 主题引导：URL ?theme=light 优先，否则读 localStorage，默认深色（避免闪色） */
+try {
+  const t = new URLSearchParams(location.search).get('theme');
+  document.documentElement.dataset.theme =
+    (t === 'light' || t === 'dark') ? t : (localStorage.getItem('rt-theme') || 'dark');
+} catch (e) {}
+</script>
+<style>
+/* ===================== 设计令牌（与站点双主题一致） ===================== */
+:root{
+  --bg-wall-1:#1b130c;  --bg-wall-2:#2c1f13;
+  --wood-case-1:#46311f; --wood-case-2:#241710;
+  --wood-plank-1:#6e4c30; --wood-plank-2:#372516;
+  --wood-edge-hi:rgba(255,224,178,.16);
+  --wood-edge-lo:rgba(0,0,0,.55);
+  --gold:#D9A96C; --gold-strong:#F0C892; --gold-soft:rgba(217,169,108,.22);
+  --text:#EAE6DE; --text-dim:#b6a78c; --text-mute:#8a7a62;
+  --chip-done-bg:rgba(217,169,108,.16); --chip-done-tx:#F0C892;
+  --chip-read-bg:rgba(120,170,140,.16); --chip-read-tx:#9fd0b0;
+  --chip-wish-bg:rgba(150,140,170,.16); --chip-wish-tx:#c4bcd8;
+  --card-shadow:0 10px 22px rgba(0,0,0,.45);
+  --serif:"Noto Serif SC","Source Han Serif SC","STSong","SimSun",serif;
+  --sans:"HarmonyOS Sans SC","MiSans","PingFang SC","Microsoft YaHei",sans-serif;
+}
+html[data-theme="light"]{
+  --bg-wall-1:#efe4d0;  --bg-wall-2:#e0cdb0;
+  --wood-case-1:#d6bb90; --wood-case-2:#b2915f;
+  --wood-plank-1:#cda772; --wood-plank-2:#9a7444;
+  --wood-edge-hi:rgba(255,255,255,.4);
+  --wood-edge-lo:rgba(80,50,20,.4);
+  --gold:#C98A3B; --gold-strong:#E2A94F; --gold-soft:rgba(201,138,59,.2);
+  --text:#463d31; --text-dim:#7a6a52; --text-mute:#9a8a72;
+  --chip-done-bg:rgba(201,138,59,.18); --chip-done-tx:#9a6420;
+  --chip-read-bg:rgba(70,130,95,.18); --chip-read-tx:#3f7a55;
+  --chip-wish-bg:rgba(120,110,150,.18); --chip-wish-tx:#5d5378;
+  --card-shadow:0 8px 18px rgba(90,60,30,.28);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{
+  font-family:var(--sans);
+  color:var(--text);
+  background:
+    radial-gradient(120vmax 90vmax at 50% 120%, var(--bg-wall-2) 0%, var(--bg-wall-1) 70%);
+  min-height:100vh;
+  padding:clamp(18px,4vw,46px) clamp(14px,3vw,40px) 64px;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ===================== 顶部标题栏 ===================== */
+.sh-head{
+  max-width:1120px;margin:0 auto 22px;
+  display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;
+}
+.sh-titlewrap{display:flex;flex-direction:column;gap:4px}
+.sh-title{
+  font-family:var(--serif);font-size:clamp(26px,4.4vw,40px);font-weight:700;
+  letter-spacing:.04em;color:var(--text);
+}
+.sh-title .dot{color:var(--gold);margin:0 .12em}
+.sh-sub{font-size:13px;color:var(--text-mute);letter-spacing:.02em}
+.sh-tools{display:flex;align-items:center;gap:10px}
+.sh-count{
+  font-size:13px;color:var(--text-dim);
+  border:1px solid var(--gold-soft);border-radius:999px;padding:6px 14px;white-space:nowrap;
+}
+.sh-theme{
+  width:42px;height:42px;border-radius:50%;display:grid;place-items:center;
+  border:1px solid var(--gold-soft);color:var(--gold);background:transparent;
+  transition:transform .35s cubic-bezier(.2,.8,.2,1),background .3s;
+}
+.sh-theme:hover{transform:rotate(18deg);background:var(--gold-soft)}
+.sh-theme svg{width:20px;height:20px}
+
+/* ===================== 筛选条 ===================== */
+.sh-filters{
+  max-width:1120px;margin:0 auto 26px;display:flex;gap:8px;flex-wrap:wrap;
+}
+.sh-chip{
+  font:inherit;font-size:13px;color:var(--text-dim);
+  padding:7px 16px;border-radius:999px;cursor:pointer;
+  border:1px solid var(--gold-soft);background:transparent;
+  transition:all .25s ease;
+}
+.sh-chip:hover{color:var(--text)}
+.sh-chip[aria-pressed="true"]{
+  color:var(--gold-strong);border-color:var(--gold);
+  background:var(--gold-soft);font-weight:600;
+}
+.sh-chip .n{opacity:.6;margin-left:5px;font-variant-numeric:tabular-nums}
+
+/* ===================== 书架本体 ===================== */
+.sh-bookcase{
+  position:relative;max-width:1120px;margin:0 auto;
+  padding:clamp(16px,2.4vw,30px) clamp(14px,2.4vw,34px) 8px;
+  border-radius:14px;
+  background:
+    linear-gradient(180deg, var(--wood-case-1) 0%, var(--wood-case-2) 100%);
+  box-shadow:0 30px 60px rgba(0,0,0,.4), inset 0 1px 0 var(--wood-edge-hi);
+}
+/* 极淡木纹噪点（丝滑质感） */
+.sh-bookcase::before{
+  content:"";position:absolute;inset:0;border-radius:14px;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity:.05;mix-blend-mode:overlay;
+}
+/* 内框线 */
+.sh-bookcase::after{
+  content:"";position:absolute;inset:8px;border-radius:9px;pointer-events:none;
+  border:1px solid var(--wood-edge-lo);
+  box-shadow:inset 0 0 0 1px var(--wood-edge-hi);
+}
+
+/* 每一层书架 */
+.sh-shelf{position:relative;padding:0 6px}
+.sh-books{
+  display:flex;flex-wrap:nowrap;gap:clamp(10px,1.4vw,18px);
+  align-items:flex-end;justify-content:center;
+  min-height:200px;padding:14px 4px 0;
+}
+/* 木质隔板 */
+.sh-plank{
+  position:relative;height:20px;margin:0 -6px;
+  background:linear-gradient(180deg,var(--wood-plank-1) 0%,var(--wood-plank-2) 100%);
+  border-top:1px solid var(--wood-edge-hi);
+  border-bottom:2px solid var(--wood-edge-lo);
+  box-shadow:0 8px 16px rgba(0,0,0,.42);
+}
+.sh-plank::before{
+  content:"";position:absolute;inset:0;
+  background:repeating-linear-gradient(90deg,rgba(0,0,0,.06) 0 1px,transparent 1px 7px);
+  opacity:.7;
+}
+.sh-shelf + .sh-shelf{margin-top:6px}
+
+/* ===================== 单本书 ===================== */
+.sh-book{
+  position:relative;flex:0 0 auto;width:clamp(104px,11vw,132px);
+  display:flex;flex-direction:column;align-items:center;gap:9px;
+  cursor:default;outline:none;
+}
+.sh-cover{
+  position:relative;width:100%;aspect-ratio:3/4.3;border-radius:3px 5px 5px 3px;
+  background:linear-gradient(155deg,var(--c1),var(--c2));
+  box-shadow:var(--card-shadow), inset 6px 0 10px rgba(0,0,0,.28);
+  display:flex;flex-direction:column;justify-content:space-between;
+  padding:14px 12px;overflow:hidden;
+  transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s;
+}
+/* 书脊高光 */
+.sh-cover::before{
+  content:"";position:absolute;top:0;bottom:0;left:0;width:7px;
+  background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(0,0,0,.25));
+}
+/* 封面内框 */
+.sh-cover-inner{
+  position:absolute;inset:9px;border:1px solid rgba(255,240,215,.28);
+  border-radius:2px;display:flex;flex-direction:column;justify-content:space-between;
+  padding:12px 10px;
+}
+.sh-cover-title{
+  font-family:var(--serif);font-weight:700;color:#f6ecd8;
+  font-size:clamp(14px,1.5vw,18px);line-height:1.35;letter-spacing:.01em;
+  text-shadow:0 1px 2px rgba(0,0,0,.4);
+}
+.sh-cover-author{
+  font-family:var(--serif);color:rgba(246,236,216,.72);font-size:11px;
+  letter-spacing:.04em;text-align:right;
+}
+.sh-book:hover .sh-cover,
+.sh-book:focus-visible .sh-cover{
+  transform:translateY(-10px) rotate(-.6deg);
+  box-shadow:0 22px 38px rgba(0,0,0,.55), inset 6px 0 10px rgba(0,0,0,.28);
+}
+.sh-book:focus-visible .sh-cover{outline:2px solid var(--gold);outline-offset:3px}
+
+/* 卡片元信息 */
+.sh-meta{width:100%;text-align:center;display:flex;flex-direction:column;gap:5px}
+.sh-meta-title{
+  font-family:var(--serif);font-size:13px;color:var(--text);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.sh-meta-author{font-size:11px;color:var(--text-mute)}
+.sh-status{
+  display:inline-flex;align-items:center;gap:5px;align-self:center;
+  font-size:11px;padding:3px 10px;border-radius:999px;font-weight:600;
+}
+.sh-status::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.8}
+.st-done{background:var(--chip-done-bg);color:var(--chip-done-tx)}
+.st-reading{background:var(--chip-read-bg);color:var(--chip-read-tx)}
+.st-wish{background:var(--chip-wish-bg);color:var(--chip-wish-tx)}
+/* 在读进度条 */
+.sh-progress{
+  width:78%;height:4px;border-radius:3px;background:rgba(0,0,0,.22);
+  overflow:hidden;align-self:center;
+}
+.sh-progress > i{display:block;height:100%;background:var(--gold);border-radius:3px}
+
+/* 空状态 */
+.sh-empty{
+  grid-column:1/-1;text-align:center;color:var(--text-mute);
+  font-family:var(--serif);padding:60px 0;font-size:15px;
+}
+
+/* 脚注：提示数据可替换 */
+.sh-note{
+  max-width:1120px;margin:26px auto 0;font-size:12px;color:var(--text-mute);
+  text-align:center;line-height:1.7;
+}
+.sh-note b{color:var(--text-dim);font-weight:600}
+
+@media (prefers-reduced-motion: reduce){
+  .sh-cover,.sh-theme{transition:none!important}
+  .sh-book:hover .sh-cover{transform:none}
+}
+@media (max-width:560px){
+  .sh-books{justify-content:flex-start;overflow-x:auto;padding-bottom:6px}
+  .sh-books::-webkit-scrollbar{height:6px}
+  .sh-books::-webkit-scrollbar-thumb{background:var(--gold-soft);border-radius:3px}
+}
+</style>
+</head>
+<body>
+
+<header class="sh-head">
+  <div class="sh-titlewrap">
+    <h1 class="sh-title">书架<span class="dot">·</span>读过的与在读的</h1>
+    <p class="sh-sub">一席 · The Round Table — 书架板块（框架预览）</p>
+  </div>
+  <div class="sh-tools">
+    <span class="sh-count" id="shCount">— 本</span>
+    <button class="sh-theme" id="shTheme" aria-label="切换昼/夜主题" title="切换昼/夜">
+      <svg id="shIconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+      <svg id="shIconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" style="display:none"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5 5l1.7 1.7M17.3 17.3 19 19M19 5l-1.7 1.7M6.7 17.3 5 19"/></svg>
+    </button>
+  </div>
+</header>
+
+<nav class="sh-filters" id="shFilters" aria-label="按阅读状态筛选">
+  <button class="sh-chip" data-f="all" aria-pressed="true">全部 <span class="n" data-c="all">0</span></button>
+  <button class="sh-chip" data-f="reading" aria-pressed="false">在读 <span class="n" data-c="reading">0</span></button>
+  <button class="sh-chip" data-f="done" aria-pressed="false">读完 <span class="n" data-c="done">0</span></button>
+  <button class="sh-chip" data-f="wish" aria-pressed="false">想读 <span class="n" data-c="wish">0</span></button>
+</nav>
+
+<main class="sh-bookcase" id="shBookcase" aria-label="书架"></main>
+
+<p class="sh-note">
+  框架已就绪 —— 书单数据集中在脚本顶部的 <b>BOOKS</b> 数组，替换为你真实读过的书即可自动渲染。<br>
+  字段：<b>title</b> 书名 · <b>author</b> 作者 · <b>status</b>（done 读完 / reading 在读 / wish 想读）· <b>progress</b> 进度(0–100) · <b>note</b> 一句话。
+</p>
+
+<script>
+/* ============================================================
+   书架书单数据   ★ 在此粘贴你的真实书单即可（现在为名著样式占位）
+   status: 'done' 读完 | 'reading' 在读 | 'wish' 想读
+   progress: 仅 reading 需要，0–100
+   ============================================================ */
+const BOOKS = [
+  { title:'红楼梦',     author:'曹雪芹',        status:'done',    note:'满纸荒唐言' },
+  { title:'百年孤独',   author:'加西亚·马尔克斯', status:'done',    note:'马孔多的雨' },
+  { title:'1984',       author:'乔治·奥威尔',    status:'done',    note:'老大哥在看着你' },
+  { title:'活着',       author:'余华',          status:'done',    note:'为活着本身而活' },
+  { title:'三体',       author:'刘慈欣',        status:'reading', progress:62, note:'黑暗森林' },
+  { title:'人类简史',   author:'尤瓦尔·赫拉利',  status:'reading', progress:35, note:'从动物到上帝' },
+  { title:'围城',       author:'钱钟书',        status:'done',    note:'城外的人想冲进去' },
+  { title:'小王子',     author:'圣埃克苏佩里',   status:'done',    note:'驯养与玫瑰' },
+  { title:'老人与海',   author:'海明威',        status:'wish',    note:'人可以被毁灭' },
+  { title:'平凡的世界', author:'路遥',          status:'reading', progress:18, note:'黄土上的挣扎' },
+  { title:'瓦尔登湖',   author:'梭罗',          status:'wish',    note:'简朴地生活' },
+  { title:'追风筝的人', author:'卡勒德·胡赛尼',  status:'wish',    note:'为你千千万万遍' },
+];
+
+/* 经典书封配色（深胡桃/酒红/墨绿/藏青/紫檀…），按序循环，保证观感统一且有变化 */
+const PALETTE = [
+  ['#7a2e2e','#431616'], ['#2e4a3a','#142a24'], ['#2e3a5a','#141f38'],
+  ['#5a3a1e','#2e1c0e'], ['#3a2e4a','#1c1530'], ['#1e4a4a','#0e2828'],
+  ['#5a4a1e','#2e260e'], ['#4a2e3a','#281620'],
+];
+const STATUS_LABEL = { done:'读完', reading:'在读', wish:'想读' };
+
+const bookcase = document.getElementById('shBookcase');
+const countEl  = document.getElementById('shCount');
+let filter = 'all';
+
+/* 依据容器宽度估算每层放几本（响应式分层） */
+function shelfCapacity(){
+  const w = bookcase.clientWidth - 40;
+  const unit = Math.min(132, Math.max(104, w / 6)) + 18; // 书宽 + 间隙
+  return Math.max(2, Math.floor(w / unit));
+}
+function escapeHtml(s){ return String(s).replace(/[&<>"']/g, c => (
+  {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+function render(){
+  const list = BOOKS.filter(b => filter === 'all' || b.status === filter);
+  const cap = shelfCapacity();
+  const shelves = [];
+  for (let i = 0; i < list.length; i += cap) shelves.push(list.slice(i, i + cap));
+
+  bookcase.innerHTML = shelves.map(books => `
+    <section class="sh-shelf">
+      <div class="sh-books">${books.map(bookCard).join('')}</div>
+      <div class="sh-plank"></div>
+    </section>`).join('') || `<p class="sh-empty">这个分类下还没有书。</p>`;
+
+  const total = BOOKS.length;
+  countEl.textContent = `${filter === 'all' ? total : list.length} / ${total} 本`;
+}
+
+function bookCard(b, i){
+  const [c1, c2] = PALETTE[(b.title.charCodeAt(0) + i) % PALETTE.length];
+  const st = b.status;
+  const prog = st === 'reading' ? `<div class="sh-progress" title="进度 ${b.progress}%"><i style="width:${b.progress}%"></i></div>` : '';
+  return `
+    <article class="sh-book" tabindex="0" title="${escapeHtml(b.title)} · ${escapeHtml(b.author)}">
+      <div class="sh-cover" style="--c1:${c1};--c2:${c2}">
+        <div class="sh-cover-inner">
+          <div class="sh-cover-title">${escapeHtml(b.title)}</div>
+          <div class="sh-cover-author">${escapeHtml(b.author)}</div>
+        </div>
+      </div>
+      <div class="sh-meta">
+        <span class="sh-meta-title">${escapeHtml(b.title)}</span>
+        <span class="sh-status st-${st}">${STATUS_LABEL[st]}</span>
+        ${prog}
+      </div>
+    </article>`;
+}
+
+/* 筛选交互 */
+document.getElementById('shFilters').addEventListener('click', e => {
+  const btn = e.target.closest('.sh-chip'); if (!btn) return;
+  filter = btn.dataset.f;
+  document.querySelectorAll('.sh-chip').forEach(c =>
+    c.setAttribute('aria-pressed', String(c === btn)));
+  render();
+});
+
+/* 主题切换（与站点共用 rt-theme） */
+const root = document.documentElement;
+function syncThemeIcon(){
+  const light = root.dataset.theme === 'light';
+  document.getElementById('shIconMoon').style.display = light ? 'none' : '';
+  document.getElementById('shIconSun').style.display  = light ? '' : 'none';
+}
+document.getElementById('shTheme').addEventListener('click', () => {
+  root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+  try { localStorage.setItem('rt-theme', root.dataset.theme); } catch(e){}
+  syncThemeIcon();
+});
+syncThemeIcon();
+
+/* 响应式：窗口变化时重新分层 */
+let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(render, 150); });
+
+render();
+</script>
+</body>
+</html>

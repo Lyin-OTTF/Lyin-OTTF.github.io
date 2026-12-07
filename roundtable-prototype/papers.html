@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-paper="day"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>论文 · 理论研究 | 一席</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='6' y='4' width='20' height='24' rx='2' fill='%23F5EFE2'/%3E%3Crect x='10' y='10' width='12' height='2' fill='%23B4452C'/%3E%3Crect x='10' y='15' width='12' height='1.5' fill='%23A5422F'/%3E%3Crect x='10' y='20' width='8' height='1.5' fill='%23A5422F'/%3E%3C/svg%3E">
+<script>
+/* 仅在脚本可用时才隐藏首屏；脚本被拦截时内容依然可见 */
+document.documentElement.classList.add('js');
+document.addEventListener('DOMContentLoaded', () => document.body.classList.add('ready'));
+setTimeout(() => document.body.classList.add('ready'), 1200);
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700&amp;family=ZCOOL+XiaoWei&amp;family=LXGW+WenKai+TC:wght@400;700&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+/* ================= 纸上书斋 · 明亮学术风 ================= */
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --paper:#F5EFE2; --paper-2:#EDE5D2; --card:#FBF7EC;
+  --ink:#2F2A22; --ink-2:#655C4B; --ink-3:#9A917D;
+  --cin:#B4452C; --cin-deep:#8E3320; --cin-soft:rgba(180,69,44,.10);
+  --line:rgba(96,76,44,.20); --line-soft:rgba(96,76,44,.12);
+  --serif:"Noto Serif SC","Source Han Serif SC","STSong","SimSun",serif;
+  --kai:"LXGW WenKai TC","KaiTi","STKaiti",serif;
+  --disp:"ZCOOL XiaoWei","Noto Serif SC",serif;
+  --fs:18px;
+}
+:root[data-paper="night"]{
+  --paper:#1F1A13; --paper-2:#272117; --card:#282218;
+  --ink:#D9CFB9; --ink-2:#A99E86; --ink-3:#7C7261;
+  --cin:#C97F55; --cin-deep:#D98F64; --cin-soft:rgba(201,127,85,.13);
+  --line:rgba(200,180,140,.20); --line-soft:rgba(200,180,140,.12);
+}
+html{scroll-behavior:smooth}
+body{
+  background:var(--paper); color:var(--ink);
+  font:400 var(--fs)/1.92 var(--serif);
+  transition:opacity .45s ease;
+}
+html.js body{opacity:0}
+html.js body.ready{opacity:1}
+body.leaving{opacity:0}
+::selection{background:var(--cin);color:#FBF3E4}
+
+/* —— 纸质纹理三层：纤维噪点 + 渐晕 + 界栏 —— */
+.paper-tex{position:fixed;inset:0;z-index:1;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='0.055'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
+.paper-vig{position:fixed;inset:0;z-index:1;pointer-events:none;
+  background:radial-gradient(ellipse 120% 90% at 50% 42%,transparent 55%,rgba(112,84,40,.10) 100%)}
+:root[data-paper="night"] .paper-vig{background:radial-gradient(ellipse 120% 90% at 50% 42%,transparent 50%,rgba(0,0,0,.42) 100%)}
+.paper-rule{position:fixed;inset:14px;z-index:1;pointer-events:none;
+  border:1px solid var(--line-soft);border-radius:4px;
+  box-shadow:0 0 0 4px var(--paper),0 0 0 5px var(--line-soft)}
+@media(max-width:760px){.paper-rule{inset:8px;box-shadow:0 0 0 3px var(--paper),0 0 0 4px var(--line-soft)}}
+#app{position:relative;z-index:2}
+
+/* ================= 顶栏 ================= */
+#prog{position:fixed;top:0;left:0;height:2px;width:0;background:var(--cin);z-index:60;transition:width .12s linear}
+.top{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--paper) 88%,transparent);
+  backdrop-filter:blur(8px);border-bottom:1px solid var(--line-soft)}
+.top-in{max-width:1240px;margin:0 auto;padding:10px 26px;display:flex;align-items:center;gap:14px}
+.tb-back{font-family:var(--serif);font-size:13.5px;color:var(--ink-2);text-decoration:none;
+  border:1px solid var(--line);border-radius:999px;padding:4px 14px;transition:.18s;white-space:nowrap}
+.tb-back:hover{color:var(--cin);border-color:var(--cin)}
+.tb-title{flex:1;min-width:0;text-align:center;font-size:14px;color:var(--ink-2);letter-spacing:.08em;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb-title b{color:var(--ink);font-weight:600}
+.tb-acts{display:flex;align-items:center;gap:8px}
+.tbtn{font-family:var(--serif);font-size:12.5px;color:var(--ink-2);background:none;border:1px solid var(--line);
+  border-radius:999px;padding:4px 11px;cursor:pointer;transition:.18s;white-space:nowrap}
+.tbtn:hover{color:var(--cin);border-color:var(--cin)}
+.tbtn.on{background:var(--cin-soft);border-color:var(--cin);color:var(--cin)}
+.tbtn.mobile-only{display:none}
+
+/* ================= 门厅 ================= */
+.hub{max-width:1080px;margin:0 auto;padding:0 30px 80px}
+.hero{position:relative;text-align:center;padding:9vh 0 46px}
+.hero-kicker{display:inline-flex;align-items:center;gap:14px;font-size:13px;letter-spacing:.42em;
+  color:var(--ink-2);text-indent:.42em}
+.hero-kicker::before,.hero-kicker::after{content:"";width:46px;height:1px;background:var(--cin);opacity:.7}
+.hero-title{position:relative;display:inline-block;margin:22px 0 10px;font-family:var(--disp);
+  font-size:clamp(52px,8.5vw,86px);letter-spacing:.16em;text-indent:.16em;color:var(--ink);line-height:1.15}
+.hero-sub{font-size:15px;color:var(--ink-2);letter-spacing:.28em;text-indent:.28em}
+.seal{position:absolute;right:-64px;top:-18px;width:56px;height:56px;border-radius:7px;
+  background:var(--cin);color:#FBEFE2;display:grid;place-content:center;
+  font-family:var(--kai);font-size:17px;line-height:1.25;letter-spacing:2px;text-align:center;
+  transform:rotate(-4deg);box-shadow:0 3px 10px rgba(140,50,25,.28);user-select:none}
+:root[data-paper="night"] .seal{color:#1F1A13}
+.hero-stats{margin-top:34px;display:flex;justify-content:center;gap:0;flex-wrap:wrap}
+.hstat{padding:6px 26px;border-right:1px solid var(--line-soft);text-align:center}
+.hstat:last-child{border-right:0}
+.hstat b{display:block;font-family:var(--disp);font-size:26px;font-weight:400;color:var(--cin)}
+.hstat span{font-size:12px;color:var(--ink-3);letter-spacing:.18em}
+
+.preface{max-width:720px;margin:26px auto 0;padding:30px 38px 26px;background:var(--card);
+  border:1px solid var(--line-soft);border-radius:4px;position:relative;
+  box-shadow:0 2px 14px rgba(90,66,30,.06)}
+.preface::before{content:"序";position:absolute;top:-16px;left:30px;background:var(--cin);color:#FBEFE2;
+  font-family:var(--kai);font-size:14px;padding:3px 10px;border-radius:3px;letter-spacing:.2em;text-indent:.2em}
+:root[data-paper="night"] .preface::before{color:#1F1A13}
+.preface p{font-family:var(--kai);font-size:15.5px;line-height:2.05;color:var(--ink-2);margin:10px 0;text-align:justify}
+.preface p:first-of-type::first-letter{font-size:26px;color:var(--cin);font-weight:700}
+
+.hub-note{margin:70px 0 26px;text-align:center;font-size:12.5px;color:var(--ink-3);letter-spacing:.14em}
+.hub-note::before,.hub-note::after{content:"❦";color:var(--cin);margin:0 12px;font-size:11px}
+
+.part-sec{margin:38px 0}
+.part-head{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;border-bottom:2px solid var(--line);padding-bottom:12px;position:relative}
+.part-head::after{content:"";position:absolute;left:0;bottom:-2px;width:64px;height:2px;background:var(--cin)}
+.part-name{font-family:var(--disp);font-size:27px;letter-spacing:.14em}
+.part-tag{font-size:13px;color:var(--ink-2);font-family:var(--kai)}
+.part-meta{margin-left:auto;font-size:12px;color:var(--ink-3);letter-spacing:.1em}
+.essays{margin-top:20px;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.ecard{position:relative;cursor:pointer;background:var(--card);border:1px solid var(--line-soft);border-radius:4px;
+  padding:20px 22px 16px;transition:.2s;display:flex;flex-direction:column;gap:9px;overflow:hidden}
+.ecard:hover{transform:translateY(-3px);border-color:var(--cin);box-shadow:0 8px 22px rgba(120,80,30,.10)}
+.ecard-top{display:flex;align-items:baseline;gap:10px}
+.ecard-no{font-family:var(--disp);font-size:15px;color:var(--cin);letter-spacing:.05em}
+.ecard-title{font-size:17.5px;font-weight:600;color:var(--ink);letter-spacing:.02em}
+.ecard-alias{margin-left:auto;font-family:var(--kai);font-size:12px;color:var(--cin);
+  border:1px solid var(--line);border-radius:999px;padding:1px 10px;white-space:nowrap}
+.ecard-take{font-family:var(--kai);font-size:13.5px;line-height:1.8;color:var(--ink-2);
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ecard-meta{margin-top:auto;display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--ink-3);letter-spacing:.08em}
+.read-seal{margin-left:auto;font-family:var(--kai);font-size:11px;color:#FBEFE2;background:var(--cin);
+  border-radius:3px;padding:1px 7px;transform:rotate(-3deg);letter-spacing:.1em}
+:root[data-paper="night"] .read-seal{color:#1F1A13}
+.refcard{margin-top:8px;cursor:pointer;background:var(--card);border:1px solid var(--line-soft);border-radius:4px;
+  padding:20px 22px;display:flex;align-items:center;gap:16px;transition:.2s}
+.refcard:hover{border-color:var(--cin);transform:translateY(-3px)}
+.refcard .no{font-family:var(--disp);font-size:15px;color:var(--cin)}
+.refcard b{font-size:16.5px;font-weight:600}
+.refcard span{font-size:12.5px;color:var(--ink-3);margin-left:auto;letter-spacing:.08em}
+.hub-foot{margin-top:70px;text-align:center;display:flex;flex-direction:column;gap:14px;align-items:center}
+.hub-foot .note{font-size:12px;color:var(--ink-3);letter-spacing:.1em;font-family:var(--kai)}
+
+/* ================= 展读页 ================= */
+#reader{display:none}
+#reader.on{display:block}
+#hub.hide{display:none}
+.reader-grid{max-width:1240px;margin:0 auto;padding:34px 26px 90px;display:grid;
+  grid-template-columns:228px minmax(0,1fr) 250px;gap:40px;align-items:start}
+/* 左：篇目栏 */
+.rail{position:sticky;top:72px;max-height:calc(100vh - 92px);overflow-y:auto;padding-right:6px;scrollbar-width:thin}
+.rail::-webkit-scrollbar{width:4px}
+.rail::-webkit-scrollbar-thumb{background:var(--line);border-radius:2px}
+.rail-part{margin-bottom:16px}
+.rail-part-name{font-family:var(--disp);font-size:14.5px;letter-spacing:.2em;color:var(--ink-3);
+  margin:8px 0 6px;display:flex;align-items:center;gap:8px}
+.rail-part-name::after{content:"";flex:1;height:1px;background:var(--line-soft)}
+.rail-essay{display:flex;align-items:center;gap:8px;padding:5px 10px;font-size:13.5px;color:var(--ink-2);
+  cursor:pointer;border-radius:3px;border-left:2px solid transparent;transition:.15s;line-height:1.5}
+.rail-essay:hover{color:var(--cin);background:var(--cin-soft)}
+.rail-essay.cur{color:var(--cin);border-left-color:var(--cin);font-weight:600;background:var(--cin-soft)}
+.rail-essay .rk{margin-left:auto;font-size:11px;color:var(--cin);opacity:0;flex:none}
+.rail-essay.done .rk{opacity:.9}
+.rail-subs{margin:2px 0 6px;padding-left:18px}
+.rail-sub{font-size:12px;color:var(--ink-3);padding:2.5px 8px;cursor:pointer;border-radius:3px;line-height:1.5}
+.rail-sub:hover,.rail-sub.cur{color:var(--cin)}
+/* 中：正文 */
+.article{max-width:660px;margin:0 auto;min-width:0}
+.a-kicker{display:flex;align-items:center;gap:12px;font-size:12.5px;letter-spacing:.3em;color:var(--cin);text-indent:.3em}
+.a-kicker::before{content:"";width:30px;height:1px;background:var(--cin)}
+.a-title{font-family:var(--disp);font-size:clamp(30px,4.4vw,40px);letter-spacing:.06em;line-height:1.4;margin:14px 0 6px}
+.a-meta{display:flex;align-items:center;gap:14px;font-size:12.5px;color:var(--ink-3);letter-spacing:.1em;flex-wrap:wrap}
+/* 导读卡 */
+.guide{margin:26px 0 30px;border:1px dashed var(--cin);border-radius:5px;background:var(--cin-soft);
+  padding:18px 22px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.guide div{min-width:0}
+.guide b{display:block;font-family:var(--kai);font-size:13px;color:var(--cin);letter-spacing:.16em;margin-bottom:7px}
+.guide p{font-family:var(--kai);font-size:13.8px;line-height:1.85;color:var(--ink-2);text-align:justify}
+/* 概念卡（移动端内联版） */
+.concepts-inline{display:none}
+/* 正文块 */
+.bl{margin:0 0 26px;transition:opacity .6s ease,transform .6s ease}
+.bl:not(.in){opacity:0;transform:translateY(10px)}
+.bl p{text-align:justify}
+/* —— 关键词加粗 / 重点句勾画 / 段落解读 —— */
+.kw{font-weight:700;color:var(--ink);background:linear-gradient(transparent 60%,var(--cin-soft) 60%)}
+.key{font-style:normal;font-weight:600;color:var(--cin-deep);border-bottom:2px solid rgba(180,69,44,.34);padding-bottom:1px}
+.pnote{display:flex;gap:11px;align-items:flex-start;margin:12px 0 4px;padding:9px 13px;
+  border-left:2px solid var(--cin);border-radius:0 3px 3px 0;
+  background:color-mix(in srgb,var(--cin-soft) 55%,transparent)}
+.pnote .pnb{flex:none;font-family:var(--kai);font-size:10.5px;color:var(--cin);letter-spacing:.18em;
+  writing-mode:vertical-rl;line-height:1;padding-top:3px;opacity:.85}
+.pnote .pnt{font-family:var(--kai);font-size:13.8px;line-height:1.85;color:var(--ink-2);text-align:justify}
+body.no-note .pnote{display:none}
+/* —— 篇末总结与价值 —— */
+.essay-end{margin:52px 0 10px;border:1px solid var(--line);border-radius:5px;background:var(--card);
+  padding:28px 30px 24px;position:relative;box-shadow:0 3px 16px rgba(90,66,30,.07)}
+.essay-end::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--cin);border-radius:5px 0 0 5px}
+.ee-row{display:flex;align-items:baseline;gap:12px;margin-bottom:12px}
+.ee-row:not(:first-child){margin-top:24px;padding-top:20px;border-top:1px dashed var(--line-soft)}
+.ee-seal{flex:none;width:26px;height:26px;border-radius:3px;background:var(--cin);color:#FBEFE2;
+  font-family:var(--kai);font-size:14px;display:grid;place-content:center;transform:rotate(-3deg)}
+:root[data-paper="night"] .ee-seal{color:#1F1A13}
+.ee-row h3{font-family:var(--disp);font-size:19px;font-weight:400;letter-spacing:.1em;color:var(--ink)}
+.essay-end p{font-size:15.5px;line-height:2;color:var(--ink-2);text-align:justify}
+.essay-end p + p{margin-top:12px}
+.bl .tm{color:var(--cin-deep);border-bottom:1px dotted var(--cin);text-decoration:none;font-weight:500}
+.bl-part{margin:44px 0 26px;display:flex;align-items:baseline;gap:14px;scroll-margin-top:86px}
+.bl-part .pn{font-family:var(--disp);font-size:14px;color:var(--cin);border:1px solid var(--cin);
+  border-radius:3px;padding:2px 9px;letter-spacing:.1em;flex:none}
+.bl-part .pt{font-family:var(--disp);font-size:21px;letter-spacing:.08em;color:var(--ink)}
+.bl-part::after{content:"";flex:1;height:1px;background:var(--line-soft);align-self:center}
+.bl-num{text-align:center;color:var(--ink-3);font-family:var(--disp);letter-spacing:.4em;text-indent:.4em;font-size:14px;margin:34px 0 26px}
+.bl-formula{margin:30px auto;padding:20px 12px;text-align:center;border-top:1px solid var(--line-soft);
+  border-bottom:1px solid var(--line-soft);font-family:var(--serif);font-size:19px;letter-spacing:.06em;color:var(--ink)}
+.bl-li{padding-left:34px;position:relative}
+.bl-li b{position:absolute;left:0;top:0;color:var(--cin);font-family:var(--disp);font-weight:400}
+/* 尾部导航 */
+.pn-nav{margin-top:52px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pn-nav a{cursor:pointer;text-decoration:none;border:1px solid var(--line-soft);border-radius:4px;background:var(--card);
+  padding:14px 18px;transition:.2s;min-width:0}
+.pn-nav a:hover{border-color:var(--cin)}
+.pn-nav a.nx{text-align:right}
+.pn-nav .lab{font-size:11.5px;color:var(--ink-3);letter-spacing:.2em;display:block;margin-bottom:5px}
+.pn-nav .tt{font-size:15px;font-weight:600;color:var(--ink-2);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pn-nav a:hover .tt{color:var(--cin)}
+.a-end{margin-top:46px;text-align:center;color:var(--ink-3);font-size:12px;letter-spacing:.5em;text-indent:.5em}
+/* 右：边注 */
+.margin-col{position:sticky;top:72px;max-height:calc(100vh - 92px);overflow-y:auto;scrollbar-width:none;padding-left:4px}
+.margin-col::-webkit-scrollbar{display:none}
+.ccard{background:var(--card);border:1px solid var(--line-soft);border-left:3px solid var(--cin);border-radius:4px;
+  padding:14px 16px;margin-bottom:14px;transition:.2s}
+.ccard:hover{box-shadow:0 5px 16px rgba(120,80,30,.10);transform:translateX(-2px)}
+.ccard b{display:block;font-family:var(--kai);font-size:13.5px;color:var(--cin);margin-bottom:6px;letter-spacing:.04em}
+.ccard p{font-size:12.8px;line-height:1.8;color:var(--ink-2);text-align:justify}
+.margin-note{font-size:11.5px;color:var(--ink-3);font-family:var(--kai);line-height:1.8;margin-top:4px;padding-left:2px}
+/* 参考文献（展读形态） */
+.refgrp{margin-bottom:30px}
+.refgrp h3{font-family:var(--disp);font-size:18px;color:var(--cin);letter-spacing:.1em;margin-bottom:12px;
+  display:flex;align-items:center;gap:12px}
+.refgrp h3::after{content:"";flex:1;height:1px;background:var(--line-soft)}
+.refgrp li{list-style:none;padding:7px 0 7px 26px;border-bottom:1px dashed var(--line-soft);position:relative;font-size:15.5px;color:var(--ink-2)}
+.refgrp li::before{content:"◦";position:absolute;left:6px;color:var(--cin)}
+
+/* ================= 移动端抽屉目录 ================= */
+#tocMask{position:fixed;inset:0;background:rgba(30,22,12,.44);z-index:70;opacity:0;pointer-events:none;transition:.25s}
+#tocMask.on{opacity:1;pointer-events:auto}
+#tocDrawer{position:fixed;top:0;left:0;bottom:0;width:min(300px,84vw);background:var(--paper);z-index:71;
+  transform:translateX(-102%);transition:transform .28s ease;overflow-y:auto;padding:18px 18px 30px;border-right:1px solid var(--line-soft)}
+#tocDrawer.on{transform:none}
+#tocDrawer .dr-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+#tocDrawer .dr-head b{font-family:var(--disp);letter-spacing:.2em;font-size:16px}
+#tocDrawer .tbtn{margin:0}
+#tocDrawer .rail{position:static;max-height:none;overflow:visible;padding:0}
+
+/* ================= 响应式 ================= */
+@media(max-width:1060px){
+  .reader-grid{grid-template-columns:minmax(0,1fr) 250px;gap:30px}
+  .rail{display:none}
+  .concepts-inline{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:0 0 30px}
+  .concepts-inline .ccard{margin:0}
+  .margin-col{display:none}
+}
+@media(max-width:760px){
+  body{font-size:16.5px}
+  .tb-back{font-size:0;padding:5px 11px}
+  .tb-back::before{content:"←";font-size:14px}
+  .nt{display:none}
+  .hub{padding:0 18px 60px}
+  .hero{padding:6vh 0 34px}
+  .seal{right:6px;top:-26px;width:46px;height:46px;font-size:14px}
+  .hstat{padding:6px 14px}
+  .hstat b{font-size:20px}
+  .preface{padding:24px 20px 18px}
+  .essays{grid-template-columns:1fr}
+  .guide{grid-template-columns:1fr;gap:14px;padding:16px 18px}
+  .reader-grid{grid-template-columns:1fr;padding:22px 16px 70px;gap:0}
+  .concepts-inline{grid-template-columns:1fr}
+  .tbtn.mobile-only{display:inline-block}
+  .pn-nav{grid-template-columns:1fr}
+  .pn-nav a.nx{text-align:left}
+  .top-in{padding:8px 14px;gap:8px}
+  .tb-title{font-size:12.5px}
+}
+@media(prefers-reduced-motion:reduce){
+  .bl{transition:none}
+  .bl:not(.in){opacity:1;transform:none}
+  body{transition:none}
+}
+</style>
+</head>
+<body class="ready">
+<div class="paper-tex"></div>
+<div class="paper-vig"></div>
+<div class="paper-rule"></div>
+<div id="prog"></div>
+
+<div class="top" id="topBar">
+  <div class="top-in">
+    <a class="tb-back" id="backLink" href="index.html">← 返回桌面</a>
+    <div class="tb-title" id="tbTitle"><b>理论研究</b> · 论文书斋</div>
+    <div class="tb-acts">
+      <button class="tbtn mobile-only" id="tocBtn">篇目</button>
+      <button class="tbtn on" id="noteBtn" title="段落解读 开 / 关">解读<i class="nt"> 开</i></button>
+      <button class="tbtn" id="fsBtn" title="正文字号">字 中</button>
+      <button class="tbtn" id="nightBtn" title="夜纸 / 晨纸">夜纸</button>
+    </div>
+  </div>
+</div>
+
+<div id="app">
+  <!-- ============ 门厅 ============ -->
+  <main class="hub" id="hub">
+    <section class="hero">
+      <span class="hero-kicker">个人思想集 · 论文书斋</span>
+      <h1 class="hero-title">理论研究<span class="seal">李氏<br>印存</span></h1>
+      <div class="hero-sub">第一版 · 【中】李晨阳 著</div>
+      <div class="hero-stats" id="heroStats"><div class="hstat"><b>17</b><span>篇 目</span></div>
+     <div class="hstat"><b>12.7 万</b><span>全 文 字 数</span></div>
+     <div class="hstat"><b>5.3</b><span>小时通读</span></div>
+     <div class="hstat"><b>24</b><span>条参考文献</span></div></div>
+    </section>
+
+    <section class="preface" id="prefaceBox"><p>本书的开篇，首先很高兴你的到来，这本书是我目前根据自身的一点点浅薄之见而整理构思出来的一本思想集，本书占大头的心理学部分是我目前研究得相对深一点的部分，也是我最初想为主题的，本来一开始我打算只写心理学，直到后面我发现有太多论题可以写，我们当下生活中不光光是只有心理问题，乃至于还有社会问题等等。于是，这本书原本打算以心理学的名义出版的初衷也不得不改变了，也就有了现在这本《理论研究》了。</p><p>当然了，心理学依旧是这本书的大头，我针对一些心理现象提出了一些概念，有些概念是我独自创立的，在当今学术视角有一定创新程度与新视角的，当然，既然作为研究心理学的人，于是理论来源当然也离不开各种心理学原著，于是在我提出的理论中肯定有当今现有学术成果的影子。但是不可否认的是，与其说我这本书是想在当今学术研究上以完全标新立异的存在，倒不如说我这本书是在当今学术成果中兼收并蓄再创新，综合之后再综合的成果，这也是我这本书的心理学部分想要达到的目标。另外，我深知本书对心理学的研究也有相当的局限性，实际上，我们很多人都对心理学无知乃至于误解，但是学有成术的人当然也看得出来，我的理论集很多都是理论研究与探讨，涉及到科学的样本统计以及实例研究等的缺失，导致有些时候我的理论没有足够的说服力。对于此，我深感遗憾，毕竟心理学等都是出于我个人兴趣研究，而且我本科专业也并非心理学相关专业，于是很多论题，我都已经根据自身经验与深入研究，并尽可能的保持严谨与客观理性讨论，同时，我想说的是有一些我自创的心理学概念，是我自己亲身经历了某些事以后，在我深深的感受过之后复盘与总结出来的，同时我也在结合很多心理学作品与概念相结合，我相信，即使看似缺少科学论证的手段，我的理论亦有值得探讨的空间，同时能给读者朋友们以裨益。</p><p>在心理学章节结束以后，我还探讨了一些社会学的论题，关于社会学，我觉得这是在研究心理学时难以避免接触到的学科，就像研究物理那也要研究数学一样。我讨论了一些社会学论题之时也部分融入了心理学，当然，还有后面的单独一篇哲学和经济学论题，其作为独立论题，为了不依赖心理学，我就尽可能的以单独学科性来讨论，希望可以给读者朋友们带来一些启发，如有不足，还请多指教。</p><p>学无止境，说到最后，我仍想提醒读者朋友们，这本作为我第一本思想集，不成熟与不正确的地方当然存在，在此，仍希望读者朋友们不吝赐教。</p></section>
+
+    <div class="hub-note">书 斋 四 架 · 按 部 分 展 读</div>
+    <div id="partSecs"><section class="part-sec" id="hub-psy">
+      <div class="part-head">
+        <span class="part-name">甲 · 心理学部分</span>
+        <span class="part-tag">研究最深的部分，也是全书的大头</span>
+        <span class="part-meta">11 篇 · 9.5 万字</span>
+      </div>
+      <div class="essays">
+        <div class="ecard" data-e="beili">
+          <div class="ecard-top">
+            <span class="ecard-no">1·一</span>
+            <span class="ecard-title">论悲观型理性主义</span>
+            <span class="ecard-alias">悲理</span>
+          </div>
+          <div class="ecard-take">一面照自己的镜子：识别“用理性包装悲观立场”的时刻，警惕自己的立场先行与群体盲从。</div>
+          <div class="ecard-meta"><span>10,562 字</span><span>·</span><span>约 26 分钟</span>
+            <span class="read-seal" data-seal="beili" style="display:none">已读</span></div>
+        </div>
+        <div class="ecard" data-e="shiyi">
+          <div class="ecard-top">
+            <span class="ecard-no">1·二</span>
+            <span class="ecard-title">时遗论</span>
+            <span class="ecard-alias">遗忘的功课</span>
+          </div>
+          <div class="ecard-take">“感受具有当下性”——不把此刻的情绪放大为永恒，时间与钝化本身就是疗愈的一部分。</div>
+          <div class="ecard-meta"><span>7,399 字</span><span>·</span><span>约 18 分钟</span>
+            <span class="read-seal" data-seal="shiyi" style="display:none">已读</span></div>
+        </div>
+        <div class="ecard" data-e="ice">
+          <div class="ecard-top">
+            <span class="ecard-no">1·三</span>
+            <span class="ecard-title">内循环情感</span>
+            <span class="ecard-alias">出不了圈的感情</span>
+          </div>
+          <div class="ecard-take">一个量化模型（ice 公式）加两个自保策略：守住边界感，让“瓶子”里始终有多种依赖。</div>
+          <div class="ecard-meta"><span>13,379 字</span><span>·</span><span>约 33 分钟</span>
+            <span class="read-seal" data-seal="ice" style="display:none">已读</span></div>
+        </div>
+        <div class="ecard" data-e="fact">
+          <div class="ecard-top">
+            <span class="ecard-no">1·四</span>
+            <span class="ecard-title">人生事实与现实基础</span>
+            <span class="ecard-alias">修复的两块地基</span>
+          </div>
+          <div class="ecard-take">一对“上层建筑与经济基础”式的概念：意识形态层面的人生事实，加上生存资源层面的现实基础。</div>
+          <div class="ecard-meta"><span>7,572 字</span><span>·</span><span>约 19 分钟</span>
+            <span class="read-seal" data-seal="fact" style="display:none">已读</span></div>
+        </div>
+        <div class="ecard" data-e="judge">
+          <div class="ecard-top">
+            <span class="ecard-no">1·五</span>
+            <span class="ecard-title">第一判断</span>
+            <span class="ecard-alias">下意识的机关</span>
+          </div>
+          <div class="ecard-take">把第一判断当作手段：让坏消息经过它的重新审读，化解不当情感，“允许一切发生”。</div>
+          <div class="ecard-meta"><span>3,159 字</span><span>·</span><span>约 8 分钟</span>
+            <span class="read-seal" data-seal="judge" style="display:none">已读</span></div>
+        </div>
+        <div class="ecard" data-e="relate">
+          <div class="ecard-top">
+            <span class="ecard-no">1·六</span>
+            <span class="ecard-title">人际关系及其要素准则</span>
+            <span class="ecard-alias">烦恼之源</span>
+          </div>
+          <div class="ecard-take">以客观的人为中心，而非主观的关系；分清亲情、爱情、友情各自的运作与维护要素。</div>
+          <div class="ecard-meta"><span>9,286 字</span><span>·</span><span>约 23 分钟</span>
+            <span class="read-seal" data-seal="relate" style="display:none">已读</span></div>
+        </div>
+        <div class="ecard" data-e="love">
+          <div class="ecard-top">
+            <span class="ecard-no">1·七</span>
+            <span class="ecard-title">爱情论</span>
+            <span class="ecard-alias">最敏感的神经</span>
+          </div>
+          <div class="ecard-take">长久的爱情建立在深厚友情之上（相伴之爱）；承认欲望不等于放纵；爱情需要双向的动态建设。</div>
+          <div class="ecard-meta"><span>19,705 字</span><span>·</span><span>约 49 分钟</span>
+            <span class="read-seal" data-seal="love" style="display:none">已读</span></div>
+        </div>
+        <div class="ecard" data-e="edu">
+          <div class="ecard-top">
+            <span class="ecard-no">1·八</span>
+            <span class="ecard-title">关于教育</span>
+            <span class="ecard-alias">家庭这所学校的课题</span>
+          </div>
+          <div class="ecard-take">暴力是教育能力不足的下策；尊重与引导优于操控，保留孩子的理性培养机制。</div>
+          <div class="ecard-meta"><span>6,091 字</span><span>·</span><span>约 15 分钟</span>
+            <span class="read-seal" data-seal="edu" style="display:none">已读</span></div>
+        </div>
+        <div class="ecard" data-e="transfer">
+          <div class="ecard-top">
+            <span class="ecard-no">1·九</span>
+            <span class="ecard-title">转移性恐惧</span>
+            <span class="ecard-alias">困在旧关系里</span>
+          </div>
+          <div class="ecard-take">转移性恐惧的三个形成条件——投入多、结束猛、好处不再有；以及一条自救路径：平替与遗忘，先把现实基础重新搭起来。</div>
+          <div class="ecard-meta"><span>7,057 字</span><span>·</span><span>约 18 分钟</span>
+            <span class="read-seal" data-seal="transfer" style="display:none">已读</span></div>
+        </div>
+        <div class="ecard" data-e="anxiety">
+          <div class="ecard-top">
+            <span class="ecard-no">1·十</span>
+            <span class="ecard-title">焦虑倾向与主体性研究</span>
+            <span class="ecard-alias">自救的终点</span>
+          </div>
+          <div class="ecard-take">焦虑倾向短期靠认知与行为缓解，长期靠主体性；而主体性靠现实基础和一次次选择后的承担。</div>
+          <div class="ecard-meta"><span>7,480 字</span><span>·</span><span>约 19 分钟</span>
+            <span class="read-seal" data-seal="anxiety" style="display:none">已读</span></div>
+        </div>
+        <div class="ecard" data-e="intro">
+          <div class="ecard-top">
+            <span class="ecard-no">1·11</span>
+            <span class="ecard-title">心理学概论</span>
+            <span class="ecard-alias">九篇收束成一页地图</span>
+          </div>
+          <div class="ecard-take">一张概念地图：防悲理 → 人生事实与现实基础 → 人际关系 → 爱情 → 内循环 → 第一判断 → 时遗论。</div>
+          <div class="ecard-meta"><span>3,484 字</span><span>·</span><span>约 9 分钟</span>
+            <span class="read-seal" data-seal="intro" style="">已读</span></div>
+        </div></div>
+    </section><section class="part-sec" id="hub-soc">
+      <div class="part-head">
+        <span class="part-name">乙 · 社会学部分</span>
+        <span class="part-tag">心理学照进人群与社会</span>
+        <span class="part-meta">3 篇 · 2 万字</span>
+      </div>
+      <div class="essays">
+        <div class="ecard" data-e="exam">
+          <div class="ecard-top">
+            <span class="ecard-no">2·一</span>
+            <span class="ecard-title">应试教育论</span>
+            <span class="ecard-alias">被筛选的青春</span>
+          </div>
+          <div class="ecard-take">唯一性是应试教育的本质；教育焦虑源于名额与资源，而非孩子不够努力。</div>
+          <div class="ecard-meta"><span>4,957 字</span><span>·</span><span>约 12 分钟</span>
+            <span class="read-seal" data-seal="exam" style="display:none">已读</span></div>
+        </div>
+        <div class="ecard" data-e="crowd">
+          <div class="ecard-top">
+            <span class="ecard-no">2·二</span>
+            <span class="ecard-title">群体论</span>
+            <span class="ecard-alias">乌合之众的前后文</span>
+          </div>
+          <div class="ecard-take">群体必有利益与阶级；识别群体无意识与排外性，做清醒的参与者而非盲从者。</div>
+          <div class="ecard-meta"><span>6,883 字</span><span>·</span><span>约 17 分钟</span>
+            <span class="read-seal" data-seal="crowd" style="display:none">已读</span></div>
+        </div>
+        <div class="ecard" data-e="gender">
+          <div class="ecard-top">
+            <span class="ecard-no">2·三</span>
+            <span class="ecard-title">性禁忌：两性问题</span>
+            <span class="ecard-alias">不可言说之物</span>
+          </div>
+          <div class="ecard-take">禁忌制造压抑，压抑制造扭曲；正视欲望与差异，拒绝挑起无意义的对立。</div>
+          <div class="ecard-meta"><span>8,307 字</span><span>·</span><span>约 21 分钟</span>
+            <span class="read-seal" data-seal="gender" style="display:none">已读</span></div>
+        </div></div>
+    </section><section class="part-sec" id="hub-phi">
+      <div class="part-head">
+        <span class="part-name">丙 · 哲学部分</span>
+        <span class="part-tag">独立成篇的形而上追问</span>
+        <span class="part-meta">2 篇 · 4205字</span>
+      </div>
+      <div class="essays">
+        <div class="ecard" data-e="nihil">
+          <div class="ecard-top">
+            <span class="ecard-no">3·一</span>
+            <span class="ecard-title">虚无的真理，形式的路上</span>
+            <span class="ecard-alias">驳虚无主义</span>
+          </div>
+          <div class="ecard-take">意义由感知存在赋予绝对存在——把主客颠倒才推出了“一切皆虚无”；生存与赋予意义本身即是回答。</div>
+          <div class="ecard-meta"><span>2,785 字</span><span>·</span><span>约 7 分钟</span>
+            <span class="read-seal" data-seal="nihil" style="display:none">已读</span></div>
+        </div>
+        <div class="ecard" data-e="death">
+          <div class="ecard-top">
+            <span class="ecard-no">3·二</span>
+            <span class="ecard-title">死之意志</span>
+            <span class="ecard-alias">以死反证生</span>
+          </div>
+          <div class="ecard-take">以死观生：死亡的死寂无力调动生的悸动——“书死弥章，反证生之意志”。</div>
+          <div class="ecard-meta"><span>1,420 字</span><span>·</span><span>约 4 分钟</span>
+            <span class="read-seal" data-seal="death" style="display:none">已读</span></div>
+        </div></div>
+    </section><section class="part-sec" id="hub-eco">
+      <div class="part-head">
+        <span class="part-name">丁 · 经济学部分</span>
+        <span class="part-tag">市场时代的生存检讨</span>
+        <span class="part-meta">1 篇 · 7350字</span>
+      </div>
+      <div class="essays">
+        <div class="ecard" data-e="consum">
+          <div class="ecard-top">
+            <span class="ecard-no">4·一</span>
+            <span class="ecard-title">消费制度</span>
+            <span class="ecard-alias">市场的子民</span>
+          </div>
+          <div class="ecard-take">看懂流动性、营销强制性与内卷工作制的联动，在市场时代给自己留一份自主。</div>
+          <div class="ecard-meta"><span>7,350 字</span><span>·</span><span>约 18 分钟</span>
+            <span class="read-seal" data-seal="consum" style="display:none">已读</span></div>
+        </div></div>
+    </section></div>
+
+    <div class="part-sec">
+      <div class="part-head"><span class="part-name">附录</span><span class="part-tag">理论来源 · 自藏书目</span></div>
+      <div class="refcard" id="refCard">
+        <span class="no">附</span><b>参考文献</b><span id="refMeta">24 条 · 均为作者研读原著</span>
+      </div>
+    </div>
+
+    <div class="hub-foot">
+      <div class="note">全书正文一字未改 · 仅作分段与篇章编排 · 概念卡与导读为展读提示</div>
+      <a class="tb-back" href="index.html" data-leave="">← 返回桌面</a>
+    </div>
+  </main>
+
+  <!-- ============ 展读页 ============ -->
+  <section id="reader">
+    <div class="reader-grid">
+      <nav class="rail" id="rail" aria-label="篇目导航"></nav>
+      <article class="article" id="article"></article>
+      <aside class="margin-col" id="marginCol"></aside>
+    </div>
+  </section>
+</div>
+
+<div id="tocMask"></div>
+<div id="tocDrawer">
+  <div class="dr-head"><b>篇 目</b><button class="tbtn" id="tocClose">收起</button></div>
+  <nav class="rail" id="railM" aria-label="篇目导航"></nav>
+</div>
+
+<script src="papers-data.js"></script>
+<script src="papers-notes.js"></script>
+<script>
+(() => {
+'use strict';
+const D = window.PAPERS;
+const $ = s => document.querySelector(s);
+const LS = {
+  get(k, d){ try{ const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+};
+const K_READ = 'rt-paper-read', K_FS = 'rt-paper-fs', K_NIGHT = 'rt-paper-night', K_POS = 'rt-paper-pos', K_NOTE = 'rt-paper-note';
+let readMap = LS.get(K_READ, {});
+const allEssays = D.parts.flatMap(p => p.essays);
+const essayMap = Object.fromEntries(allEssays.map(e => [e.id, e]));
+const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const wan = n => n >= 10000 ? (n/10000).toFixed(1).replace(/\.0$/,'') + ' 万' : String(n);
+const fmt = n => n.toLocaleString('en-US');
+
+/* 标记渲染：重点句 > 关键词加粗 > 全局术语，按优先级占位，互不重叠 */
+const NOTES = window.PAPER_NOTES || {};
+function markRanges(text, eid, bi){
+  const N = NOTES[eid] || {};
+  const cand = [];
+  const push = (s, type, prio) => {
+    if(!s || s.length < 2) return;
+    let i = text.indexOf(s);
+    while(i > -1){ cand.push({s:i, e:i+s.length, type, prio, len:s.length}); i = text.indexOf(s, i+1); }
+  };
+  ((N.key || {})[bi] || []).forEach(s => push(s, 'key', 3));
+  ((N.bold || {})[bi] || []).forEach(s => push(s, 'kw', 2));
+  D.terms.forEach(t => push(t, 'tm', 1));
+  cand.sort((a,b) => b.prio - a.prio || b.len - a.len || a.s - b.s);
+  const taken = [];
+  for(const c of cand){
+    if(taken.some(r => c.s < r.e && c.e > r.s)) continue;
+    taken.push(c);
+  }
+  taken.sort((a,b) => a.s - b.s);
+  let out = '', pos = 0;
+  for(const r of taken){
+    out += esc(text.slice(pos, r.s));
+    const tag = r.type === 'key' ? 'em' : r.type === 'kw' ? 'strong' : 'span';
+    out += `<${tag} class="${r.type}">${esc(text.slice(r.s, r.e))}</${tag}>`;
+    pos = r.e;
+  }
+  return out + esc(text.slice(pos));
+}
+const rich = (s, eid, bi) => markRanges(s, eid, bi);
+const cnNum = n => '一二三四五六七八九十'[n-1] || n;
+
+/* ============ 状态 ============ */
+const FSTEPS = ['17px','18px','19.5px']; let fsIdx = LS.get(K_FS, 1);
+function applyFS(){ document.documentElement.style.setProperty('--fs', FSTEPS[fsIdx]); $('#fsBtn').textContent = '字 ' + ('小中大'[fsIdx]||'中'); }
+function cycleFS(){ fsIdx = (fsIdx+1) % FSTEPS.length; LS.set(K_FS, fsIdx); applyFS(); }
+
+let night = LS.get(K_NIGHT, false);
+function applyNight(){ document.documentElement.dataset.paper = night ? 'night' : 'day'; $('#nightBtn').textContent = night ? '晨纸' : '夜纸'; $('#nightBtn').classList.toggle('on', night); }
+function toggleNight(){ night = !night; LS.set(K_NIGHT, night); applyNight(); }
+
+let noteOn = LS.get(K_NOTE, true);
+function applyNote(){
+  document.body.classList.toggle('no-note', !noteOn);
+  $('#noteBtn').classList.toggle('on', noteOn);
+  $('#noteBtn').innerHTML = '解读<i class="nt"> ' + (noteOn ? '开' : '关') + '</i>';
+}
+function toggleNote(){ noteOn = !noteOn; LS.set(K_NOTE, noteOn); applyNote(); }
+
+/* ============ 门厅渲染 ============ */
+function renderHub(){
+  const m = D.meta;
+  $('#heroStats').innerHTML =
+    `<div class="hstat"><b>${m.essays}</b><span>篇 目</span></div>
+     <div class="hstat"><b>${wan(m.chars)}</b><span>全 文 字 数</span></div>
+     <div class="hstat"><b>${(m.minutes/60).toFixed(1)}</b><span>小时通读</span></div>
+     <div class="hstat"><b>${m.refsCount}</b><span>条参考文献</span></div>`;
+  $('#prefaceBox').innerHTML = '<p>' + D.meta.preface.map(esc).join('</p><p>') + '</p>';
+  const partNo = {psy:'甲', soc:'乙', phi:'丙', eco:'丁'};
+  $('#partSecs').innerHTML = D.parts.map((p,pi) => {
+    const chars = p.essays.reduce((s,e)=>s+e.chars,0);
+    return `<section class="part-sec" id="hub-${p.key}">
+      <div class="part-head">
+        <span class="part-name">${partNo[p.key]||''} · ${esc(p.name)}</span>
+        <span class="part-tag">${esc(p.tag)}</span>
+        <span class="part-meta">${p.essays.length} 篇 · ${wan(chars)}字</span>
+      </div>
+      <div class="essays">${p.essays.map((e,ei) => `
+        <div class="ecard" data-e="${e.id}">
+          <div class="ecard-top">
+            <span class="ecard-no">${String(pi+1)}·${cnNum(ei+1)}</span>
+            <span class="ecard-title">${esc(e.title)}</span>
+            <span class="ecard-alias">${esc(e.alias)}</span>
+          </div>
+          <div class="ecard-take">${esc(e.guide.take)}</div>
+          <div class="ecard-meta"><span>${fmt(e.chars)} 字</span><span>·</span><span>约 ${e.minutes} 分钟</span>
+            <span class="read-seal" data-seal="${e.id}" style="display:${readMap[e.id]?'':'none'}">已读</span></div>
+        </div>`).join('')}</div>
+    </section>`;
+  }).join('');
+  $('#refMeta').textContent = `${D.meta.refsCount} 条 · 均为作者研读原著`;
+  document.querySelectorAll('.ecard').forEach(el => el.addEventListener('click', () => go(el.dataset.e)));
+  $('#refCard').addEventListener('click', () => go('refs'));
+  paintReadSeals();
+}
+function paintReadSeals(){
+  document.querySelectorAll('[data-seal]').forEach(el => el.style.display = readMap[el.dataset.seal] ? '' : 'none');
+}
+
+/* ============ 展读页渲染 ============ */
+let curId = null;
+let partsDone = {};   /* essay 内小节可见标记（滚动探测） */
+
+function renderRail(target){
+  const rail = $(target);
+  rail.innerHTML = D.parts.map(p => {
+    const subs = curId && p.essays.some(e => e.id === curId)
+      ? (essayMap[curId].blocks || []).filter(b => b.k === 'part').map((b,bi) =>
+          `<div class="rail-sub" data-sub="${bi}" data-id="${curId}">· ${esc(b.x)}</div>`).join('')
+      : '';
+    return `<div class="rail-part">
+      <div class="rail-part-name">${esc(p.name)}</div>
+      ${p.essays.map(e => `<div class="rail-essay ${e.id===curId?'cur':''} ${readMap[e.id]?'done':''}" data-e="${e.id}">
+        <span>${esc(e.title)}</span><span class="rk">✓</span></div>`).join('')}
+      ${subs ? `<div class="rail-subs">${subs}</div>` : ''}
+    </div>`;
+  }).join('') + `<div class="rail-part">
+      <div class="rail-part-name">附 录</div>
+      <div class="rail-essay ${curId==='refs'?'cur':''}" data-e="refs"><span>参考文献</span></div>
+    </div>`;
+  rail.querySelectorAll('[data-e]').forEach(el => el.addEventListener('click', () => {
+    closeDrawer(); go(el.dataset.e, true);
+  }));
+  rail.querySelectorAll('[data-sub]').forEach(el => el.addEventListener('click', () => {
+    const t = document.getElementById('sub-' + curId + '-' + el.dataset.sub);
+    if(t) t.scrollIntoView({behavior:'smooth', block:'start'});
+    closeDrawer();
+  }));
+}
+
+function blockHTML(b, eid, bi){
+  if(b.k === 'part') return `<div class="bl bl-part" id="sub-${eid}-${b.n}"><span class="pn">Part ${b.n}</span><span class="pt">${esc(b.x)}</span></div>`;
+  if(b.k === 'num')  return `<div class="bl bl-num">${esc(b.x.replace(/[.、．]/g,''))}</div>`;
+  if(b.k === 'formula') return `<div class="bl bl-formula">${esc(b.x)}</div>`;
+  const note = ((NOTES[eid] || {}).notes || {})[bi];
+  const noteHTML = note ? `<div class="pnote"><span class="pnb">解读</span><div class="pnt">${esc(note)}</div></div>` : '';
+  if(b.k === 'li'){ const m = b.x.match(/^(\d+)[.、．]\s*(.*)$/);
+    return `<div class="bl bl-li"><b>${m?m[1]:'·'}</b><p>${rich(m?m[2]:b.x, eid, bi)}</p>${noteHTML}</div>`; }
+  return `<div class="bl"><p>${rich(b.x, eid, bi)}</p>${noteHTML}</div>`;
+}
+function endPanel(eid){
+  const N = NOTES[eid] || {};
+  if(!N.summary && !N.value) return '';
+  return `<section class="essay-end">
+    ${N.summary ? `<div class="ee-row"><span class="ee-seal">结</span><h3>本篇总结</h3></div><p>${esc(N.summary)}</p>` : ''}
+    ${N.value ? `<div class="ee-row"><span class="ee-seal">值</span><h3>读它的价值</h3></div><p>${esc(N.value)}</p>` : ''}
+  </section>`;
+}
+
+function renderReader(id){
+  const art = $('#article'), mg = $('#marginCol');
+  if(id === 'refs'){
+    $('#tbTitle').innerHTML = '<b>理论研究</b> · 参考文献';
+    art.innerHTML = `<div class="a-kicker">附录 · 理论来源</div>
+      <h1 class="a-title">参考文献</h1>
+      <div class="a-meta"><span>${D.meta.refsCount} 条</span><span>·</span><span>截止 2025 年 1 月初的自读书目</span></div>
+      <div style="height:26px"></div>` +
+      D.refs.map(g => `<div class="refgrp"><h3>${esc(g.name)}</h3><ul>${g.books.map(b=>`<li>${esc(b)}</li>`).join('')}</ul></div>`).join('') +
+      endNav('refs');
+    mg.innerHTML = `<div class="ccard"><b>关于书单</b><p>作者自述：以下作为我理论基础的来源，附录自己读过的书籍。理论中处处可见这些著作的影子——兼收并蓄，再综合创新。</p></div>`;
+  } else {
+    const e = essayMap[id]; if(!e) return false;
+    const pi = D.parts.findIndex(p => p.essays.some(x => x.id === id));
+    const part = D.parts[pi], ei = part.essays.indexOf(e);
+    const prev = allEssays[allEssays.indexOf(e)-1], next = allEssays[allEssays.indexOf(e)+1];
+    $('#tbTitle').innerHTML = `<b>${esc(e.title)}</b> · ${esc(part.name)}`;
+    art.innerHTML = `
+      <div class="a-kicker">${esc(part.name)} · 其${cnNum(ei+1)}</div>
+      <h1 class="a-title">${esc(e.title)}</h1>
+      <div class="a-meta">
+        <span>${esc(e.alias)}</span><span>·</span>
+        <span>${fmt(e.chars)} 字</span><span>·</span><span>约 ${e.minutes} 分钟</span>
+        <span class="read-seal" data-seal="${e.id}" style="display:${readMap[e.id]?'':'none'}">已读</span>
+      </div>
+      <div class="guide">
+        <div><b>缘起 · 为何写这篇</b><p>${esc(e.guide.why)}</p></div>
+        <div><b>核心问题</b><p>${esc(e.guide.q)}</p></div>
+        <div><b>读完带走</b><p>${esc(e.guide.take)}</p></div>
+      </div>
+      <div class="concepts-inline">${e.concepts.map(c =>
+        `<div class="ccard"><b>${esc(c.t)}</b><p>${esc(c.d)}</p></div>`).join('')}</div>` +
+      e.blocks.map((b, bi) => (b.k === 'p' && b.x === e.title) ? '' : blockHTML(b, e.id, bi)).join('') + endPanel(e.id) + endNav(id, prev, next);
+    mg.innerHTML = e.concepts.map(c =>
+        `<div class="ccard"><b>${esc(c.t)}</b><p>${esc(c.d)}</p></div>`).join('') +
+      `<div class="margin-note">正文中的术语划线与此处概念卡互为参照。</div>`;
+    /* 段落渐显 */
+    const io = new IntersectionObserver(es => es.forEach(x => { if(x.isIntersecting){ x.target.classList.add('in'); io.unobserve(x.target); } }), {rootMargin:'0px 0px -8% 0px'});
+    art.querySelectorAll('.bl').forEach(el => io.observe(el));
+  }
+  return true;
+}
+function endNav(id, prev, next){
+  const cell = (lab, e) => e
+    ? `<a data-e="${e.id}"><span class="lab">${lab}</span><span class="tt">${esc(e.title)}</span></a>`
+    : `<a data-e="${lab.includes('上')?'refs':'hub'}" style="opacity:.45;pointer-events:none"><span class="lab">${lab}</span><span class="tt">—</span></a>`;
+  if(id === 'refs'){
+    const first = allEssays[0];
+    return `<nav class="pn-nav">${cell('上一篇', allEssays[allEssays.length-1])}
+      <a data-e="hub" class="nx"><span class="lab">回到</span><span class="tt">书斋门厅</span></a></nav>
+      <div class="a-end">— 全 书 终 —</div>`;
+  }
+  return `<nav class="pn-nav">${cell('上一篇', prev)}${cell('下一篇', next)}</nav>
+    <div class="a-end">本 篇 完</div>`;
+}
+
+/* ============ 路由 ============ */
+function go(id, push){
+  if(id === 'hub' || !id){ location.hash = ''; return; }
+  location.hash = 'e=' + id;
+  if(push === 'hub') renderHubView();
+}
+function setBack(mode){
+  const a = $('#backLink');
+  a.dataset.mode = mode;
+  a.innerHTML = mode === 'reader' ? '← 论文首页' : '← 返回桌面';
+}
+function renderHubView(){
+  curId = null;
+  $('#hub').classList.remove('hide'); $('#reader').classList.remove('on');
+  $('#tbTitle').innerHTML = '<b>理论研究</b> · 论文书斋';
+  setBack('hub');
+  paintReadSeals(); scrollTo(0, 0);
+}
+function renderReaderView(id){
+  const ok = renderReader(id);
+  if(!ok){ renderHubView(); return; }
+  curId = id;
+  $('#hub').classList.add('hide'); $('#reader').classList.add('on');
+  setBack('reader');
+  renderRail('#rail'); renderRail('#railM');
+  const pos = LS.get(K_POS, {})[id] || 0;
+  requestAnimationFrame(() => scrollTo(0, pos));
+  updateProgress();
+}
+function onHash(){
+  const m = location.hash.match(/^#e=(.+)$/);
+  if(m && (essayMap[m[1]] || m[1] === 'refs')) renderReaderView(m[1]);
+  else renderHubView();
+}
+addEventListener('hashchange', onHash);
+
+/* ============ 进度 / 已读 / 位置记忆 ============ */
+let saveT = null;
+function updateProgress(){
+  const h = document.documentElement;
+  const max = h.scrollHeight - innerHeight;
+  const pct = max > 0 ? Math.min(1, h.scrollTop / max) : 0;
+  $('#prog').style.width = (pct*100).toFixed(1) + '%';
+  /* 小节滚动探测 */
+  if(curId && curId !== 'refs'){
+    let active = -1;
+    document.querySelectorAll(`[id^="sub-${curId}-"]`).forEach((el, i) => {
+      if(el.getBoundingClientRect().top < innerHeight*0.42) active = i;
+    });
+    document.querySelectorAll('#rail [data-sub], #railM [data-sub]').forEach((el, i) => {
+      el.classList.toggle('cur', i === active);
+    });
+  }
+  /* 已读标记：滚动至 88% 以上 */
+  if(curId && curId !== 'refs' && !readMap[curId] && pct >= .88){
+    readMap[curId] = 1; LS.set(K_READ, readMap);
+    document.querySelectorAll(`#rail [data-e="${curId}"], #railM [data-e="${curId}"]`).forEach(el => el.classList.add('done'));
+    paintReadSeals();
+  }
+}
+addEventListener('scroll', () => {
+  updateProgress();
+  if(curId){ clearTimeout(saveT); saveT = setTimeout(() => { const p = LS.get(K_POS, {}); p[curId] = scrollY; LS.set(K_POS, p); }, 240); }
+}, {passive:true});
+
+/* ============ 抽屉 / 控件 / 返回 ============ */
+const drawer = $('#tocDrawer'), mask = $('#tocMask');
+const openDrawer = () => { drawer.classList.add('on'); mask.classList.add('on'); };
+const closeDrawer = () => { drawer.classList.remove('on'); mask.classList.remove('on'); };
+$('#tocBtn').addEventListener('click', openDrawer);
+$('#tocClose').addEventListener('click', closeDrawer);
+mask.addEventListener('click', closeDrawer);
+$('#fsBtn').addEventListener('click', cycleFS);
+$('#noteBtn').addEventListener('click', toggleNote);
+$('#nightBtn').addEventListener('click', toggleNight);
+/* 双桌面：返回目标由来源决定（?from=desk → 书桌，否则圆桌） */
+const PAPERS_BACK = new URLSearchParams(location.search).get('from') === 'desk'
+  ? 'desk.html?resume=1' : 'index.html';
+document.querySelectorAll('[data-leave]').forEach(a => a.addEventListener('click', ev => {
+  ev.preventDefault(); document.body.classList.add('leaving');
+  setTimeout(() => location.href = PAPERS_BACK, 430);
+}));
+/* 左上角返回：门厅 → 圆桌；阅读中 → 论文首页 */
+$('#backLink').addEventListener('click', ev => {
+  ev.preventDefault();
+  if($('#backLink').dataset.mode === 'reader'){ go('hub'); return; }
+  document.body.classList.add('leaving');
+  setTimeout(() => location.href = PAPERS_BACK, 430);
+});
+/* 尾部导航（事件委托，reader 内容动态生成） */
+$('#app').addEventListener('click', ev => {
+  const el = ev.target.closest('[data-e]');
+  if(el && $('#reader').classList.contains('on')) go(el.dataset.e);
+});
+
+/* ============ 启动 ============ */
+applyFS(); applyNight(); applyNote(); renderHub(); onHash();
+})();
+</script>
+
+
+</body></html>

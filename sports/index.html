@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>运动档案 · FIELD ARCHIVE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@600&family=Space+Mono:wght@400;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@700;900&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@600&family=Space+Mono:wght@400;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@700;900&display=swap"></noscript>
+<style>
+  :root{
+    --bg:#0F0E0E; --bg-2:#161413; --bg-3:#1C1B19;
+    --ink:#F2EFE9; --dim:#9A948A; --faint:#6B665E;
+    --line:rgba(255,255,255,.10); --line-soft:rgba(255,255,255,.06);
+    --bd:#FF4D3D;        /* 羽毛球 · 绯红 */
+    --wg:#E0A23B;        /* WARGAME · 战术琥珀 */
+    --hm:#7C93A6;        /* 兵击 · 钢蓝 */
+    --mono:"Space Mono",ui-monospace,monospace;
+    --sans:"Noto Sans SC",system-ui,sans-serif;
+    --serif:"Noto Serif SC",Georgia,serif;
+    --disp:"Oswald","Noto Sans SC",sans-serif;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;scroll-behavior:smooth;}
+  body{
+    background:var(--bg);color:var(--ink);font-family:var(--sans);
+    -webkit-font-smoothing:antialiased;line-height:1.6;
+    background-image:radial-gradient(120% 80% at 82% -8%,rgba(255,77,61,.07),transparent 55%);
+    background-attachment:fixed;
+  }
+  /* 细微噪点，强化档案质感 */
+  body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.05;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+    background-size:200px 200px;}
+
+  /* ===== 顶部：仅保留返回主站入口 ===== */
+  .site-nav{
+    position:sticky;top:0;z-index:40;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:13px clamp(16px,4vw,40px);
+    background:rgba(15,14,14,.86);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .brand{display:flex;align-items:baseline;gap:10px;}
+  .brand .zh{font-family:var(--serif);font-weight:900;font-size:20px;letter-spacing:2px;color:var(--ink);}
+  .brand .en{font-family:var(--mono);font-size:11px;color:var(--faint);letter-spacing:1.5px;}
+  .back-home{font-family:var(--mono);font-size:12px;color:var(--faint);text-decoration:none;
+    border:1px solid var(--line);padding:5px 14px;border-radius:999px;letter-spacing:1px;transition:color .2s,border-color .2s;}
+  .back-home:hover{color:var(--ink);border-color:var(--bd);}
+
+  main{max-width:1440px;margin:0 auto;padding:0 clamp(16px,4vw,40px) 100px;}
+
+  /* ===== 通用：档案节 ===== */
+  .dossier{padding:90px 0 30px;}
+  .sec-no{font-family:var(--mono);font-size:13px;color:var(--faint);letter-spacing:2px;margin:0 0 18px;}
+  .rule{height:1px;background:var(--line);border:0;margin:0;}
+
+  /* ===== 总览卷宗 ===== */
+  .overview{padding-top:70px;}
+  .ov-top{display:flex;justify-content:space-between;font-family:var(--mono);font-size:12px;color:var(--faint);letter-spacing:1.5px;flex-wrap:wrap;gap:8px;}
+  .kick{margin:64px 0 0;font-family:var(--mono);font-size:13px;color:var(--bd);letter-spacing:2px;}
+  .ov-title{margin:8px 0 0;font-family:var(--sans);font-weight:700;font-size:clamp(64px,11vw,116px);line-height:.96;letter-spacing:4px;color:var(--ink);}
+  .ov-en{margin:10px 0 0;font-family:var(--disp);font-weight:600;font-size:clamp(28px,4vw,40px);letter-spacing:12px;color:var(--dim);}
+  .ov-sub{margin:22px 0 0;max-width:660px;font-size:18px;color:var(--dim);line-height:1.7;}
+  .sel-label{margin:64px 0 18px;font-family:var(--mono);font-size:12px;color:var(--faint);letter-spacing:2px;}
+
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+  @media(max-width:920px){.cards{grid-template-columns:1fr;}}
+  .card{
+    position:relative;display:block;width:100%;text-align:left;color:inherit;cursor:pointer;
+    appearance:none;-webkit-appearance:none;font-family:var(--sans);text-decoration:none;
+    background:rgba(255,255,255,.05);border:1px solid var(--line);
+    border-radius:5px;padding:32px;min-height:340px;
+    transition:transform .3s cubic-bezier(.2,.7,.2,1),border-color .3s,background .3s;
+    overflow:hidden;
+  }
+  .card::after{content:"";position:absolute;inset:0;border-radius:5px;opacity:0;transition:opacity .3s;
+    background:radial-gradient(120% 90% at 50% 0%,var(--accent-soft),transparent 60%);}
+  .card:hover{transform:translateY(-6px);border-color:var(--accent);background:rgba(255,255,255,.07);}
+  .card:hover::after{opacity:1;}
+  .card .code{font-family:var(--mono);font-size:13px;font-weight:700;letter-spacing:2px;color:var(--accent);}
+  .card .cname{margin:38px 0 0;font-size:40px;font-weight:700;color:var(--ink);line-height:1.1;}
+  .card .cname.serif{font-family:var(--serif);font-weight:700;}
+  .card .cen{margin:10px 0 0;font-family:var(--mono);font-size:12px;color:var(--dim);letter-spacing:2px;}
+  .card .cdiv{height:1px;background:var(--line);margin:28px 0 18px;}
+  .card .ctag{font-size:15px;font-weight:500;color:var(--ink);line-height:1.5;}
+  .card .center{margin:44px 0 0;font-family:var(--mono);font-size:14px;color:var(--accent);letter-spacing:1px;}
+
+  .ov-foot{margin:80px 0 0;border-top:1px solid var(--line);padding-top:18px;
+    font-family:var(--mono);font-size:12px;color:var(--faint);letter-spacing:1px;}
+
+  /* ===== 运动模块入口（首页三模块）===== */
+  .card.active{border-color:var(--accent);background:rgba(255,255,255,.07);transform:translateY(-6px);}
+  .card.active::after{opacity:1;}
+  .card:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+  .panel[hidden]{display:none;}
+
+  /* 空状态提示（默认显示，点开模块后隐藏） */
+  .empty-hint{
+    margin:48px 0 0;padding:52px 24px;text-align:center;
+    border:1px dashed var(--line);border-radius:6px;
+    font-family:var(--mono);font-size:13px;color:var(--faint);letter-spacing:1px;
+  }
+  .empty-hint .big{display:block;font-family:var(--sans);font-size:16px;color:var(--dim);margin-bottom:10px;}
+
+  /* ===== 档案头部 ===== */
+  .d-head{margin:0 0 36px;}
+  .d-code{font-family:var(--mono);font-size:14px;letter-spacing:2px;}
+  .d-title{margin:14px 0 0;font-size:clamp(34px,5vw,44px);font-weight:700;line-height:1.15;}
+  .d-title.serif{font-family:var(--serif);}
+  .d-desc{margin:16px 0 0;max-width:720px;font-size:17px;color:var(--dim);line-height:1.7;}
+
+  .pill{display:inline-flex;align-items:center;margin-top:18px;
+    padding:7px 16px;border-radius:999px;border:1px solid var(--accent);
+    font-size:13px;font-weight:500;color:var(--accent);}
+
+  /* ===== 01 自我定位 chips ===== */
+  .chips{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px;}
+  .chip{padding:10px 18px;border-radius:4px;font-size:15px;font-weight:500;color:var(--ink);
+    background:rgba(255,255,255,.05);border:1px solid var(--line);}
+
+  /* ===== 02 雷达区 ===== */
+  .radar-wrap{display:flex;gap:56px;align-items:center;flex-wrap:wrap;}
+  .radar-box{width:360px;height:360px;flex:0 0 auto;}
+  @media(max-width:760px){.radar-box{width:300px;height:300px;}}
+  .radar-list{font-family:var(--mono);font-size:16px;line-height:2;color:var(--ink);}
+  .radar-list .row{display:flex;justify-content:space-between;gap:30px;border-bottom:1px solid var(--line-soft);padding:3px 0;}
+  .radar-list .row .v{color:var(--bd);font-weight:700;}
+
+  /* ===== 03 优势 / 短板 ===== */
+  .sw{display:grid;grid-template-columns:1fr 1fr;gap:32px;}
+  @media(max-width:760px){.sw{grid-template-columns:1fr;}}
+  .sw h4{font-family:var(--mono);font-size:14px;font-weight:700;letter-spacing:1px;margin:0 0 14px;}
+  .sw .str h4{color:var(--bd);}
+  .sw .weak h4{color:var(--dim);}
+  .sw ul{margin:0;padding-left:0;list-style:none;}
+  .sw li{font-size:16px;color:var(--ink);line-height:1.9;padding-left:18px;position:relative;}
+  .sw .str li::before{content:"▲";position:absolute;left:0;color:var(--bd);font-size:11px;top:5px;}
+  .sw .weak li::before{content:"▼";position:absolute;left:0;color:var(--faint);font-size:11px;top:5px;}
+
+  /* ===== 04 自我提示 ===== */
+  .note{margin-top:8px;padding:28px;border-radius:6px;background:rgba(255,77,61,.08);
+    border:1px solid rgba(255,77,61,.25);}
+  .note h4{margin:0 0 12px;font-family:var(--mono);font-size:14px;font-weight:700;letter-spacing:1px;color:var(--bd);}
+  .note p{margin:0;font-size:17px;color:var(--ink);line-height:1.7;}
+
+  /* ===== 武器库 / 兵器谱 网格 ===== */
+  .armory{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:8px;}
+  @media(max-width:920px){.armory{grid-template-columns:repeat(2,1fr);}}
+  @media(max-width:560px){.armory{grid-template-columns:1fr;}}
+  .item{
+    background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:5px;
+    padding:16px;transition:transform .3s,border-color .3s,background .3s;
+    display:flex;flex-direction:column;gap:12px;
+  }
+  .item:hover{transform:translateY(-6px);border-color:var(--accent);background:rgba(255,255,255,.07);}
+  .item .photo{
+    width:100%;aspect-ratio:16/10;border-radius:3px;overflow:hidden;position:relative;
+    background:
+      linear-gradient(135deg,rgba(255,255,255,.10),rgba(255,255,255,.02)),
+      repeating-linear-gradient(45deg,rgba(255,255,255,.04) 0 10px,transparent 10px 20px);
+    border:1px solid var(--line-soft);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .item .photo img{width:100%;height:100%;object-fit:cover;display:block;}
+  .item .pname{font-size:16px;font-weight:500;color:var(--ink);}
+  .item .ptype{font-family:var(--mono);font-size:12px;color:var(--accent);letter-spacing:1px;}
+  .item .pnote{font-size:12px;color:var(--faint);line-height:1.5;}
+  /* 武器/兵器 结构化参数行 */
+  .item .spec{margin:2px 0 0;display:flex;flex-direction:column;gap:9px;}
+  .item .spec .srow{display:grid;grid-template-columns:46px 1fr;gap:8px;align-items:start;}
+  .item .spec dt{font-family:var(--mono);font-size:11px;color:var(--accent);letter-spacing:1px;line-height:1.5;margin:0;}
+  .item .spec dd{margin:0;font-size:12.5px;color:var(--dim);line-height:1.55;}
+
+  /* ===== 展示区（用户实拍 + COS）===== */
+  .showcase{margin:26px 0 8px;}
+  .showcase .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:16px;}
+  @media(max-width:920px){.showcase .grid{grid-template-columns:repeat(2,1fr);}}
+  @media(max-width:520px){.showcase .grid{grid-template-columns:1fr;}}
+  .showcase figure{margin:0;overflow:hidden;border-radius:5px;border:1px solid var(--line);
+    background:rgba(255,255,255,.04);}
+  .showcase img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;}
+  .showcase figcaption{font-family:var(--mono);font-size:11px;color:var(--faint);letter-spacing:1px;
+    padding:8px 10px;border-top:1px solid var(--line-soft);}
+
+  /* ===== Wargame 专色 ===== */
+  #wargame{--accent:var(--wg);--accent-soft:rgba(224,162,59,.12);}
+  #badminton{--accent:var(--bd);--accent-soft:rgba(255,77,61,.12);}
+  #heibing{--accent:var(--hm);--accent-soft:rgba(124,147,166,.12);}
+
+  footer{margin-top:90px;border-top:1px solid var(--line);padding:30px clamp(16px,4vw,40px) 40px;
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
+    font-family:var(--mono);font-size:12px;color:var(--faint);letter-spacing:1px;}
+</style>
+</head>
+<body>
+
+<!-- ===== 顶部：返回主站 ===== -->
+<nav class="site-nav">
+  <div class="brand"><span class="zh">运动档案</span><span class="en">FIELD ARCHIVE</span></div>
+  <a href="../index.html" class="back-home">← 返回桌面</a>
+</nav>
+
+<main>
+
+  <!-- ===== 总览卷宗 ===== -->
+  <section class="overview" id="top">
+    <div class="ov-top">
+      <span>个人站 · PERSONAL SITE</span>
+      <span>运动档案 / FIELD ARCHIVE</span>
+    </div>
+
+    <p class="kick">● COMBAT SPORTS ARCHIVE</p>
+    <h1 class="ov-title">运动档案</h1>
+    <div class="ov-en">FIELD ARCHIVE</div>
+    <p class="ov-sub">三卷实战记录 —— 羽毛球、WARGAME、兵击。<br>每一卷都是一次对自己身体的诚实复盘。</p>
+
+    <p class="sel-label">选择卷宗 / SELECT A DOSSIER</p>
+    <div class="cards">
+      <button class="card" type="button" data-target="badminton" aria-expanded="false" style="--accent:var(--bd);--accent-soft:rgba(255,77,61,.14);">
+        <div class="code">BD</div>
+        <div class="cname">羽毛球</div>
+        <div class="cen">BADMINTON</div>
+        <div class="cdiv"></div>
+        <div class="ctag">偏攻型 · 力度大 · 中等水平</div>
+        <div class="center">展开档案 →</div>
+      </button>
+      <button class="card" type="button" data-target="wargame" aria-expanded="false" style="--accent:var(--wg);--accent-soft:rgba(224,162,59,.14);">
+        <div class="code">WG</div>
+        <div class="cname">WARGAME</div>
+        <div class="cen">战术竞技 · 武器库</div>
+        <div class="cdiv"></div>
+        <div class="ctag">我的武器库 · 按类型陈列</div>
+        <div class="center">展开档案 →</div>
+      </button>
+      <button class="card" type="button" data-target="heibing" aria-expanded="false" style="--accent:var(--hm);--accent-soft:rgba(124,147,166,.14);">
+        <div class="code">HM</div>
+        <div class="cname serif">兵击</div>
+        <div class="cen">HISTORICAL MARTIAL ARTS</div>
+        <div class="cdiv"></div>
+        <div class="ctag">我会的兵器 · 兵器谱</div>
+        <div class="center">展开档案 →</div>
+      </button>
+    </div>
+
+    <div class="empty-hint" id="emptyHint">
+      <span class="big">档案已归档 · 待调阅</span>
+      点开上方任一运动模块，展开对应卷宗
+    </div>
+  </section>
+
+  <!-- ===== 羽毛球 · 档案 ===== -->
+  <section class="dossier panel" id="badminton" role="region" aria-label="羽毛球档案" hidden>
+    <div class="d-head">
+      <div class="d-code" style="color:var(--bd);">BD · 羽毛球 / BADMINTON</div>
+      <h2 class="d-title">偏攻、幅度大、力度猛 —— 但别被急袭翻盘</h2>
+      <span class="pill" style="border-color:var(--bd);color:var(--bd);">偏攻型 · 中等水平</span>
+      <p class="d-desc">动作幅度夸张、杀球力度大，是我在场上最大的存在感；但节奏一被打乱，容易被急袭或套路翻盘。下面把我自己拆开看看。</p>
+    </div>
+
+    <p class="sec-no">01 / 自我定位</p>
+    <div class="chips">
+      <span class="chip">偏攻</span>
+      <span class="chip">动作幅度大</span>
+      <span class="chip">力度大</span>
+      <span class="chip">中等水平</span>
+    </div>
+
+    <hr class="rule" style="margin:48px 0 36px;">
+    <p class="sec-no">02 / 多维能力自评</p>
+    <div class="radar-wrap" style="margin-top:18px;">
+      <div class="radar-box">
+        <svg width="100%" height="100%" viewBox="0 0 360 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="180" cy="180" r="130" stroke="rgba(255,255,255,0.10)" stroke-width="1"/>
+          <circle cx="180" cy="180" r="97.5" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+          <circle cx="180" cy="180" r="65" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+          <circle cx="180" cy="180" r="32.5" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+          <line x1="180" y1="180" x2="180" y2="50" stroke="rgba(255,255,255,0.10)" stroke-width="1"/>
+          <line x1="180" y1="180" x2="271.92" y2="88.08" stroke="rgba(255,255,255,0.10)" stroke-width="1"/>
+          <line x1="180" y1="180" x2="310" y2="180" stroke="rgba(255,255,255,0.10)" stroke-width="1"/>
+          <line x1="180" y1="180" x2="271.92" y2="271.92" stroke="rgba(255,255,255,0.10)" stroke-width="1"/>
+          <line x1="180" y1="180" x2="180" y2="310" stroke="rgba(255,255,255,0.10)" stroke-width="1"/>
+          <line x1="180" y1="180" x2="88.08" y2="271.92" stroke="rgba(255,255,255,0.10)" stroke-width="1"/>
+          <line x1="180" y1="180" x2="50" y2="180" stroke="rgba(255,255,255,0.10)" stroke-width="1"/>
+          <line x1="180" y1="180" x2="88.08" y2="88.08" stroke="rgba(255,255,255,0.10)" stroke-width="1"/>
+          <polygon points="180,69.5 253.54,106.46 238.5,180 230.56,230.56 180,245 143.23,216.77 125.4,180 120.25,120.25" fill="rgba(255,77,61,0.20)" stroke="#FF4D3D" stroke-width="2" stroke-linejoin="round"/>
+          <circle cx="180" cy="69.5" r="3" fill="#FF4D3D"/>
+          <circle cx="253.54" cy="106.46" r="3" fill="#FF4D3D"/>
+          <circle cx="238.5" cy="180" r="3" fill="#FF4D3D"/>
+          <circle cx="230.56" cy="230.56" r="3" fill="#FF4D3D"/>
+          <circle cx="180" cy="245" r="3" fill="#FF4D3D"/>
+          <circle cx="143.23" cy="216.77" r="3" fill="#FF4D3D"/>
+          <circle cx="125.4" cy="180" r="3" fill="#FF4D3D"/>
+          <circle cx="120.25" cy="120.25" r="3" fill="#FF4D3D"/>
+          <text x="180" y="36" font-family="Space Mono, monospace" font-size="11" fill="#9A948A" text-anchor="middle">进攻性</text>
+          <text x="286" y="78" font-family="Space Mono, monospace" font-size="11" fill="#9A948A" text-anchor="start">力量</text>
+          <text x="330" y="184" font-family="Space Mono, monospace" font-size="11" fill="#9A948A" text-anchor="start">稳定性</text>
+          <text x="286" y="290" font-family="Space Mono, monospace" font-size="11" fill="#9A948A" text-anchor="start">脚步移动</text>
+          <text x="180" y="332" font-family="Space Mono, monospace" font-size="11" fill="#9A948A" text-anchor="middle">网前控制</text>
+          <text x="74" y="290" font-family="Space Mono, monospace" font-size="11" fill="#9A948A" text-anchor="end">防守反击</text>
+          <text x="60" y="184" font-family="Space Mono, monospace" font-size="11" fill="#9A948A" text-anchor="end">抗压心理</text>
+          <text x="74" y="78" font-family="Space Mono, monospace" font-size="11" fill="#9A948A" text-anchor="end">体能</text>
+        </svg>
+      </div>
+      <div class="radar-list">
+        <div class="row"><span>进攻性</span><span class="v">85</span></div>
+        <div class="row"><span>力量</span><span class="v">80</span></div>
+        <div class="row"><span>稳定性</span><span class="v">45</span></div>
+        <div class="row"><span>脚步移动</span><span class="v">55</span></div>
+        <div class="row"><span>网前控制</span><span class="v">50</span></div>
+        <div class="row"><span>防守反击</span><span class="v">40</span></div>
+        <div class="row"><span>抗压心理</span><span class="v">42</span></div>
+        <div class="row"><span>体能</span><span class="v">65</span></div>
+      </div>
+    </div>
+
+    <hr class="rule" style="margin:48px 0 36px;">
+    <p class="sec-no">03 / 优势与短板</p>
+    <div class="sw" style="margin-top:18px;">
+      <div class="str">
+        <h4>优势 STRENGTHS</h4>
+        <ul>
+          <li>杀球力度大，单拍威胁高</li>
+          <li>进攻压迫感强，敢主动上手</li>
+          <li>动作幅度大，覆盖面积广</li>
+          <li>体能储备尚可，能打多拍</li>
+        </ul>
+      </div>
+      <div class="weak">
+        <h4>短板 WEAKNESSES</h4>
+        <ul>
+          <li>节奏一乱容易被急袭</li>
+          <li>中后段易被套路翻盘</li>
+          <li>稳定性不足，失误率偏高</li>
+          <li>防守反击偏弱，被动时吃力</li>
+          <li>抗压一般，逆风容易慌</li>
+        </ul>
+      </div>
+    </div>
+
+    <hr class="rule" style="margin:48px 0 36px;">
+    <p class="sec-no">04 / 自我提示</p>
+    <div class="note" style="margin-top:18px;">
+      <h4>自我提示 / SELF-NOTE</h4>
+      <p>开局压着打很爽，但遇到节奏快、变化多的对手容易被急袭；中后段注意别被套路带节奏，留一手防守。下一拍之前，先想清楚自己站在哪。</p>
+    </div>
+  </section>
+
+  <!-- ===== WARGAME · 武器库 ===== -->
+  <section class="dossier panel" id="wargame" role="region" aria-label="WARGAME武器库" hidden>
+    <div class="d-head">
+      <div class="d-code">WG · WARGAME / 战术竞技</div>
+      <h2 class="d-title">我的武器库</h2>
+      <p class="d-desc">七把主力装备，按类型陈列，附型号、来源、简介与擅长领域。下方是本人的装备实拍与战术 COS。</p>
+    </div>
+
+    <div class="showcase">
+      <p class="sec-no">展示 / SHOWCASE</p>
+      <div class="grid">
+        <figure><img loading="lazy" decoding="async" src="assets/wg_lib.jpg" alt="武器库全收藏"><figcaption>武器库 · 全收藏</figcaption></figure>
+        <figure><img loading="lazy" decoding="async" src="assets/wg_shelf.jpg" alt="装备陈列架"><figcaption>装备陈列架</figcaption></figure>
+        <figure><img loading="lazy" decoding="async" src="assets/cos1.jpg" alt="战术 COS 其一"><figcaption>战术 COS · 其一</figcaption></figure>
+        <figure><img loading="lazy" decoding="async" src="assets/cos2.jpg" alt="战术 COS 其二"><figcaption>战术 COS · 其二</figcaption></figure>
+      </div>
+    </div>
+
+    <p class="sec-no">武器库 / ARMORY</p>
+    <div class="armory" style="margin-top:18px;">
+      <div class="item">
+        <div class="photo"><img loading="lazy" decoding="async" alt="Kar98 栓动步枪" src="assets/wg1_kar98.jpg"></div>
+        <div class="pname">Karabiner 98k（毛瑟）</div>
+        <div class="ptype">栓动步枪 · 7.92×57mm Mauser</div>
+        <dl class="spec">
+          <div class="srow"><dt>型号</dt><dd>德国 Karabiner 98k（毛瑟）</dd></div>
+          <div class="srow"><dt>来源</dt><dd>1935 年毛瑟厂制式，二战德军标准步枪</dd></div>
+          <div class="srow"><dt>擅长</dt><dd>远程精准 · 慢节奏栓动 · 历史复刻</dd></div>
+        </dl>
+        <div class="pnote">经典短栓动，五发内置弹仓，机匣与枪机做工扎实。拉栓行程干净、击发清脆，主打中远距"一枪一准"的仪式感。</div>
+      </div>
+      <div class="item">
+        <div class="photo"><img loading="lazy" decoding="async" alt="莫辛纳甘 栓动步枪" src="assets/wg4_mosin.jpg"></div>
+        <div class="pname">莫辛纳甘 M1891/30</div>
+        <div class="ptype">栓动步枪 · 7.62×54R</div>
+        <dl class="spec">
+          <div class="srow"><dt>型号</dt><dd>苏联 莫辛纳甘 M1891/30（中国 53 式步骑枪）</dd></div>
+          <div class="srow"><dt>来源</dt><dd>1891 年沙俄设计；中国仿制为 53 式，俗称"水连珠"</dd></div>
+          <div class="srow"><dt>擅长</dt><dd>远程栓动 · 皮实耐造 · 收藏把玩</dd></div>
+        </dl>
+        <div class="pnote">比 Kar98 更长更沉，硬桥硬马的机械感十足。拉栓"咔哒"声很上头，精度不差，是慢节奏复刻与情怀首选。</div>
+      </div>
+      <div class="item">
+        <div class="photo"><img loading="lazy" decoding="async" alt="汤姆逊 冲锋枪" src="assets/wg_thompson.jpg"></div>
+        <div class="pname">汤姆逊 M1A1（芝加哥打字机）</div>
+        <div class="ptype">冲锋枪 · .45 ACP</div>
+        <dl class="spec">
+          <div class="srow"><dt>型号</dt><dd>美国 Thompson M1A1 / M1928</dd></div>
+          <div class="srow"><dt>来源</dt><dd>1920 年代 Auto-Ordnance，二战盟军标志性冲锋枪</dd></div>
+          <div class="srow"><dt>擅长</dt><dd>近战压制 · 高射速 · CQB</dd></div>
+        </dl>
+        <div class="pnote">木制护木与枪托，.45 口径后坐大但停止力强。射速猛、压制感拉满，近距遭遇战一把糊脸的神器。</div>
+      </div>
+      <div class="item">
+        <div class="photo"><img loading="lazy" decoding="async" alt="QBZ-95 突击步枪" src="assets/wg_qbz95.jpg"></div>
+        <div class="pname">QBZ-95（95 式）</div>
+        <div class="ptype">无托突击步枪 · 5.8×42mm</div>
+        <dl class="spec">
+          <div class="srow"><dt>型号</dt><dd>中国 QBZ-95（95 式自动步枪）</dd></div>
+          <div class="srow"><dt>来源</dt><dd>1990 年代中国自行研制，解放军制式无托步枪</dd></div>
+          <div class="srow"><dt>擅长</dt><dd>紧凑机动 · 无托结构 · 持续火力</dd></div>
+        </dl>
+        <div class="pnote">无托布局，枪身短小、重心靠后，携行穿插极其灵活。5.8mm 弹道平直，点射密集度好，巷战与室内优势明显。</div>
+      </div>
+      <div class="item">
+        <div class="photo"><img loading="lazy" decoding="async" alt="AK-105 突击步枪" src="assets/wg3_ak105.jpg"></div>
+        <div class="pname">AK-105</div>
+        <div class="ptype">突击步枪 · 5.45×39mm</div>
+        <dl class="spec">
+          <div class="srow"><dt>型号</dt><dd>俄罗斯 AK-105（AK-100 系列短突）</dd></div>
+          <div class="srow"><dt>来源</dt><dd>伊热夫斯克 1990 年代，AK-74M 的短管型号</dd></div>
+          <div class="srow"><dt>擅长</dt><dd>全距离突击 · 极限环境可靠 · 压制火力</dd></div>
+        </dl>
+        <div class="pnote">5.45 小口径，后坐比 7.62 版更柔、连射更可控；塑料折叠托耐造，脏乱环境基本不打嗝，是突击推进的主心骨。</div>
+      </div>
+      <div class="item">
+        <div class="photo"><img loading="lazy" decoding="async" alt="QBZ-191 突击步枪" src="assets/wg_qbz191.jpg"></div>
+        <div class="pname">QBZ-191（191 式）</div>
+        <div class="ptype">突击步枪 · 5.8×42mm</div>
+        <dl class="spec">
+          <div class="srow"><dt>型号</dt><dd>中国 QBZ-191（新一代自动步枪）</dd></div>
+          <div class="srow"><dt>来源</dt><dd>2010 年代后中国新一代制式步枪，逐步列装</dd></div>
+          <div class="srow"><dt>擅长</dt><dd>模块化 · 精准 · 战术扩展</dd></div>
+        </dl>
+        <div class="pnote">伸缩托 + 全通皮卡汀尼导轨，瞄具与附件随心搭。相比 95 式的无托，回归常规布局、人机工效更好，是体系化作战的新中坚。</div>
+      </div>
+      <div class="item">
+        <div class="photo"><img loading="lazy" decoding="async" alt="M16A4 步枪" src="assets/wg6_m16a4.jpg"></div>
+        <div class="pname">M16A4</div>
+        <div class="ptype">突击步枪 · 5.56×45mm</div>
+        <dl class="spec">
+          <div class="srow"><dt>型号</dt><dd>美国 M16A4（提把机匣 / 三发点放）</dd></div>
+          <div class="srow"><dt>来源</dt><dd>美国 Colt / ArmaLite，M16 系列的 A4 改进型</dd></div>
+          <div class="srow"><dt>擅长</dt><dd>中距精准 · 半自动 / 点放 · 模块化</dd></div>
+        </dl>
+        <div class="pnote">提把机匣 + 三角准星的标准造型，SAFE-SEMI-BURST 三档；直线构型后坐直顶肩，配镜后中距点名稳准。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 兵击 · 兵器谱 ===== -->
+  <section class="dossier panel" id="heibing" role="region" aria-label="兵击兵器谱" hidden>
+    <div class="d-head">
+      <div class="d-code" style="color:var(--hm);">HM · 兵击 / HISTORICAL MARTIAL ARTS</div>
+      <h2 class="d-title serif">我会的兵器</h2>
+      <p class="d-desc">五门修习过的兵器，按兵器陈列流派、形制、擅长领域与技法笔记。图片为各兵器官方/博物馆参考图。</p>
+    </div>
+
+    <p class="sec-no">兵器谱 / ARSENAL OF BLADES</p>
+    <div class="armory" style="margin-top:18px;">
+      <div class="item">
+        <div class="photo"><img loading="lazy" decoding="async" alt="长柄汉剑" src="assets/hb1_hanjian.jpg"></div>
+        <div class="pname">长柄汉剑</div>
+        <div class="ptype">中国剑 · 双手 / 长柄</div>
+        <dl class="spec">
+          <div class="srow"><dt>流派</dt><dd>汉剑体系 / 中国双手剑</dd></div>
+          <div class="srow"><dt>形制</dt><dd>汉代铁剑，直身双锋、八面或六面脊</dd></div>
+          <div class="srow"><dt>擅长</dt><dd>中距离劈刺 · 双手发力 · 礼实战兼备</dd></div>
+        </dl>
+        <div class="pnote">汉剑以刚直著称，长柄版更强调双手运力，劈刺兼具；重心靠前，发力沉、收势稳。</div>
+      </div>
+      <div class="item">
+        <div class="photo"><img loading="lazy" decoding="async" alt="武士刀" src="assets/hb2_katana.png"></div>
+        <div class="pname">武士刀</div>
+        <div class="ptype">日本刀 · 单刃弯刀</div>
+        <dl class="spec">
+          <div class="srow"><dt>流派</dt><dd>古流剑术（居合 / 拔刀）</dd></div>
+          <div class="srow"><dt>形制</dt><dd>南北朝定型，刃纹与弧度标志性</dd></div>
+          <div class="srow"><dt>擅长</dt><dd>拔刀居合 · 快速劈斩 · 近身决斗</dd></div>
+        </dl>
+        <div class="pnote">单刃带弧，居合一刀决定性。讲究"一击必杀"的节奏，适合快、准、狠的近身对决。</div>
+      </div>
+      <div class="item">
+        <div class="photo"><img loading="lazy" decoding="async" alt="唐刀" src="assets/hb3_tangdao.jpg"></div>
+        <div class="pname">唐刀</div>
+        <div class="ptype">中国刀 · 直刃单锋</div>
+        <dl class="spec">
+          <div class="srow"><dt>流派</dt><dd>唐代刀法 / 中国刀术</dd></div>
+          <div class="srow"><dt>形制</dt><dd>唐制四大刀式：仪刀 / 障刀 / 横刀 / 陌刀</dd></div>
+          <div class="srow"><dt>擅长</dt><dd>直劈破甲 · 步战马战 · 直线突刺</dd></div>
+        </dl>
+        <div class="pnote">直身单锋、破甲力强，唐军制式。横刀随身、陌刀列阵，强调直线发力与破防。</div>
+      </div>
+      <div class="item">
+        <div class="photo"><img loading="lazy" decoding="async" alt="偃月刀" src="assets/hb4_guandao.jpg"></div>
+        <div class="pname">偃月刀（关刀）</div>
+        <div class="ptype">中国长柄大刀</div>
+        <dl class="spec">
+          <div class="srow"><dt>流派</dt><dd>长柄大刀 / 关刀技法</dd></div>
+          <div class="srow"><dt>形制</dt><dd>刀头如偃月，刀背带钝刃 / 刺，长柄</dd></div>
+          <div class="srow"><dt>擅长</dt><dd>长距控制 · 大力劈砍 · 马上威慑</dd></div>
+        </dl>
+        <div class="pnote">长柄大刀，靠柄长与重量控场。劈砍威力大、覆盖面广，主打压制与距离掌控。</div>
+      </div>
+      <div class="item">
+        <div class="photo"><img loading="lazy" decoding="async" alt="长枪" src="assets/hb5_qiang.jpg"></div>
+        <div class="pname">长枪（矛）</div>
+        <div class="ptype">中国枪术 · 白蜡杆 + 枪头</div>
+        <dl class="spec">
+          <div class="srow"><dt>流派</dt><dd>杨家枪 / 六合枪</dd></div>
+          <div class="srow"><dt>形制</dt><dd>百兵之王，拦拿扎为核心技法</dd></div>
+          <div class="srow"><dt>擅长</dt><dd>远距离攻防 · 刺扎 · 控距</dd></div>
+        </dl>
+        <div class="pnote">一寸长一寸强，白蜡杆柔中带刚。拦、拿、扎三法为核心，主攻中远距离的点刺与控制。</div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <span>FIELD ARCHIVE · 运动档案</span>
+  <span>数据与复盘随实战持续更新</span>
+</footer>
+
+<script>
+  // 运动模块：首页三模块，点开对应才显示对应档案（默认全收起）
+  var cards = document.querySelectorAll('.card');
+  var panels = document.querySelectorAll('.panel');
+  var hint = document.getElementById('emptyHint');
+
+  function setOpen(key){
+    var openAny = false;
+    cards.forEach(function(c){
+      var on = (c.getAttribute('data-target') === key);
+      c.classList.toggle('active', on);
+      c.setAttribute('aria-expanded', on ? 'true' : 'false');
+    });
+    panels.forEach(function(p){
+      var on = (p.id === key);
+      p.hidden = !on;
+      if(on) openAny = true;
+    });
+    if(hint) hint.hidden = openAny;
+    if(openAny){
+      var el = document.getElementById(key);
+      if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+    }
+  }
+
+  cards.forEach(function(card){
+    card.addEventListener('click', function(){
+      var key = card.getAttribute('data-target');
+      var isOpen = document.getElementById(key) && !document.getElementById(key).hidden;
+      // 点已展开的模块则收回归档态，回到首页三模块视图
+      setOpen(isOpen ? null : key);
+    });
+  });
+
+
+</script>
+<script>
+/* 双桌面：从书桌进来时返回目标改回书桌，文案统一「返回桌面」 */
+(function () {
+  if (new URLSearchParams(location.search).get('from') !== 'desk') return;
+  const back = document.querySelector('a.back-home');
+  if (!back) return;
+  back.href = '../desk.html?resume=1';
+  back.textContent = '← 返回桌面';
+})();
+</script>
+
+</body>
+</html>

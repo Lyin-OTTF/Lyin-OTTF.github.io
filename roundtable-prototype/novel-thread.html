@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>南征北战 · 战争线（交互原型）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --nv-iron:#15181A; --nv-iron-2:#1C201F;
+  --nv-ochre:#8C3A2B; --nv-azurite:#2E5A66; --nv-malachite:#4E6B52;
+  --nv-cinnabar:#C8382B; --nv-gold:#B89A5E; --nv-silk:#E7DECA;
+  --nv-dim:#9C9584;
+  --nv-line:rgba(184,154,94,.26); --nv-line-soft:rgba(184,154,94,.13);
+  --nv-serif:"Noto Serif SC","Source Han Serif SC","STSong",serif;
+  --nv-sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--nv-iron);color:var(--nv-silk);font-family:var(--nv-sans);
+  -webkit-font-smoothing:antialiased;min-height:100vh;user-select:text}
+button{font-family:inherit;cursor:pointer;background:none;border:none;color:inherit}
+:focus-visible{outline:2px solid var(--nv-cinnabar);outline-offset:4px}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-thumb{background:rgba(184,154,94,.28);border-radius:4px}
+
+/* ── 壁画：只做背景，随站点横移，不抢正文 ── */
+.nv-mural{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.nv-mural svg{position:absolute;top:0;left:-6%;width:112%;height:56vh;min-height:340px;
+  transform:translateX(calc(var(--nv-shift,0) * 1px));transition:transform .8s cubic-bezier(.22,.61,.36,1)}
+.nv-mural::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(21,24,26,.30) 0%,rgba(21,24,26,.72) 38%,#15181A 78%)}
+.nv-grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.035;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+.nv-app{position:relative;z-index:2;max-width:1040px;margin:0 auto;padding:0 clamp(18px,5vw,48px) 90px}
+
+/* ── 顶栏 ── */
+.nv-bar{display:flex;align-items:center;gap:18px;padding:26px 0 20px;flex-wrap:wrap}
+.nv-bar-title{font-family:var(--nv-serif);font-weight:600;font-size:17px;letter-spacing:.16em;white-space:nowrap}
+.nv-bar-title i{font-style:normal;color:var(--nv-gold);font-size:11px;letter-spacing:.14em;margin-left:12px}
+.nv-bar-spacer{flex:1}
+.nv-chip{font-size:11px;letter-spacing:.1em;color:var(--nv-dim);border:1px solid var(--nv-line);
+  padding:6px 12px;border-radius:2px;white-space:nowrap;transition:border-color .2s,color .2s}
+.nv-chip:hover{border-color:var(--nv-gold);color:var(--nv-gold)}
+.nv-chip.on{color:var(--nv-cinnabar);border-color:rgba(200,56,43,.5)}
+
+/* ── 脉络线：唯一主视觉 ── */
+.nv-thread{position:relative;margin:22px 0 52px;padding:0 0 4px}
+.nv-rail{position:absolute;left:0;right:0;top:17px;height:1px;background:var(--nv-line-soft)}
+.nv-rail-fill{position:absolute;left:0;top:0;height:1px;background:var(--nv-gold);opacity:.65;
+  width:0;transition:width .7s cubic-bezier(.22,.61,.36,1)}
+.nv-nodes{position:relative;display:grid;grid-template-columns:repeat(16,1fr)}
+.nv-node{display:flex;flex-direction:column;align-items:center;gap:9px;padding:0 2px;
+  color:var(--nv-dim);font-size:11px;letter-spacing:.08em}
+.nv-node i{display:block;width:9px;height:9px;border:1px solid var(--nv-line);border-radius:50%;
+  background:var(--nv-iron);transition:all .3s ease;position:relative;z-index:2}
+.nv-node.done{color:var(--nv-gold)}
+.nv-node.done i{border-color:var(--nv-gold);background:rgba(184,154,94,.35)}
+.nv-node.now{color:var(--nv-silk)}
+.nv-node.now i{width:13px;height:13px;border-color:var(--nv-cinnabar);background:var(--nv-cinnabar);
+  box-shadow:0 0 0 5px rgba(200,56,43,.14),0 0 22px rgba(200,56,43,.6)}
+.nv-node:hover{color:var(--nv-silk)}
+.nv-flame{position:absolute;top:12px;width:19px;height:19px;margin-left:-9.5px;border-radius:50%;
+  background:radial-gradient(circle,rgba(200,56,43,.55) 0%,rgba(200,56,43,0) 70%);
+  transition:left .7s cubic-bezier(.22,.61,.36,1);pointer-events:none;z-index:1}
+
+/* ── 舞台 ── */
+.nv-stage{max-width:760px;margin:0 auto;transition:opacity .26s ease,transform .26s ease}
+.nv-stage.leaving{opacity:0;transform:translateY(-10px)}
+.nv-stage.entering{opacity:0;transform:translateY(12px)}
+.nv-recap{border-left:2px solid var(--nv-line);padding:2px 0 2px 15px;margin-bottom:30px;
+  font-family:var(--nv-serif);font-size:13.5px;line-height:1.85;color:var(--nv-dim)}
+.nv-recap b{display:block;font-family:var(--nv-sans);font-size:10.5px;letter-spacing:.16em;
+  color:var(--nv-gold);font-weight:400;margin-bottom:5px}
+.nv-meta{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:11px;letter-spacing:.1em;color:var(--nv-gold)}
+.nv-meta span+span{color:var(--nv-dim)}
+.nv-chapter{font-family:var(--nv-serif);font-weight:700;font-size:clamp(19px,3vw,27px);
+  letter-spacing:-.01em;line-height:1.55;margin:14px 0 8px;color:var(--nv-silk)}
+.nv-rule{width:44px;height:1px;background:var(--nv-cinnabar);margin:0 0 26px}
+.nv-text{font-family:var(--nv-serif);font-size:15.5px;line-height:2.02;color:var(--nv-silk);
+  max-width:34em;letter-spacing:.01em}
+.nv-text p{margin:0 0 1.25em}
+.nv-text p.short{color:var(--nv-silk);font-weight:600}
+.nv-text p.endmark{text-align:center;color:var(--nv-gold);letter-spacing:.3em;font-size:13px;margin-top:2em}
+
+/* ── 读完之后 ── */
+.nv-after{margin-top:44px;padding-top:26px;border-top:1px solid var(--nv-line);
+  opacity:0;transform:translateY(10px);transition:opacity .5s ease,transform .5s ease}
+.nv-after.in{opacity:1;transform:none}
+.nv-bgm{display:flex;align-items:center;gap:10px;font-size:11.5px;letter-spacing:.08em;color:var(--nv-dim)}
+.nv-bgm i{width:7px;height:7px;border:1px solid var(--nv-gold);border-radius:50%;flex:none}
+.nv-bgm.ready{color:var(--nv-gold)}
+.nv-bgm.ready i{background:var(--nv-gold);box-shadow:0 0 10px rgba(184,154,94,.6)}
+.nv-hook{margin-top:22px;font-family:var(--nv-serif);font-size:16px;line-height:1.85;color:var(--nv-silk)}
+.nv-hook b{display:block;font-family:var(--nv-sans);font-size:10.5px;letter-spacing:.16em;
+  color:var(--nv-cinnabar);font-weight:400;margin-bottom:7px}
+.nv-spoiler-toggle{margin-top:16px;font-size:11.5px;letter-spacing:.08em;color:var(--nv-dim);
+  border-bottom:1px solid var(--nv-line);padding-bottom:3px}
+.nv-spoiler-toggle:hover{color:var(--nv-gold);border-color:var(--nv-gold)}
+.nv-spoiler{margin-top:12px;padding:14px 16px;background:var(--nv-iron-2);
+  border-left:2px solid var(--nv-cinnabar);font-size:13px;line-height:1.9;color:var(--nv-dim)}
+.nv-next{display:flex;align-items:center;justify-content:space-between;gap:20px;width:100%;
+  margin-top:30px;padding:17px 20px;border:1px solid var(--nv-line);border-radius:2px;
+  font-family:var(--nv-serif);font-size:15px;letter-spacing:.08em;
+  transition:border-color .25s,background .25s,transform .25s}
+.nv-next:hover{border-color:var(--nv-cinnabar);background:rgba(200,56,43,.07);transform:translateY(-2px)}
+.nv-next small{font-family:var(--nv-sans);font-size:11px;letter-spacing:.1em;color:var(--nv-dim)}
+.nv-next em{font-style:normal;color:var(--nv-cinnabar)}
+
+/* ── 终点 ── */
+.nv-finale{margin-top:34px;padding:28px 26px;border:1px solid var(--nv-line);background:var(--nv-iron-2)}
+.nv-finale h3{font-family:var(--nv-serif);font-size:20px;letter-spacing:.14em;margin:0 0 12px;font-weight:600}
+.nv-finale p{font-family:var(--nv-serif);font-size:14px;line-height:1.95;color:var(--nv-dim);margin:0 0 10px}
+.nv-finale .nv-finale-sign{color:var(--nv-gold);font-size:12px;letter-spacing:.1em}
+
+/* ── 页脚 / 说明 ── */
+.nv-foot{margin-top:64px;padding-top:18px;border-top:1px solid var(--nv-line-soft);
+  display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  font-size:11px;letter-spacing:.08em;color:var(--nv-dim)}
+.nv-note-toggle{color:var(--nv-dim);border-bottom:1px solid var(--nv-line);padding-bottom:2px}
+.nv-note-toggle:hover{color:var(--nv-gold)}
+.nv-note{margin-top:16px;padding:18px 20px;background:var(--nv-iron-2);border:1px solid var(--nv-line);
+  font-size:12.5px;line-height:1.95;color:var(--nv-dim)}
+.nv-note b{color:var(--nv-silk);font-weight:500}
+.nv-note code{color:var(--nv-gold);font-family:ui-monospace,Consolas,monospace;font-size:11.5px}
+.nv-note ul{margin:8px 0 0;padding-left:18px}
+.nv-note li{margin:4px 0}
+
+@media(max-width:700px){
+  .nv-thread{overflow-x:auto;margin-bottom:36px}
+  .nv-nodes{min-width:1180px}
+  .nv-text{font-size:15px;line-height:1.95}
+  .nv-bar{padding-top:18px}
+  .nv-chapter{font-size:19px}
+}
+@media(prefers-reduced-motion:reduce){
+  .nv-mural svg,.nv-rail-fill,.nv-flame,.nv-stage,.nv-after,.nv-next{transition:none!important}
+  .nv-stage.leaving,.nv-stage.entering{transform:none}
+}
+</style>
+</head>
+<body>
+
+<div class="nv-mural" aria-hidden="true">
+  <svg viewBox="0 0 1200 260" preserveAspectRatio="xMidYMid slice">
+    <defs><filter id="nvG"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope=".3"/></feComponentTransfer>
+      <feBlend in="SourceGraphic" mode="multiply"/></filter></defs>
+    <rect width="1200" height="260" fill="#1B1714"/>
+    <g filter="url(#nvG)">
+      <path d="M0 178 L96 118 L168 160 L258 96 L352 172 L430 138 L520 186 L610 122 L700 172 L790 130 L880 180 L970 116 L1080 176 L1200 128 L1200 260 L0 260Z" fill="#8C3A2B" opacity=".5"/>
+      <path d="M0 208 L140 176 L250 206 L380 168 L500 210 L640 174 L780 212 L920 170 L1060 208 L1200 180 L1200 260 L0 260Z" fill="#2E5A66" opacity=".6"/>
+      <g fill="#15181A" opacity=".9">
+        <rect x="70" y="150" width="220" height="66"/><rect x="70" y="142" width="22" height="14"/>
+        <rect x="116" y="142" width="22" height="14"/><rect x="162" y="142" width="22" height="14"/>
+        <rect x="208" y="142" width="22" height="14"/><rect x="254" y="142" width="22" height="14"/>
+        <rect x="946" y="158" width="190" height="58"/><rect x="946" y="150" width="20" height="12"/>
+        <rect x="988" y="150" width="20" height="12"/><rect x="1030" y="150" width="20" height="12"/>
+        <rect x="1072" y="150" width="20" height="12"/><rect x="1114" y="150" width="20" height="12"/>
+      </g>
+      <g fill="#15181A">
+        <g transform="translate(340,150)"><rect width="9" height="52"/><circle cx="4.5" cy="-6" r="8"/><rect x="-12" y="-46" width="3" height="60"/></g>
+        <g transform="translate(376,156)"><rect width="9" height="48"/><circle cx="4.5" cy="-6" r="8"/><rect x="-12" y="-42" width="3" height="56"/></g>
+        <g transform="translate(412,150)"><rect width="9" height="52"/><circle cx="4.5" cy="-6" r="8"/><rect x="-12" y="-46" width="3" height="60"/></g>
+        <g transform="translate(448,158)"><rect width="9" height="46"/><circle cx="4.5" cy="-6" r="8"/><rect x="-12" y="-40" width="3" height="54"/></g>
+      </g>
+      <g fill="#15181A" transform="translate(660,138)">
+        <path d="M0 52 L10 26 L34 20 L58 26 L76 20 L92 30 L88 44 L70 44 L64 62 L54 62 L52 46 L28 46 L24 62 L14 62 L12 44 L0 44Z"/>
+        <circle cx="76" cy="8" r="9"/><path d="M66 4 L96 -14 L100 -10 L72 12Z"/>
+      </g>
+      <g fill="none" stroke="#B89A5E" stroke-width="1.3" opacity=".7">
+        <rect x="540" y="46" width="62" height="76"/><rect x="920" y="54" width="52" height="64"/>
+      </g>
+      <g fill="#B89A5E" opacity=".5">
+        <rect x="548" y="56" width="46" height="3"/><rect x="548" y="68" width="46" height="3"/>
+        <rect x="548" y="80" width="46" height="3"/><rect x="548" y="92" width="30" height="3"/>
+        <rect x="928" y="64" width="36" height="3"/><rect x="928" y="76" width="36" height="3"/>
+      </g>
+    </g>
+  </svg>
+</div>
+<div class="nv-grain" aria-hidden="true"></div>
+
+<div class="nv-app">
+  <header class="nv-bar">
+    <div class="nv-bar-title">南征北战<i>战 争 线</i></div>
+    <div class="nv-bar-spacer"></div>
+    <button class="nv-chip" id="nvSound" aria-label="声音与配乐状态">声音 · 待配乐</button>
+    <button class="nv-chip" id="nvReset">重走一遍</button>
+  </header>
+
+  <nav class="nv-thread" aria-label="小说战争线，可点任意节点回看">
+    <div class="nv-rail"><div class="nv-rail-fill" id="nvFill"></div></div>
+    <div class="nv-nodes" id="nvNodes"></div>
+    <div class="nv-flame" id="nvFlame"></div>
+  </nav>
+
+  <main class="nv-stage" id="nvStage"></main>
+
+  <footer class="nv-foot">
+    <span id="nvProgress" aria-live="polite">十六程 · 第一程</span>
+    <span>← → 切程　·　进度自动保存</span>
+    <button class="nv-note-toggle" id="nvNoteToggle">这版原型里，哪些还等你定稿</button>
+  </footer>
+  <div class="nv-note" id="nvNote" hidden>
+    <b>已经做进去的：</b>十六站战争线、原文选段、上回说到、且听下回分解、可选剧透、转场动画、进度保存、键盘与 reduced-motion。
+    <ul>
+      <li><b>选文是我代选的</b>，全部照录原文、标注卷回；你觉得哪站该换，告诉我章回名即可。</li>
+      <li><b>十六首 BGM 全部留空</b>，页面显示「此程待配乐」。挑好后把文件放进 <code>assets/novel-bgm/</code>，在 <code>novel-thread-data.js</code> 里给对应站填 <code>bgm:"文件名.mp3"</code> 就生效，切程会自动交叉淡入淡出。站点 <code>assets/bgm/</code> 已有 38 首现成曲子可先试（<code>san9</code>、<code>langrisser2</code>、<code>fe6</code> 偏史诗）。</li>
+      <li><b>前情／后文／剧透是我写的草稿</b>，都从原文提炼，没有编造情节；你可以逐条改成自己的话。</li>
+      <li>这是独立原型，<b>没有改动 index.html</b>。方向确认后再移植成站内的 <code>#nv</code> 浮层。</li>
+    </ul>
+  </div>
+</div>
+
+<script src="novel-thread-data.js"></script>
+<script>
+(function(){
+  const D = window.NV_THREAD, stops = D.stops, N = stops.length;
+  const $ = id => document.getElementById(id);
+  const stage=$('nvStage'), nodesEl=$('nvNodes'), fill=$('nvFill'), flame=$('nvFlame');
+  const soundBtn=$('nvSound'), note=$('nvNote');
+  let cur=0, busy=false, muted=false, spoilerOpen=false, observer=null;
+  let audios=[null,null], active=0, fadeTimers=[];
+
+  /* 脉络线节点 */
+  nodesEl.innerHTML = stops.map((s,i)=>
+    `<button class="nv-node" data-i="${i}" aria-label="第 ${i+1} 程 · ${s.label}" title="${s.vol}"><i></i><span>${s.label}</span></button>`
+  ).join('');
+  nodesEl.addEventListener('click', e=>{
+    const b=e.target.closest('.nv-node'); if(b) go(+b.dataset.i);
+  });
+
+  /* 声音：交叉淡入淡出。bgm 为 null 时不发声、不假装有音乐 */
+  function fade(a,to,ms,done){
+    if(!a) return;
+    const from=a.volume, t0=performance.now(), step=16;
+    const id=setInterval(()=>{
+      const k=Math.min(1,(performance.now()-t0)/ms);
+      a.volume=Math.max(0,Math.min(1,from+(to-from)*k));
+      if(k>=1){clearInterval(id); if(done) done();}
+    },step);
+    fadeTimers.push(id);
+  }
+  function setBGM(file){
+    fadeTimers.forEach(clearInterval); fadeTimers=[];
+    const old=audios[active];
+    if(muted){ if(old) fade(old,0,400,()=>old.pause()); return; }
+    if(!file){ if(old) fade(old,0,900,()=>old.pause()); return; }
+    const nxt=1-active;
+    if(!audios[nxt]) audios[nxt]=new Audio();
+    const a=audios[nxt];
+    a.src='assets/novel-bgm/'+file; a.loop=true; a.volume=0;
+    const p=a.play(); if(p&&p.catch) p.catch(()=>{});
+    fade(a,.55,1100);
+    if(old&&old!==a) fade(old,0,900,()=>old.pause());
+    active=nxt;
+  }
+  function renderSound(){
+    const n=stops.filter(s=>s.bgm).length;
+    soundBtn.textContent = n===0 ? '声音 · 待配乐' : (muted ? '声音 · 已静音' : `声音 · ${n}/${N} 已配`);
+    soundBtn.classList.toggle('on', n>0&&!muted);
+  }
+  soundBtn.addEventListener('click',()=>{
+    if(!stops.some(s=>s.bgm)){ note.hidden=false; note.scrollIntoView({behavior:'smooth',block:'nearest'}); return; }
+    muted=!muted;
+    audios.forEach(a=>{ if(a) a.muted=muted; });
+    setBGM(stops[cur].bgm); renderSound();
+  });
+
+  /* 舞台渲染 */
+  function render(){
+    stage.classList.remove('leaving');   // 清掉上一程的离场态，否则正文会一直透明
+    const s=stops[cur], last=(cur===N-1);
+    const paras=s.text.filter(t=>t.trim()).map(t=>{
+      if(t==='（上部完）') return `<p class="endmark">（上部完）</p>`;
+      const cls = t.length<26 && /^[“"「]|^[^\s]{0,10}[！!？?。]$/.test(t) ? ' class="short"' : '';
+      return `<p${cls}>${esc(t)}</p>`;
+    }).join('');
+    const recap = s.recap ? `<div class="nv-recap"><b>上 回 说 到</b>${esc(s.recap)}</div>` : '';
+    const hook  = s.hook ? `<div class="nv-hook"><b>且 听 下 回 分 解</b>${esc(s.hook)}</div>` : '';
+    const spoiler = s.spoiler ? `
+      <button class="nv-spoiler-toggle" id="nvSpoilerBtn" aria-expanded="${spoilerOpen}">${spoilerOpen?'收起剧透':'看剧透'}</button>
+      <div class="nv-spoiler" id="nvSpoilerBox" ${spoilerOpen?'':'hidden'}>${esc(s.spoiler)}</div>` : '';
+    const finale = last ? `
+      <div class="nv-finale">
+        <h3>战 线 暂 歇</h3>
+        <p>从黑石滩的第一场胜仗，到黑风荒原的焦土祭魂。十六程走过尸潮、铁骑、火攻、围城、单骑劈甲、跨海空袭与南北内战——战争线在此收束，全书的故事仍未到尽头。</p>
+        <p class="nv-finale-sign">留一行给作者的话。</p>
+      </div>` : '';
+    const nextLabel = last ? '重走一遍' : `下一程 · ${stops[cur+1].label}`;
+    const nextHint  = last ? '回到第一程' : `${stops[cur+1].vol}`;
+
+    stage.innerHTML = `
+      ${recap}
+      <div class="nv-meta"><span>${esc(s.vol)}</span><span>${esc(s.scene)}</span></div>
+      <h2 class="nv-chapter">${esc(s.chapter)}</h2>
+      <div class="nv-rule"></div>
+      <article class="nv-text">${paras}</article>
+      <div class="nv-after" id="nvAfter">
+        <div class="nv-bgm ${s.bgm?'ready':''}" id="nvBgm">
+          <i></i><span>${s.bgm ? '此程配乐 · '+esc(s.bgm) : '此程待配乐 · 等你来挑'}</span>
+        </div>
+        ${hook}${spoiler}${finale}
+        <button class="nv-next" id="nvNext"><span>${nextLabel} <em>→</em></span><small>${esc(nextHint)}</small></button>
+      </div>`;
+
+    const sp=$('nvSpoilerBtn');
+    if(sp) sp.addEventListener('click',()=>{
+      spoilerOpen=!spoilerOpen;
+      sp.setAttribute('aria-expanded',spoilerOpen);
+      sp.textContent=spoilerOpen?'收起剧透':'看剧透';
+      $('nvSpoilerBox').hidden=!spoilerOpen;
+    });
+    $('nvNext').addEventListener('click',()=>go(last?0:cur+1));
+
+    /* 读到末尾才让「下回分解」浮出来 */
+    if(observer) observer.disconnect();
+    const after=$('nvAfter');
+    if('IntersectionObserver' in window){
+      observer=new IntersectionObserver(es=>{
+        es.forEach(e=>{ if(e.isIntersecting){ after.classList.add('in'); observer.disconnect(); } });
+      },{threshold:.12});
+      observer.observe(after);
+    }else{ after.classList.add('in'); }
+
+    /* 脉络线状态 */
+    [...nodesEl.children].forEach((b,i)=>{
+      b.className='nv-node'+(i<cur?' done':'')+(i===cur?' now':'');
+      b.setAttribute('aria-current',i===cur?'step':'false');
+    });
+    const pct=(cur+.5)/N*100;
+    flame.style.left=pct+'%';
+    fill.style.width=pct+'%';
+    $('nvProgress').textContent=`十六程 · 第 ${['一','二','三','四','五','六','七','八','九','十','十一','十二','十三','十四','十五','十六'][cur]} 程`;
+    document.documentElement.style.setProperty('--nv-shift', -(cur*22));
+    renderSound();
+
+    try{ localStorage.setItem('nv-progress',String(cur)); }catch(e){}
+  }
+
+  function esc(s){ return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+  /* 一次编排好的转场：线先走，字后到 */
+  function go(i){
+    if(busy||i===cur||i<0||i>=N) return;
+    busy=true; spoilerOpen=false;
+    const pct=(i+.5)/N*100;
+    flame.style.left=pct+'%';
+    fill.style.width=pct+'%';
+    document.documentElement.style.setProperty('--nv-shift', -(i*22));
+    stage.classList.add('leaving');
+    setTimeout(()=>{
+      cur=i; render();
+      stage.classList.add('entering');
+      requestAnimationFrame(()=>requestAnimationFrame(()=>stage.classList.remove('entering')));
+      setBGM(stops[cur].bgm);          // 转场时交叉淡入，播放发生在用户手势链上
+      window.scrollTo({top:0,behavior:'smooth'});
+      busy=false;
+    },270);
+  }
+
+  document.addEventListener('keydown',e=>{
+    if(e.key==='ArrowRight'){ e.preventDefault(); go(Math.min(N-1,cur+1)); }
+    else if(e.key==='ArrowLeft'){ e.preventDefault(); go(Math.max(0,cur-1)); }
+    else if(e.key==='Escape'){ if(!note.hidden) note.hidden=true; else if(spoilerOpen) $('nvSpoilerBtn')&&$('nvSpoilerBtn').click(); }
+  });
+  $('nvReset').addEventListener('click',()=>go(0));
+  $('nvNoteToggle').addEventListener('click',()=>{ note.hidden=!note.hidden; });
+
+  try{ const v=+localStorage.getItem('nv-progress'); if(Number.isInteger(v)&&v>=0&&v<N) cur=v; }catch(e){}
+  render();
+})();
+</script>
+</body>
+</html>

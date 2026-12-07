@@ -1,0 +1,1555 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>专业 · 我做过什么</title>
+<meta name="description" content="三个做出来的系统、五十一次给开源项目提交的修复（其中二十六次合入上游）、七百五十八项自动检查。不讲精通，只讲做出来的东西。">
+<meta name="theme-color" content="#0A0D11">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230A0D11'/%3E%3Crect x='3' y='7' width='10' height='2' fill='%23F0C892'/%3E%3Crect x='7' y='3' width='2' height='10' fill='%23F0C892'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700;900&display=swap"></noscript>
+<style>
+:root{
+  --ink0:#0A0D11; --ink1:#0E1218; --ink2:#141922;
+  --fg:#EDE8DE; --fg2:#A2A8B0; --fg3:#6C737C;
+  --amber:#F0C892; --amber-deep:#C08F52; --amber-soft:rgba(240,200,146,.10);
+  --line:rgba(237,232,222,.09); --line2:rgba(237,232,222,.17);
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Consolas,"Courier New",monospace;
+  --display:"Archivo Black","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  --body:"Noto Sans SC","HarmonyOS Sans SC","MiSans","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  --wrap:1140px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+html,body{margin:0}
+body{
+  background:var(--ink0);color:var(--fg);font:400 16px/1.85 var(--body);
+  -webkit-font-smoothing:antialiased;
+}
+img,svg{max-width:100%}
+a{color:inherit}
+p{margin:0}
+::selection{background:var(--amber);color:#14100A}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+.wrap{max-width:var(--wrap);margin-inline:auto;padding-inline:clamp(20px,5vw,40px)}
+.mono{font-family:var(--mono)}
+
+/* ---------- 特效层 ---------- */
+#grain,#fx{position:fixed;inset:0;pointer-events:none;z-index:0}
+#grain{
+  background-image:
+    linear-gradient(rgba(237,232,222,.030) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(237,232,222,.030) 1px,transparent 1px);
+  background-size:64px 64px;
+  mask-image:radial-gradient(circle at 50% 34%,#000 0%,transparent 78%);
+  -webkit-mask-image:radial-gradient(circle at 50% 34%,#000 0%,transparent 78%);
+}
+#fx{z-index:60;mix-blend-mode:screen}
+#fx .xp{position:absolute;width:14px;height:14px;opacity:0}
+#fx .xp::before,#fx .xp::after{content:"";position:absolute;background:var(--amber);left:50%;top:50%}
+#fx .xp::before{width:1px;height:100%;transform:translate(-50%,-50%)}
+#fx .xp::after{width:100%;height:1px;transform:translate(-50%,-50%)}
+#fx .xp.on{animation:xpIn .62s steps(3,end) forwards}
+@keyframes xpIn{0%{opacity:0}22%{opacity:.85}55%{opacity:.22}100%{opacity:0}}
+#scan{position:fixed;inset:0;pointer-events:none;z-index:59;opacity:.5;
+  background:repeating-linear-gradient(0deg,rgba(0,0,0,.14) 0 2px,transparent 2px 5px)}
+#flick{position:fixed;inset:0;pointer-events:none;z-index:58;opacity:0;background:rgba(240,200,146,.5)}
+
+/* ---------- 顶栏 ---------- */
+.top{position:sticky;top:0;z-index:70;background:rgba(10,13,17,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top-in{display:flex;align-items:center;gap:clamp(10px,2vw,26px);height:58px}
+.tb-back{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:11.5px;letter-spacing:.03em;
+  color:var(--fg2);text-decoration:none;padding:6px 10px;border:1px solid var(--line);white-space:nowrap;transition:.2s}
+.tb-back:hover{color:var(--amber);border-color:var(--amber)}
+.tb-id{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--fg3);white-space:nowrap}
+.tb-id b{color:var(--fg);font-weight:500;letter-spacing:.08em}
+.top-nav{margin-left:auto;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.top-nav::-webkit-scrollbar{display:none}
+.top-nav a{font-size:12.5px;color:var(--fg2);text-decoration:none;padding:7px 10px;white-space:nowrap;transition:.2s}
+.top-nav a:hover{color:var(--fg)}
+.top-nav a.on{color:var(--amber)}
+.tb-tools{display:flex;gap:6px;margin-left:6px}
+.tb-btn{font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;color:var(--fg2);background:none;
+  border:1px solid var(--line);padding:5px 9px;cursor:pointer;white-space:nowrap;transition:.2s}
+.tb-btn:hover{color:var(--fg);border-color:var(--line2);background:var(--amber-soft)}
+.tb-btn[aria-pressed="false"]{color:var(--fg3)}
+#prog{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:var(--amber)}
+
+/* ---------- 按钮 ---------- */
+.btn{display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:12px;letter-spacing:.06em;
+  padding:13px 20px;border:1px solid var(--line2);color:var(--fg);text-decoration:none;background:none;cursor:pointer;transition:.18s}
+.btn:hover{border-color:var(--amber);color:var(--amber);transform:translateY(-1px)}
+.btn.solid{background:var(--amber);border-color:var(--amber);color:#14100A;font-weight:700}
+.btn.solid:hover{background:#F7D9AC;color:#14100A}
+
+/* ---------- 通用区块 ---------- */
+.sec{padding:clamp(64px,9vw,120px) 0 0}
+.sec-head{margin-bottom:clamp(28px,4vw,52px)}
+.kicker{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:11px;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--amber);margin-bottom:16px}
+.kicker::before{content:"";width:22px;height:1px;background:var(--amber);flex:none}
+.kicker.dim{color:var(--fg3)}
+.kicker.dim::before{background:var(--line2)}
+h2{font:900 clamp(26px,4.2vw,46px)/1.18 var(--display);letter-spacing:-.015em;margin:0}
+.sec-note{margin-top:15px;max-width:64ch;color:var(--fg2);font-size:15.5px;line-height:1.9}
+.sec-note b{color:var(--fg);font-weight:500}
+.head-meta{margin-top:18px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--fg3)}
+.head-meta span+span::before{content:" · ";color:var(--fg3)}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;z-index:1;padding:clamp(44px,7vh,80px) 0 0;min-height:74vh;display:flex;flex-direction:column}
+.hero>.wrap{width:100%;display:flex;flex-direction:column;flex:1;min-height:0}
+.hero-kick{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-family:var(--mono);font-size:11.5px;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--fg3);margin-bottom:clamp(22px,4vh,38px)}
+.hero-kick b{color:var(--amber);font-weight:500}
+.hero-kick i{font-style:normal;width:26px;height:1px;background:var(--line2)}
+h1.hero-h1{font:900 clamp(40px,7.4vw,86px)/1.08 var(--display);letter-spacing:-.03em;margin:0;max-width:20ch}
+h1.hero-h1 em{font-style:normal;color:var(--amber)}
+.hero-lede{margin-top:clamp(20px,3.4vh,30px);max-width:56ch;color:var(--fg2);font-size:clamp(15px,1.6vw,17px);line-height:1.95}
+.hero-lede b{color:var(--fg);font-weight:500}
+.hero-cta{margin-top:clamp(26px,4vh,38px);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.hero-hint{font-family:var(--mono);font-size:10.5px;color:var(--fg3);letter-spacing:.04em}
+.hero-hint kbd{font-family:var(--mono);border:1px solid var(--line2);border-bottom-width:2px;padding:1px 5px;font-size:10px;color:var(--fg2)}
+.figs{margin-top:auto;padding-top:clamp(30px,5vh,48px);display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line)}
+.fig{padding:20px 24px 22px;min-width:0;border-left:1px solid var(--line)}
+.fig:first-child{border-left:0;padding-left:0}
+.fig b{display:block;font-family:var(--mono);font-size:clamp(1.5rem,2.8vw,2.1rem);font-weight:600;letter-spacing:-.04em;line-height:1;color:var(--fg)}
+.fig b em{font-style:normal;color:var(--amber);font-size:.62em;letter-spacing:0}
+.fig span{display:block;margin-top:8px;font-size:12.5px;color:var(--fg2);line-height:1.6}
+.fig small{display:block;margin-top:5px;font-family:var(--mono);font-size:11px;color:var(--fg3);letter-spacing:.02em;line-height:1.55}
+
+/* ---------- 走马灯 ---------- */
+.ticker{border-block:1px solid var(--line);background:var(--ink1);overflow:hidden;position:relative;z-index:1}
+.tk-track{display:flex;width:max-content;animation:tk 42s linear infinite}
+@keyframes tk{to{transform:translateX(-50%)}}
+.tk-i{flex:none;padding:10px 24px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--fg3);white-space:nowrap;border-right:1px solid var(--line)}
+.tk-i b{color:var(--amber);font-weight:500}
+
+/* ---------- 01 我是谁 ---------- */
+.who{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,320px);gap:clamp(28px,5vw,64px);align-items:start}
+.quote{font:900 clamp(22px,3.1vw,34px)/1.42 var(--display);letter-spacing:-.02em;margin:0 0 clamp(24px,3.4vw,34px);
+  padding-left:clamp(14px,2vw,22px);border-left:2px solid var(--amber)}
+.quote em{font-style:normal;color:var(--amber)}
+.prose{max-width:60ch;color:var(--fg2);font-size:15.5px;line-height:2}
+.prose p+p{margin-top:16px}
+.prose strong{color:var(--fg);font-weight:500}
+.now{border:1px solid var(--line);background:var(--ink1);padding:22px 20px}
+.now-cap{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--fg3);
+  padding-bottom:12px;margin-bottom:4px;border-bottom:1px solid var(--line)}
+.now dl{margin:0;display:grid;grid-template-columns:56px minmax(0,1fr);gap:0}
+.now dt{font-family:var(--mono);font-size:10.5px;color:var(--amber);padding:11px 0;letter-spacing:.06em}
+.now dd{margin:0;font-size:13px;color:var(--fg2);line-height:1.65;padding:11px 0;border-bottom:1px solid var(--line)}
+.now dd:last-of-type{border-bottom:0}
+.now dd b{color:var(--fg);font-weight:500}
+
+/* ---------- 02 项目 ---------- */
+.case-big{border-top:1px solid var(--line2);padding:clamp(30px,4.6vw,54px) 0;position:relative}
+.case-big:first-of-type{border-top:0;padding-top:0}
+.cb-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:clamp(22px,3vw,34px)}
+.cb-no{font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--amber);font-weight:700}
+.cb-name{font:900 clamp(24px,3.4vw,38px)/1.15 var(--display);letter-spacing:-.02em;margin:0}
+.alias-note{flex-basis:100%;margin:0;font-family:var(--mono);font-size:10px;letter-spacing:.04em;color:var(--fg3)}
+.cb-tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--fg2);border:1px solid var(--line2);padding:3px 8px}
+.cb-tag.own{color:var(--amber);border-color:var(--amber-deep)}
+.cb-line{margin-left:auto;font-family:var(--mono);font-size:10.5px;color:var(--fg3);letter-spacing:.05em}
+.cb-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:clamp(24px,4vw,52px);align-items:start}
+.cb-grid.flip .cb-vis{order:-1}
+.cb-grid.flip{grid-template-columns:minmax(0,420px) minmax(0,1fr)}
+.cb-body>*+*{margin-top:clamp(20px,2.6vw,28px)}
+.row-lb{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--amber);
+  display:flex;align-items:center;gap:8px;margin-bottom:9px}
+.row-lb::after{content:"";flex:1;height:1px;background:var(--line);max-width:60px}
+.row-lb.dim{color:var(--fg3)}
+.txt{font-size:14.8px;line-height:1.92;color:var(--fg2);max-width:58ch}
+.txt strong{color:var(--fg);font-weight:500}
+.txt p+p{margin-top:10px}
+.lead-plain{font-size:clamp(16px,1.8vw,18.5px);line-height:1.85;color:var(--fg);font-weight:500;max-width:56ch}
+.lead-plain strong{color:var(--amber);font-weight:500}
+.feats{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.feats li{position:relative;padding-left:19px;font-size:14.2px;line-height:1.75;color:var(--fg2)}
+.feats li::before{content:"—";position:absolute;left:0;top:0;font-family:var(--mono);color:var(--amber-deep);font-size:11px;line-height:2.05}
+.feats li b{color:var(--fg);font-weight:500}
+
+/* 对照 */
+.vs{border:1px solid var(--line);background:var(--line);display:grid;gap:1px}
+.vs-h,.vs-r{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--ink1)}
+.vs-h span{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--fg3);padding:8px 13px}
+.vs-h span:last-child{color:var(--amber)}
+.vs-h span:first-child{border-right:1px solid var(--line)}
+.vs-r p{padding:11px 13px;font-size:12.8px;line-height:1.75;color:var(--fg3)}
+.vs-r p:first-child{border-right:1px solid var(--line)}
+.vs-r p:last-child{color:var(--fg2)}
+.vs-r p:last-child b{color:var(--fg);font-weight:500}
+
+/* 现场 */
+.scene{border:1px solid var(--line2);background:var(--ink1)}
+.scene-cap{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:10px;letter-spacing:.1em;
+  color:var(--fg2);padding:9px 14px;border-bottom:1px solid var(--line)}
+.scene-cap::before{content:"";width:5px;height:5px;background:var(--amber);border-radius:50%;flex:none}
+.scene-i{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;padding:11px 14px;border-top:1px dashed var(--line)}
+.scene-i:first-of-type{border-top:0}
+.scene-i>b{font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--amber);font-weight:500;padding-top:3px}
+.scene-i p{font-size:13.4px;line-height:1.85;color:var(--fg2)}
+.scene-i p strong{color:var(--fg);font-weight:500}
+
+/* 数字 */
+.nums{display:flex;flex-wrap:wrap;gap:clamp(18px,3.4vw,40px)}
+.nm b{display:block;font-family:var(--mono);font-size:clamp(1.2rem,2vw,1.5rem);font-weight:600;color:var(--amber);letter-spacing:-.03em;line-height:1.1}
+.nm span{display:block;margin-top:4px;font-size:11.5px;color:var(--fg3);line-height:1.5}
+.stack{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.chip{font-family:var(--mono);font-size:10px;color:var(--fg3);border:1px solid var(--line);padding:2px 7px;white-space:nowrap}
+.tiny{font-size:11.5px;color:var(--fg3);line-height:1.85}
+.tiny b{color:var(--fg2);font-weight:500}
+
+/* 示意图 */
+.cb-vis{position:relative;border:1px solid var(--line);background:linear-gradient(160deg,var(--ink2),var(--ink0) 62%);padding:18px 18px 12px}
+.vis-cap{display:flex;justify-content:space-between;gap:10px;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:var(--fg3);margin-bottom:14px}
+.vis-cap b{color:var(--amber);font-weight:500}
+.vis-note{font-family:var(--mono);font-size:9.5px;color:var(--fg3);letter-spacing:.04em;margin-top:10px;border-top:1px solid var(--line);padding-top:9px;line-height:1.7}
+
+/* ---------- 03 开源 ---------- */
+.os-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:clamp(24px,4vw,52px);align-items:start;margin-bottom:clamp(26px,4vw,40px)}
+.os-figs{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.os-figs div{background:var(--ink1);padding:16px 14px}
+.os-figs b{display:block;font-family:var(--mono);font-size:1.5rem;font-weight:600;letter-spacing:-.03em;line-height:1;color:var(--fg)}
+.os-figs b.a{color:var(--amber)}
+.os-figs span{display:block;margin-top:6px;font-size:11px;color:var(--fg3);line-height:1.5}
+.wall-wrap{margin-bottom:clamp(28px,4vw,44px)}
+.wall-cap{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:12px}
+.wall-cap span{font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;color:var(--fg3)}
+.wall-cap i{display:inline-flex;align-items:center;gap:6px;font-style:normal;font-family:var(--mono);font-size:10.5px;color:var(--fg2)}
+.wall-cap i::before{content:"";width:8px;height:8px;background:var(--amber);opacity:.9}
+.wall-cap i.p::before{background:none;border:1px dashed var(--fg3)}
+.wall-cap i.c::before{background:rgba(108,115,124,.55);border:0}
+.wall{display:grid;grid-template-columns:repeat(17,minmax(0,1fr));gap:5px}
+.wm{aspect-ratio:1;border:1px solid var(--line2);background:rgba(237,232,222,.05);padding:0;cursor:pointer;position:relative;
+  opacity:0;transform:scale(.55);transition:opacity .4s,transform .4s cubic-bezier(.2,1.3,.4,1),background .18s,border-color .18s}
+.wall.on .wm{opacity:1;transform:none}
+.wm.m{background:var(--amber);border-color:var(--amber)}
+.wm.o{border-style:dashed;border-color:var(--line2);background:transparent}
+.wm.c{background:rgba(108,115,124,.30);border-color:transparent}
+.wm:hover{transform:scale(1.18);z-index:2}
+.wm:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.tip{position:absolute;left:50%;bottom:calc(100% + 9px);transform:translateX(-50%) translateY(4px);z-index:20;
+  background:var(--ink2);border:1px solid var(--line2);padding:7px 10px;white-space:nowrap;pointer-events:none;
+  font-family:var(--mono);font-size:10.5px;color:var(--fg);letter-spacing:.03em;opacity:0;transition:.16s;
+  box-shadow:0 12px 30px -14px #000}
+.tip.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.tip b{color:var(--amber);font-weight:500}
+
+.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.case{background:var(--ink1);padding:22px 22px 20px;display:flex;flex-direction:column;gap:10px;transition:background .25s}
+.case:hover{background:var(--ink2)}
+.case-top{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.case-repo{font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;color:var(--fg3)}
+.case-repo b{color:var(--fg2);font-weight:500}
+.case-kind{margin-left:auto;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:var(--amber);border:1px solid var(--amber-deep);padding:2px 6px}
+.case h4{font-size:15.5px;line-height:1.55;margin:0;font-weight:500;letter-spacing:-.01em;color:var(--fg)}
+.case p{font-size:13.2px;line-height:1.8;color:var(--fg2)}
+.case .why{font-size:12.2px;line-height:1.75;color:var(--fg3);padding-top:9px;border-top:1px dashed var(--line)}
+.case .why b{color:var(--fg2);font-weight:500}
+.case-link{margin-top:auto;font-family:var(--mono);font-size:10.5px;color:var(--amber);text-decoration:none;letter-spacing:.04em;padding-top:4px}
+.case-link:hover{text-decoration:underline;text-underline-offset:4px}
+
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin:clamp(24px,3.4vw,34px) 0 14px}
+.fbtn{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--fg3);background:none;
+  border:1px solid var(--line);padding:5px 10px;cursor:pointer;transition:.18s}
+.fbtn:hover{color:var(--fg2);border-color:var(--line2)}
+.fbtn.on{color:#14100A;background:var(--amber);border-color:var(--amber);font-weight:700}
+.ledger-wrap{overflow-x:auto;border:1px solid var(--line)}
+.ledger{width:100%;border-collapse:collapse;font-size:13px;min-width:560px}
+.ledger tr{border-bottom:1px solid var(--line)}
+.ledger tr:last-child{border-bottom:0}
+.ledger td{padding:11px 14px;vertical-align:top;color:var(--fg2);line-height:1.7}
+.ledger td:first-child{width:190px;font-family:var(--mono);font-size:11.5px;color:var(--fg);white-space:nowrap}
+.ledger tr[hidden]{display:none}
+.ledger tr:hover td{background:rgba(240,200,146,.04)}
+.os-note{margin-top:16px;font-size:12.5px;color:var(--fg3);line-height:1.9;max-width:74ch}
+.os-note b{color:var(--fg2);font-weight:500}
+.ledger th{text-align:left;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--fg3);font-weight:500;padding:10px 14px;border-bottom:1px solid var(--line2);background:var(--ink1)}
+.ledger td:last-child{width:92px;white-space:nowrap}
+.lc-repo b{font-weight:500}
+.lc-no{color:var(--fg3);margin-left:3px}
+.lc-desc{color:var(--fg2)}
+.lc-st a{font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;text-decoration:none}
+.lc-st .st-m{color:var(--amber)}
+.lc-st .st-o{color:var(--fg2)}
+.lc-st .st-c{color:var(--fg3)}
+
+@media(min-width:1000px){
+  .cases{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .cases .case:last-child{grid-column:span 2}
+}
+@media(min-width:700px) and (max-width:999px){
+  .cases{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cases .case:last-child{grid-column:span 2}
+}
+
+/* ---------- 04 能力 ---------- */
+.abil{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.ab{background:var(--ink1);padding:24px 22px;display:flex;flex-direction:column;gap:10px;transition:background .25s}
+.ab:hover{background:var(--ink2)}
+.ab-q{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--fg3)}
+.ab h3{font-size:17px;line-height:1.45;margin:0;letter-spacing:-.015em}
+.ab p{font-size:13.2px;line-height:1.78;color:var(--fg2)}
+.ab-ev{margin-top:auto;padding-top:12px;border-top:1px solid var(--line);font-family:var(--mono);font-size:10.5px;color:var(--amber);letter-spacing:.03em}
+.ab-ev span{color:var(--fg3)}
+
+.tools{margin-top:clamp(30px,4vw,46px);border:1px solid var(--line)}
+.tools-cap{display:flex;align-items:center;gap:10px;padding:12px 18px;border-bottom:1px solid var(--line);
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--fg2)}
+.tools-cap b{color:var(--amber);font-weight:500}
+.tools-row{display:grid;grid-template-columns:104px minmax(0,1fr);gap:16px;padding:14px 18px;border-top:1px dashed var(--line)}
+.tools-row:first-of-type{border-top:0}
+.tools-row>b{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--fg3);font-weight:500;padding-top:3px}
+.tools-row .stack{margin-top:0}
+.tools-note{padding:12px 18px;border-top:1px solid var(--line);font-size:11.5px;color:var(--fg3);line-height:1.8}
+.tools-note b{color:var(--fg2);font-weight:500}
+
+/* ---------- 05 方法 ---------- */
+.meth{border-top:1px solid var(--line2)}
+.meth-i{display:grid;grid-template-columns:30px minmax(0,.9fr) minmax(0,1.3fr);gap:clamp(12px,2.4vw,32px);
+  padding:22px 0;border-bottom:1px solid var(--line);align-items:start}
+.meth-i .n{font-family:var(--mono);font-size:10.5px;color:var(--fg3);padding-top:4px}
+.meth-i h3{font-size:16px;margin:0;line-height:1.5;letter-spacing:-.01em}
+.meth-i p{font-size:13.4px;line-height:1.85;color:var(--fg2)}
+.meth-i p b{color:var(--fg);font-weight:500}
+
+/* ---------- 06 边界 ---------- */
+.lim{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.lim-i{border:1px dashed var(--line2);padding:20px;background:rgba(240,200,146,.02)}
+.lim-i b{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--amber);margin-bottom:9px}
+.lim-i p{font-size:13.2px;line-height:1.85;color:var(--fg2)}
+.lim-close{margin-top:clamp(26px,4vw,40px);padding-left:18px;border-left:2px solid var(--amber);
+  font-size:15.5px;line-height:1.95;color:var(--fg);max-width:62ch}
+
+/* ---------- 页脚 ---------- */
+.foot{margin-top:clamp(64px,9vw,120px);border-top:1px solid var(--line);background:var(--ink1);padding:clamp(48px,7vw,88px) 0 32px}
+.foot h2{max-width:none}
+.foot-sub{margin-top:16px;max-width:56ch;color:var(--fg2);font-size:15px;line-height:1.9}
+.foot-cta{margin-top:26px;display:flex;gap:12px;flex-wrap:wrap}
+.foot-links{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);display:flex;gap:10px;flex-wrap:wrap}
+.soc{font-family:var(--mono);font-size:11px;letter-spacing:.04em;color:var(--fg2);text-decoration:none;
+  border:1px solid var(--line);padding:7px 11px;transition:.2s}
+.soc:hover{color:var(--amber);border-color:var(--amber)}
+.foot-end{margin-top:36px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  font-family:var(--mono);font-size:10.5px;color:var(--fg3);letter-spacing:.04em}
+
+/* ---------- 命令面板 ---------- */
+.pal{position:fixed;inset:0;z-index:100;display:none;padding-top:12vh;background:rgba(4,6,9,.66);backdrop-filter:blur(4px)}
+.pal.on{display:block}
+.pal-box{width:min(540px,90vw);margin:0 auto;background:var(--ink2);border:1px solid var(--line2);box-shadow:0 30px 80px -30px #000}
+.pal-in{width:100%;border:0;border-bottom:1px solid var(--line);background:none;padding:15px 18px;
+  font-size:14.5px;color:var(--fg);outline:none;font-family:inherit}
+.pal-in::placeholder{color:var(--fg3)}
+.pal-list{list-style:none;margin:0;padding:6px;max-height:44vh;overflow:auto}
+.pal-list li{display:flex;gap:12px;align-items:baseline;padding:9px 12px;cursor:pointer}
+.pal-list li .n{font-family:var(--mono);font-size:10px;color:var(--fg3);width:20px;flex:none}
+.pal-list li .t{font-size:13.4px}
+.pal-list li .d{margin-left:auto;font-family:var(--mono);font-size:10px;color:var(--fg3)}
+.pal-list li.sel{background:var(--amber-soft)}
+.pal-foot{display:flex;gap:14px;padding:8px 16px 11px;border-top:1px solid var(--line);
+  font-family:var(--mono);font-size:10px;color:var(--fg3)}
+.pal-foot kbd{font-family:var(--mono);border:1px solid var(--line2);padding:0 4px;font-size:9.5px}
+
+/* ---------- 入场（无 JS 时全部可见） ---------- */
+.js .rv{opacity:0;transform:translateY(16px);transition:opacity .75s cubic-bezier(.16,.84,.3,1),transform .75s cubic-bezier(.16,.84,.3,1)}
+.js .rv.in{opacity:1;transform:none}
+
+/* ---------- 响应式 ---------- */
+@media(max-width:1000px){
+  .who{grid-template-columns:minmax(0,1fr)}
+  .cb-grid,.cb-grid.flip{grid-template-columns:minmax(0,1fr)}
+  .cb-grid.flip .cb-vis{order:0}
+  .os-top{grid-template-columns:minmax(0,1fr)}
+  .cb-line{display:none}
+}
+@media(max-width:820px){
+  .top-nav{display:none}
+  .meth-i{grid-template-columns:26px minmax(0,1fr);gap:6px 12px}
+  .meth-i p{grid-column:2}
+  .figs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fig:nth-child(odd){border-left:0;padding-left:0}
+}
+@media(max-width:640px){
+  .vs-h,.vs-r{grid-template-columns:minmax(0,1fr)}
+  .vs-h{display:none}
+  .vs-r p:first-child{border-right:0;border-bottom:1px dashed var(--line)}
+  .vs-r p::before{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.1em;margin-bottom:3px;color:var(--fg3)}
+  .vs-r p:first-child::before{content:"常见做法"}
+  .vs-r p:last-child::before{content:"我做的";color:var(--amber)}
+  .scene-i{grid-template-columns:minmax(0,1fr);gap:2px}
+  .scene-i>b{padding-top:0}
+  .tools-row{grid-template-columns:minmax(0,1fr);gap:6px}
+  .wall{grid-template-columns:repeat(12,minmax(0,1fr));gap:5px}
+  .hero{min-height:auto}
+  .hero-hint{display:none}
+}
+@media(max-width:420px){
+  .figs{grid-template-columns:minmax(0,1fr)}
+  .fig{border-left:0;padding-left:0}
+  .fig+.fig{border-top:1px solid var(--line)}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+  .js .rv{opacity:1!important;transform:none!important}
+  .wm{opacity:1!important;transform:none!important}
+  #scan,#flick,#fx{display:none!important}
+  .tk-track{animation:none!important}
+  .back-float{transition:none}
+}
+
+/* 从「一席」圆桌进入时浮出的返回入口（默认隐藏，?from=table 时显示） */
+.back-float{
+  position:fixed;right:18px;bottom:18px;z-index:80;
+  display:inline-flex;align-items:center;gap:7px;
+  padding:10px 17px;border-radius:999px;
+  background:var(--amber);color:#14100A;font-weight:700;
+  font-family:var(--mono);font-size:13px;letter-spacing:.04em;
+  text-decoration:none;box-shadow:0 8px 26px rgba(0,0,0,.5);
+  transition:transform .18s ease, filter .18s ease;
+}
+.back-float:hover{filter:brightness(1.06);transform:translateY(-2px)}
+.back-float[hidden]{display:none}
+</style>
+</head>
+<body>
+<script>(function(){var s=location.search;if(!/(\?|&)static/.test(s)){document.documentElement.className+=' js';}})();</script>
+
+<div id="grain" aria-hidden="true"></div>
+<div id="scan" aria-hidden="true"></div>
+<div id="flick" aria-hidden="true"></div>
+<div id="fx" aria-hidden="true"></div>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="tb-back" href="index.html">← 席位列</a>
+    <span class="tb-id">档案 Ⅻ · <b>专业</b></span>
+    <nav class="top-nav" id="topNav" aria-label="页内导航">
+      <a href="#who">我是谁</a>
+      <a href="#works">项目</a>
+      <a href="#opensource">开源</a>
+      <a href="#ability">能解决什么</a>
+      <a href="#method">怎么干活</a>
+      <a href="#limits">边界</a>
+    </nav>
+    <div class="tb-tools">
+      <button class="tb-btn" id="fxBtn" type="button" aria-pressed="true">特效 开</button>
+      <button class="tb-btn" id="palBtn" type="button">目录 ⌘K</button>
+    </div>
+  </div>
+  <div id="prog"></div>
+</header>
+<main>
+
+  <!-- ============ 开场 ============ -->
+  <section class="hero" id="top">
+    <div class="wrap">
+      <p class="hero-kick"><b>计算机专业在读</b><i></i>后端 / AI Agent<i></i>档案 Ⅻ</p>
+      <h1 class="hero-h1">让系统不出错，<br>让 AI <em>有分寸</em>。</h1>
+      <p class="hero-lede">我不太会写「熟练掌握」。我更想让你直接看东西：一个抢购时不会卖超的后台，一个不会把同一件事做两遍的 AI，还有<strong>五十一处</strong>提给别人的修复，二十六处已合入。这一页只有做过的事，没有形容词。</p>
+      <div class="hero-cta">
+        <a class="btn solid" href="#works">看三个项目 ↓</a>
+        <a class="btn" href="#opensource">看开源贡献</a>
+        <span class="hero-hint">按 <kbd>⌘</kbd>/<kbd>Ctrl</kbd> + <kbd>K</kbd> 直接跳页</span>
+      </div>
+      <div class="figs">
+        <div class="fig"><b class="num" data-to="3">3</b><span>个完整项目</span><small>两个在开源基础上改，一个从零写</small></div>
+        <div class="fig"><b class="num" data-to="26">26</b><span>次修复合进上游</span><small>另有 20 次在等回复、5 次关闭，我不隐瞒</small></div>
+        <div class="fig"><b class="num" data-to="51">51</b><span>次提交修复</span><small>分布在 35 个开源项目里</small></div>
+        <div class="fig"><b class="num" data-to="758">758</b><span>项自动检查</span><small>跟着代码一起提交，不是事后补的</small></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ticker" aria-hidden="true"><div class="tk-track" id="tk"></div></div>
+
+  <!-- ============ 01 我是谁 ============ -->
+  <section class="sec" id="who">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <p class="kicker">01 — 我是谁</p>
+        <h2>先把人立住，再谈技术</h2>
+        <p class="sec-note">如果你只有三十秒，读这一段就够。剩下的部分是我怎么证明这段话不是自夸。</p>
+      </div>
+
+      <div class="who">
+        <div class="rv">
+          <p class="quote">我不追求「看起来能跑」，<br>我追求<em>跑完对得上</em>。</p>
+          <div class="prose">
+            <p>我是计算机专业在读的学生，方向是 <strong>Java 后端</strong> 和 <strong>AI Agent</strong>。这个网站是我自己写的——连这个页面也是。所以这一页不是简历，是我把手上的东西摊开给你看：三个项目、五十一处给别人的代码打补丁、七百多项自动检查。</p>
+            <p>我挑的项目都不是「练手」。一个是电商后台，会真的出现<strong>超卖</strong>和<strong>越权</strong>；一个是 AI 工作流平台，会让 AI 去动<strong>真实数据</strong>；还有一个是我从零写的 Agent 运行时，一千二百行，不接任何现成框架——因为我想拆开看它到底怎么转。</p>
+            <p>我做事的方式比较笨：<strong>先把「怎么样算错」写下来，再写代码</strong>。能测出来的不靠感觉，说得出数字的才敢说做到了。这也是为什么这一页到处是数字，而不是「精通」「熟悉」。</p>
+          </div>
+        </div>
+
+        <aside class="now rv" aria-label="当前状态">
+          <p class="now-cap">现在进行中</p>
+          <dl>
+            <dt>在做</dt><dd>三个项目持续维护，<b>goodagent</b> 和 <b>飞升ABC</b> 都在跑自动检查</dd>
+            <dt>在读</dt><dd>计算机专业 · 后端与分布式方向</dd>
+            <dt>在改</dt><dd><b>35</b> 个开源项目、<b>51</b> 处提交，其中 26 处已合入、都能点进去看</dd>
+            <dt>不会</dt><dd>把没做过的事说成做过</dd>
+          </dl>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 02 项目 ============ -->
+  <section class="sec" id="works">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <p class="kicker">02 — 做出来的东西</p>
+        <h2>三个项目，三种「会出事」</h2>
+        <p class="sec-note">每个都按同一个顺序讲：<b>它是干什么的 → 你能拿它干什么 → 我在里面做了什么 → 和一次课程作业差在哪 → 一次真实的翻车和修复</b>。技术名词放在最后一行，看不懂可以直接跳过。</p>
+        <p class="head-meta"><span>共 3 件</span><span>约 2.5 万行</span><span>758 项自动检查</span><span>2026.11 快照</span></p>
+      </div>
+
+      <!-- 件一 -->
+      <article class="case-big rv">
+        <div class="cb-head">
+          <span class="cb-no">件一</span>
+          <h3 class="cb-name">MiniAgent</h3>
+          <span class="cb-tag own">从零写 · 零框架</span>
+          <span class="cb-line">约 1200 行 · 一个人</span>
+        </div>
+
+        <div class="cb-grid">
+          <div class="cb-body">
+            <div>
+              <p class="row-lb">这是什么</p>
+              <p class="lead-plain">一个自己写的「AI 助手大脑」。你给它一个目标，它自己决定先做什么、用哪个工具、<strong>什么时候该停</strong>。</p>
+              <p class="txt" style="margin-top:12px">市面上有很多现成的大脑可以装，但装上去你只能看到它跑起来，看不到它为什么这么跑。这一版是我从零写的，一共 1200 行，只用了两个基础库——<strong>目的就是把它拆开看明白</strong>。</p>
+            </div>
+
+            <div>
+              <p class="row-lb">你能拿它干什么</p>
+              <ul class="feats">
+                <li><b>自己拆步骤。</b>「查一下这个订单，再给它加个备注」，它会自己拆成两步，先查后写。</li>
+                <li><b>自己挑工具。</b>手上有什么工具、每个怎么用，它自己判断，不用你排顺序。</li>
+                <li><b>说清为什么停。</b>是干完了、轮次用完、还是卡住了，会明确标出来，不会装作成功。</li>
+                <li><b>断了能接上。</b>中途被杀掉，重启后从断的地方继续，不会把做过的再做一遍。</li>
+              </ul>
+            </div>
+
+            <div>
+              <p class="row-lb">我做了什么</p>
+              <p class="txt">全部。从「一步做完怎么判断该不该停」，到「工具描述写错时怎么在启动阶段就报错」，到「断电重启之后怎么知道哪一步已经做过」，加上配套的自动检查，都是一个人写完的。</p>
+            </div>
+
+            <div>
+              <p class="row-lb">和课程作业的区别</p>
+              <div class="vs">
+                <div class="vs-h"><span>常见做法</span><span>我做的</span></div>
+                <div class="vs-r">
+                  <p>接一个现成框架，跑通一个问答界面，截图放进报告。</p>
+                  <p><b>不接框架，把「循环、调工具、出错恢复」自己实现一遍。</b>只有这样才知道框架会在什么情况下坏。</p>
+                </div>
+                <div class="vs-r">
+                  <p>能跑通就算完成，出错就重跑一次。</p>
+                  <p><b>故意把程序杀掉，验证重启后同一件事不会被做第二遍。</b>这是它和玩具最大的区别。</p>
+                </div>
+                <div class="vs-r">
+                  <p>功能越多越好，堆满一页当亮点。</p>
+                  <p><b>只留 1200 行，能删的都删掉。</b>我要的是看懂执行过程，不是堆功能。</p>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <p class="row-lb">一次翻车</p>
+              <div class="scene">
+                <div class="scene-cap">真实发生过 · 一次故意制造的故障</div>
+                <div class="scene-i"><b>现场</b><p>一个任务做到第 7 步，要把结果写进文件。写到一半我手动把程序杀了，模拟突然断电。重启之后它从头开始跑，<strong>那份文件被写了两遍</strong>。</p></div>
+                <div class="scene-i"><b>怎么发现</b><p>我本来觉得「重启就重启呗」。直到把两次运行的记录对照着看，才发现同一个写入动作出现了两次——放在真实系统里，就是重复下单、重复扣款。</p></div>
+                <div class="scene-i"><b>怎么改</b><p>给每一步加三样东西：<strong>一句「我打算做这件事」的记录、一个唯一编号、一张「已经做完了」的回执</strong>。重启时先查回执，做过的跳过，没做过的才执行。</p></div>
+                <div class="scene-i"><b>后来</b><p>同样的中断重跑 20 次，每一件事都只执行了一次。</p></div>
+              </div>
+            </div>
+
+            <div>
+              <p class="row-lb">数字</p>
+              <div class="nums">
+                <div class="nm"><b>1200</b><span>行，全自己写</span></div>
+                <div class="nm"><b>2</b><span>个外部依赖</span></div>
+                <div class="nm"><b>0</b><span>个现成 AI 框架</span></div>
+                <div class="nm"><b>20 / 20</b><span>中断重跑，无重复</span></div>
+              </div>
+            </div>
+
+            <p class="tiny">技术上：Java 21 · 手写循环调度 · 工具参数校验 · 断点续跑 · JUnit 5
+              <span class="stack"><span class="chip">Java 21</span><span class="chip">Jackson</span><span class="chip">JUnit 5</span></span>
+            </p>
+          </div>
+
+          <div class="cb-vis">
+            <div class="vis-cap"><span>它自己转的一圈</span><b>LOOP</b></div>
+            <svg viewBox="0 0 400 300" role="img" aria-label="MiniAgent 的运行循环：想下一步、调工具、判断要不要停、看结果，断点后可续跑">
+  <defs>
+    <marker id="a1" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L7,4 L0,7 z" fill="#C08F52"/>
+    </marker>
+  </defs>
+
+  <path d="M252,40 H318 V120" fill="none" stroke="rgba(240,200,146,.42)" stroke-width="1" marker-end="url(#a1)"/>
+  <path d="M338,154 V184 H200 V212" fill="none" stroke="rgba(240,200,146,.42)" stroke-width="1" marker-end="url(#a1)"/>
+  <path d="M140,230 H62 V152" fill="none" stroke="rgba(240,200,146,.42)" stroke-width="1" marker-end="url(#a1)"/>
+  <path d="M62,118 V40 H147" fill="none" stroke="rgba(240,200,146,.42)" stroke-width="1" stroke-dasharray="4 4" marker-end="url(#a1)"/>
+
+  <g font-family="'Noto Sans SC',sans-serif" font-size="11" fill="#EDE8DE" text-anchor="middle">
+    <rect x="148" y="24" width="104" height="32" fill="#141922" stroke="rgba(237,232,222,.22)"/>
+    <text x="200" y="45">想下一步</text>
+    <rect x="286" y="122" width="104" height="32" fill="#141922" stroke="rgba(237,232,222,.22)"/>
+    <text x="338" y="143">调工具</text>
+    <rect x="140" y="214" width="120" height="32" fill="#141922" stroke="#C08F52"/>
+    <text x="200" y="235" fill="#F0C892">判断要不要停</text>
+    <rect x="10" y="118" width="104" height="32" fill="#141922" stroke="rgba(237,232,222,.22)"/>
+    <text x="62" y="139">看结果</text>
+  </g>
+
+  <text x="248" y="102" font-family="'JetBrains Mono',monospace" font-size="8.5" fill="#6C737C">按描述选一个</text>
+  <text x="84" y="33" font-family="'JetBrains Mono',monospace" font-size="8.5" fill="#F0C892">断点续跑</text>
+  
+  <text x="212" y="202" font-family="'JetBrains Mono',monospace" font-size="8.5" fill="#6C737C">继续 / 结束</text>
+
+  <circle cx="200" cy="250" r="2" fill="#F0C892"/>
+  <path d="M200,254 V272" stroke="rgba(237,232,222,.3)" stroke-width="1" stroke-dasharray="3 3" marker-end="url(#a1)"/>
+  <text x="200" y="290" font-family="'JetBrains Mono',monospace" font-size="9" fill="#A2A8B0" text-anchor="middle">停的原因要写出来</text>
+  <text x="330" y="290" font-family="'JetBrains Mono',monospace" font-size="8.5" fill="#6C737C">最多 12 轮</text>
+</svg>
+            <p class="vis-note">一轮 = 想 → 调 → 看 → 判断。停不是失败，停下来要能说清原因。</p>
+          </div>
+        </div>
+      </article>
+      <!-- 件二 -->
+      <article class="case-big rv">
+        <div class="cb-head">
+          <span class="cb-no">件二</span>
+          <h3 class="cb-name">飞升ABC</h3>
+          <p class="alias-note">项目名为化名</p>
+          <span class="cb-tag">在开源项目上改</span>
+          <span class="cb-line">113 个模块 · 251 项检查</span>
+        </div>
+
+        <div class="cb-grid flip">
+          <div class="cb-body">
+            <div>
+              <p class="row-lb">这是什么</p>
+              <p class="lead-plain">一套电商后台：管商品、库存、订单、售后，还有「谁能看什么」。它最怕的不是功能少，是<strong>抢购时库存扣错</strong>、客服点错一个按钮就动了别人的数据。</p>
+              <p class="txt" style="margin-top:12px">基础代码来自一个开源仓库，我做的是在它上面重做最危险的三块：库存、订单状态、权限。</p>
+            </div>
+
+            <div>
+              <p class="row-lb">你能拿它干什么</p>
+              <ul class="feats">
+                <li><b>不会卖超。</b>32 个线程同时抢同一件商品，跑完库存和预期一条条对得上。</li>
+                <li><b>状态不会乱。</b>订单从下单到退款有固定路线，不许跳步，也不许倒退。</li>
+                <li><b>越权走不通。</b>换个请求参数就能看到别人的订单？三类这种漏洞都堵掉了。</li>
+                <li><b>客服会自己答。</b>常见问题走检索，答不上来才转人工，答得准不准有分数。</li>
+              </ul>
+            </div>
+
+            <div>
+              <p class="row-lb">我做了什么</p>
+              <p class="txt">重做库存扣减和订单状态机；修三类权限漏洞；给客服问答加上检索与评分。新增 113 个模块、约 1.5 万行，配 251 项自动检查、27 次数据库结构升级。</p>
+            </div>
+
+            <div>
+              <p class="row-lb">和课程作业的区别</p>
+              <div class="vs">
+                <div class="vs-h"><span>常见做法</span><span>我做的</span></div>
+                <div class="vs-r">
+                  <p>库存减一，写一句更新语句就算完成。</p>
+                  <p><b>32 个线程抢同一件商品，跑完把最终库存和预期一条条比。</b>对不上就是没做完。</p>
+                </div>
+                <div class="vs-r">
+                  <p>接口能返回 200 就算通过。</p>
+                  <p><b>换一个参数就能越权的三条路径，全部补测试堵死。</b>通过的判据是「换个身份也拿不到」。</p>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <p class="row-lb">一次翻车</p>
+              <div class="scene">
+                <div class="scene-cap">真实发生过 · 压测对账发现的</div>
+                <div class="scene-i"><b>现场</b><p>压测脚本让 32 个线程各抢 400 次，跑完对账：<strong>错账 12376 条</strong>，库存被扣成了负数。</p></div>
+                <div class="scene-i"><b>怎么发现</b><p>一开始我只测「能不能下单」，没测「同时下单」。单线程永远是对的，一并发就崩。</p></div>
+                <div class="scene-i"><b>怎么改</b><p>把「先查再减」改成<strong>一次原子扣减</strong>，扣不动就明确失败；订单状态交给状态机管，跳步直接拒绝；再把压测对账脚本留下当回归。</p></div>
+                <div class="scene-i"><b>后来</b><p>同样压测重跑，错账 <strong>0</strong> 条。代价是每次扣减多花 46ms——这个我也写在明面上。</p></div>
+              </div>
+            </div>
+
+            <div>
+              <p class="row-lb">数字</p>
+              <div class="nums">
+                <div class="nm"><b>12376 → 0</b><span>压测错账</span></div>
+                <div class="nm"><b>251</b><span>项自动检查</span></div>
+                <div class="nm"><b>113</b><span>个新增模块</span></div>
+                <div class="nm"><b>+46ms</b><span>每次扣减的代价</span></div>
+              </div>
+            </div>
+
+            <p class="tiny">技术上：Spring Boot 3 · MyBatis-Plus · MySQL · Redis · 状态机 · 压测对账
+              <span class="stack"><span class="chip">Spring Boot 3</span><span class="chip">MyBatis-Plus</span><span class="chip">MySQL</span><span class="chip">Redis</span></span>
+            </p>
+          </div>
+
+          <div class="cb-vis">
+            <div class="vis-cap"><span>抢购时到底发生了什么</span><b>32 × 400</b></div>
+            <svg viewBox="0 0 400 300" role="img" aria-label="32 个线程同时请求扣减，经原子扣减后对账，错账从 12376 降到 0">
+  <defs>
+    <marker id="a2" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L7,4 L0,7 z" fill="#C08F52"/>
+    </marker>
+  </defs>
+
+  <text x="10" y="24" font-family="'JetBrains Mono',monospace" font-size="9" fill="#6C737C">同时进来的请求</text>
+  <g fill="none" stroke="rgba(237,232,222,.24)">
+    <rect x="10" y="38" width="16" height="16"/><rect x="30" y="38" width="16" height="16"/>
+    <rect x="50" y="38" width="16" height="16"/><rect x="70" y="38" width="16" height="16"/>
+    <rect x="90" y="38" width="16" height="16"/><rect x="110" y="38" width="16" height="16"/>
+    <rect x="130" y="38" width="16" height="16"/><rect x="150" y="38" width="16" height="16"/>
+    <rect x="170" y="38" width="16" height="16"/>
+  </g>
+  <text x="196" y="49" font-family="'JetBrains Mono',monospace" font-size="9" fill="#6C737C">… 共 32 个</text>
+
+  <path d="M200,64 V88" fill="none" stroke="rgba(240,200,146,.42)" stroke-width="1" marker-end="url(#a2)"/>
+
+  <rect x="86" y="92" width="150" height="42" fill="#141922" stroke="#C08F52"/>
+  <text x="161" y="111" font-family="'Noto Sans SC',sans-serif" font-size="11.5" fill="#F0C892" text-anchor="middle">原子扣减</text>
+  <text x="161" y="125" font-family="'JetBrains Mono',monospace" font-size="8.5" fill="#A2A8B0" text-anchor="middle">扣不动就明确失败</text>
+
+  <path d="M240,113 H286" fill="none" stroke="rgba(240,200,146,.42)" stroke-width="1" marker-end="url(#a2)"/>
+  <rect x="290" y="92" width="100" height="42" fill="#141922" stroke="rgba(237,232,222,.22)"/>
+  <text x="340" y="111" font-family="'Noto Sans SC',sans-serif" font-size="11" fill="#EDE8DE" text-anchor="middle">跑完对账</text>
+  <text x="340" y="125" font-family="'JetBrains Mono',monospace" font-size="8.5" fill="#6C737C" text-anchor="middle">逐条比对</text>
+
+  <line x1="10" y1="158" x2="390" y2="158" stroke="rgba(237,232,222,.1)" stroke-dasharray="2 4"/>
+  <text x="10" y="182" font-family="'JetBrains Mono',monospace" font-size="9" fill="#6C737C">预期库存</text>
+  <text x="390" y="182" font-family="'JetBrains Mono',monospace" font-size="10" fill="#A2A8B0" text-anchor="end">400</text>
+  <text x="10" y="208" font-family="'JetBrains Mono',monospace" font-size="9" fill="#6C737C">实际库存</text>
+  <text x="390" y="208" font-family="'JetBrains Mono',monospace" font-size="10" fill="#A2A8B0" text-anchor="end">400</text>
+  <line x1="10" y1="222" x2="390" y2="222" stroke="rgba(237,232,222,.1)"/>
+  <text x="10" y="252" font-family="'JetBrains Mono',monospace" font-size="9" fill="#6C737C">错账</text>
+  <text x="390" y="254" font-family="'JetBrains Mono',monospace" font-size="14" fill="#F0C892" text-anchor="end">12376 → 0</text>
+  <text x="10" y="284" font-family="'JetBrains Mono',monospace" font-size="8.5" fill="#6C737C">代价：每次扣减 +46ms</text>
+</svg>
+            <p class="vis-note">单线程永远是对的，一并发就崩。所以这里的判据不是「能不能下单」，是「同时下单之后对不对得上」。</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- 件三 -->
+      <article class="case-big rv">
+        <div class="cb-head">
+          <span class="cb-no">件三</span>
+          <h3 class="cb-name">goodagent 工作流平台</h3>
+          <p class="alias-note">项目名为化名</p>
+          <span class="cb-tag">在开源项目上改</span>
+          <span class="cb-line">约 8 千行增量 · 507 项检查</span>
+        </div>
+
+        <div class="cb-grid">
+          <div class="cb-body">
+            <div>
+              <p class="row-lb">这是什么</p>
+              <p class="lead-plain">把「让 AI 干活」拆成能编排的步骤：哪一步做什么、哪一步<strong>必须人来点头</strong>、出错之后从哪一步接上。它管的是 AI 的手，不是 AI 的嘴。</p>
+              <p class="txt" style="margin-top:12px">基础代码同样来自开源仓库。我做的四块改造，都是因为自己用的时候被绊到了。</p>
+            </div>
+
+            <div>
+              <p class="row-lb">你能拿它干什么</p>
+              <ul class="feats">
+                <li><b>该人点头才动手。</b>写数据、发通知这类动作，可以设成必须人工审批。</li>
+                <li><b>审批完能接着跑。</b>不是从头重来，而是从停下的那一步继续。</li>
+                <li><b>答得准不准有分。</b>252 道检索题自动打分，改一次算一次。</li>
+                <li><b>改坏了立刻知道。</b>自动检查补到 507 项，动它之前先跑一遍。</li>
+              </ul>
+            </div>
+
+            <div>
+              <p class="row-lb">我做了什么</p>
+              <p class="txt">四块：<strong>把串行执行改成并行</strong>、<strong>给工具加权限分级和人工审批</strong>、<strong>让审批之后原地续跑</strong>、<strong>给检索效果建一套评分</strong>。另外把自动检查从一小部分补到 507 项。</p>
+            </div>
+
+            <div>
+              <p class="row-lb">和课程作业的区别</p>
+              <div class="vs">
+                <div class="vs-h"><span>常见做法</span><span>我做的</span></div>
+                <div class="vs-r">
+                  <p>让 AI 直接调用工具，跑通一次就发朋友圈。</p>
+                  <p><b>给每个工具定危险等级，写数据必须人来点头。</b>因为跑通一次和敢让它碰真实数据，是两件事。</p>
+                </div>
+                <div class="vs-r">
+                  <p>在一个别人写的项目里改，改坏了也不知道。</p>
+                  <p><b>先把检查从一小部分补到 507 项，再动代码。</b>这 507 项不是摆设，是我敢动它的前提。</p>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <p class="row-lb">一次翻车</p>
+              <div class="scene">
+                <div class="scene-cap">真实发生过 · 在测试环境里数出来的</div>
+                <div class="scene-i"><b>现场</b><p>流程跑到「等你审批」停住，点了通过之后，它<strong>从头又跑了一遍</strong>——前面执行过的写操作，又做了一次。</p></div>
+                <div class="scene-i"><b>怎么发现</b><p>我数了一下写操作次数：一次流程该写 3 次，实际写了 6 次。多出来的那 3 次没人报错，只是安静地重复了。</p></div>
+                <div class="scene-i"><b>怎么改</b><p>审批通过不是「重新开始」，是<strong>从存档点继续</strong>。存档里必须记清：当前在哪一步、这一步的输出是什么。</p></div>
+                <div class="scene-i"><b>后来</b><p>同一流程反复审批 20 次，写操作次数始终等于步骤数。</p></div>
+              </div>
+            </div>
+
+            <div>
+              <p class="row-lb">数字</p>
+              <div class="nums">
+                <div class="nm"><b>507</b><span>项自动检查</span></div>
+                <div class="nm"><b>0.9343</b><span>检索准确率（0–1）</span></div>
+                <div class="nm"><b>252 + 99</b><span>道自动评分的题</span></div>
+                <div class="nm"><b>约 8 千</b><span>行增量代码</span></div>
+              </div>
+            </div>
+
+            <p class="tiny">技术上：Java · LangGraph4j · 工具权限分级 · 人工审批 · 检索评分（Recall@10）
+              <span class="stack"><span class="chip">Java</span><span class="chip">LangGraph4j</span><span class="chip">RAG 评分</span><span class="chip">并行编排</span></span>
+            </p>
+          </div>
+
+          <div class="cb-vis">
+            <div class="vis-cap"><span>一次需要人点头的流程</span><b>GATE</b></div>
+            <svg viewBox="0 0 400 300" role="img" aria-label="goodagent 流程编排：目标拆成步骤，经人工审批门后并行执行，再汇总续跑">
+  <defs>
+    <marker id="a3" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L7,4 L0,7 z" fill="#C08F52"/>
+    </marker>
+    <marker id="a4" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L7,4 L0,7 z" fill="#6C737C"/>
+    </marker>
+  </defs>
+
+  <rect x="140" y="14" width="120" height="30" fill="#141922" stroke="rgba(237,232,222,.22)"/>
+  <text x="200" y="33" font-family="'Noto Sans SC',sans-serif" font-size="11" fill="#EDE8DE" text-anchor="middle">输入目标</text>
+  <path d="M200,44 V60" stroke="rgba(240,200,146,.42)" marker-end="url(#a3)"/>
+
+  <rect x="140" y="64" width="120" height="30" fill="#141922" stroke="rgba(237,232,222,.22)"/>
+  <text x="200" y="83" font-family="'Noto Sans SC',sans-serif" font-size="11" fill="#EDE8DE" text-anchor="middle">拆成步骤</text>
+  <path d="M200,94 V110" stroke="rgba(240,200,146,.42)" marker-end="url(#a3)"/>
+
+  <rect x="128" y="114" width="144" height="34" fill="rgba(240,200,146,.08)" stroke="#C08F52"/>
+  <text x="200" y="135" font-family="'Noto Sans SC',sans-serif" font-size="11.5" fill="#F0C892" text-anchor="middle">人工审批门</text>
+  
+
+  <path d="M272,131 H330" stroke="rgba(237,232,222,.28)" stroke-dasharray="3 3" marker-end="url(#a4)"/>
+  <text x="336" y="128" font-family="'JetBrains Mono',monospace" font-size="8.5" fill="#6C737C">写数据类操作</text>
+  <text x="336" y="140" font-family="'JetBrains Mono',monospace" font-size="8.5" fill="#F0C892">必须人点头</text>
+
+  <path d="M200,148 V170" stroke="rgba(240,200,146,.42)"/>
+  <path d="M200,170 H144 V184" fill="none" stroke="rgba(240,200,146,.42)" marker-end="url(#a3)"/>
+  <path d="M200,170 H256 V184" fill="none" stroke="rgba(240,200,146,.42)" marker-end="url(#a3)"/>
+  <text x="212" y="166" font-family="'JetBrains Mono',monospace" font-size="8" fill="#6C737C">并行</text>
+
+  <rect x="96" y="186" width="96" height="30" fill="#141922" stroke="rgba(237,232,222,.22)"/>
+  <text x="144" y="205" font-family="'Noto Sans SC',sans-serif" font-size="10.5" fill="#EDE8DE" text-anchor="middle">工具 A</text>
+  <rect x="208" y="186" width="96" height="30" fill="#141922" stroke="rgba(237,232,222,.22)"/>
+  <text x="256" y="205" font-family="'Noto Sans SC',sans-serif" font-size="10.5" fill="#EDE8DE" text-anchor="middle">工具 B</text>
+
+  <path d="M144,216 V228 H200" fill="none" stroke="rgba(240,200,146,.42)" marker-end="url(#a3)"/>
+  <path d="M256,216 V228 H200" fill="none" stroke="rgba(240,200,146,.42)" marker-end="url(#a3)"/>
+  <path d="M200,228 V234" stroke="rgba(240,200,146,.42)" marker-end="url(#a3)"/>
+  <rect x="136" y="236" width="128" height="30" fill="#141922" stroke="rgba(237,232,222,.22)"/>
+  <text x="200" y="255" font-family="'Noto Sans SC',sans-serif" font-size="10.5" fill="#EDE8DE" text-anchor="middle">汇总 · 从存档续跑</text>
+  <text x="200" y="288" font-family="'JetBrains Mono',monospace" font-size="8.5" fill="#6C737C" text-anchor="middle">重复审批 20 次：写操作次数 = 步骤数</text>
+</svg>
+            <p class="vis-note">审批通过不是「重新开始」，是「从存档点继续」。这一句话背后是一整套断点与幂等。</p>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ 03 开源 ============ -->
+  <section class="sec" id="opensource">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <p class="kicker">03 — 给别人的代码打补丁</p>
+        <h2>五十一处，修的都是「用着用着突然不对了」</h2>
+        <p class="sec-note">这一页我最愿意讲。因为改别人的项目比写自己的更能说明水平：你得先读懂别人的架构，还不能把别人的东西改坏。</p>
+        <p class="head-meta"><span>51 次提交</span><span>26 次合入</span><span>20 次在等</span><span>5 次关闭</span><span>35 个项目</span></p>
+      </div>
+
+      <div class="os-top">
+        <div class="prose rv">
+          <p>为什么给别人的项目改代码？因为我自己在用的时候被绊到了。用一个库，用着用着发现「命令发出去了，但收不到回复」——第一反应是骂库，第二反应是去看它到底怎么写的。看完发现真是一个小疏漏，那就顺手修了、提回去。</p>
+          <p>51 次里 <strong>26 次被接受、20 次还在等、5 次关了没合入</strong>。在等的不代表对，也不代表错，可能维护者忙，可能我的改法不是他们想要的。这三个数我一起放上来：只说「贡献了 51 次」不讲结果，那不叫证据。</p>
+          <p>这类问题截不了图——升级依赖之后启动就崩、日志组件在<strong>所有网卡</strong>上开了端口、重试任务某次出错之后就不再重试。能拿出来的只有改动记录，所以下面给的是记录。</p>
+        </div>
+        <div class="os-figs rv">
+          <div><b class="num" data-to="51">51</b><span>次提交</span></div>
+          <div><b class="num a" data-to="26">26</b><span>次合入</span></div>
+          <div><b class="num" data-to="20">20</b><span>次在等回复</span></div>
+          <div><b class="num" data-to="5">5</b><span>次关闭未合入</span></div>
+        </div>
+      </div>
+
+      <div class="wall-wrap rv">
+        <div class="wall-cap">
+          <span>一个方块 = 一次提交 · 悬停看是哪个项目 · 点开去真实 PR</span>
+          <span><i>已合入 26</i> <i class="p">在等 20</i> <i class="c">关闭 5</i></span>
+        </div>
+        <div class="wall" id="wall" aria-label="五十一处提交，二十六处已合入，二十处在等，五处关闭未合入"></div>
+      </div>
+
+      <div class="cases rv">
+        <article class="case">
+          <div class="case-top">
+            <span class="case-repo"><b>redis / lettuce</b></span>
+            <span class="case-kind">数据与协议</span>
+          </div>
+          <h4>命令发出去了，但收不到回复</h4>
+          <p>用这个库做事务和订阅的人遇到一个怪现象：请求发出成功，监听器却一直等不到结果。查下去是版本升级后多包了一层，消息在转发途中被丢掉了。</p>
+          <span class="why"><b>难的不是改那一行</b>，是确认「还有多少地方也会被丢」。所以顺手补了一组自动检查，把每一层包装都断言一遍。</span>
+          <a class="case-link" href="https://github.com/redis/lettuce/pull/3959" target="_blank" rel="noopener">看这次改动 #3959 ↗</a>
+        </article>
+
+        <article class="case">
+          <div class="case-top">
+            <span class="case-repo"><b>qos-ch / logback</b></span>
+            <span class="case-kind">安全</span>
+          </div>
+          <h4>只该「往外发」的组件，却在监听所有地址</h4>
+          <p>日志组件本该只负责把日志发出去，却在本机所有网络地址上开了个口子。安全扫描会直接把它判成风险项，公司里很难过审。</p>
+          <span class="why">这类改动技术难度不高，考的是<b>有没有替使用者提前想到</b>。修完顺手把行为差异写进说明，免得有人依赖了旧行为。</span>
+          <a class="case-link" href="https://github.com/qos-ch/logback/pull/1076" target="_blank" rel="noopener">看这次改动 #1076 ↗</a>
+        </article>
+
+        <article class="case">
+          <div class="case-top">
+            <span class="case-repo"><b>baomidou / dynamic-datasource</b></span>
+            <span class="case-kind">框架兼容</span>
+          </div>
+          <h4>代码一行没改，升级依赖之后启动就崩</h4>
+          <p>用 Spring Boot 3 的人升级之后直接启动失败，报找不到方法。问题是编译能过、运行时才炸——因为调用的方式绕过了编译检查，依赖一升级就失效。</p>
+          <span class="why">修法不是改那一处调用，而是给这类地方<b>加护栏</b>：版本不匹配时优雅降级，而不是整个应用起不来。</span>
+          <a class="case-link" href="https://github.com/baomidou/dynamic-datasource/pull/823" target="_blank" rel="noopener">看这次改动 #823 ↗</a>
+        </article>
+
+        <article class="case">
+          <div class="case-top">
+            <span class="case-repo"><b>alibaba / nacos</b></span>
+            <span class="case-kind">定时与重试</span>
+          </div>
+          <h4>重试任务出错之后，就不再重试了</h4>
+          <p>运维会发现某个补偿任务突然不工作——没有报错、没有提示，它只是安静地停了。原因是一个异常没被接住，一路抛上去，把重试任务本身给取消了。</p>
+          <span class="why">最难查的故障是「什么都没发生」。修法是把异常接住，还要<b>让失败能被看见</b>，而不是默默消失。</span>
+          <a class="case-link" href="https://github.com/alibaba/nacos/pull/15941" target="_blank" rel="noopener">看这次改动 #15941 ↗</a>
+        </article>
+
+        <article class="case">
+          <div class="case-top">
+            <span class="case-repo"><b>langgraph4j</b></span>
+            <span class="case-kind">AI 流程</span>
+          </div>
+          <h4>想从某个时间点恢复，存档里却没有时间</h4>
+          <p>用这个 AI 流程框架做「断点续跑」时，发现存档没有记录时间——多实例共享存储时，谁的时间对不上，就没法按时间点回滚。</p>
+          <span class="why">给 Checkpoint 补上创建时间（跨节点用存储侧时间排序），并在调用工具前支持中断、把事件正确转发。<b>从使用者变成贡献者</b>的一步。</span>
+          <a class="case-link" href="https://github.com/langgraph4j/langgraph4j/pull/505" target="_blank" rel="noopener">看这次改动 #505 ↗</a>
+        </article>
+
+        <article class="case">
+          <div class="case-top">
+            <span class="case-repo"><b>apache / eventmesh</b></span>
+            <span class="case-kind">数据与协议</span>
+          </div>
+          <h4>心跳里的字段，被当成了实例地址</h4>
+          <p>这个消息中间件在读取实例心跳时，把一个负载字段错当成了网络地址。字段错位不会报错，只会让服务发现悄悄错配。</p>
+          <span class="why">停止把心跳负载字段当成地址读取，并修了相关的围栏确认逻辑。<b>写对不难，难在想到要去验证这一处</b>。</span>
+          <a class="case-link" href="https://github.com/apache/eventmesh/pull/5423" target="_blank" rel="noopener">看这次改动 #5423 ↗</a>
+        </article>
+      </div>
+
+      <div class="rv">
+        <div class="filters" id="filters" role="group" aria-label="按类别筛选"></div>
+        <div class="ledger-wrap">
+          <table class="ledger">
+            <thead>
+              <tr><th>仓库</th><th>修了什么</th><th>状态</th></tr>
+            </thead>
+            <tbody id="ledger"></tbody>
+          </table>
+        </div>
+        <p class="os-note">上面是 <b>51 条</b>真实提交记录，按类别可筛选，点任意一行去对应 PR。这些都是我自己在用的时候被绊到、然后修好提回去的。<b>26 / 20 / 5 是 2026 年 11 月的快照</b>，会随合并变化——数字会变，也正因为会变，它才算证据。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 04 能解决什么 ============ -->
+  <section class="sec" id="ability">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <p class="kicker">04 — 换个说法</p>
+        <h2>我到底能解决什么问题</h2>
+        <p class="sec-note">把技术名词全去掉，只留「你可能会遇到什么」。每一格都指回上面的证据，不是空口。</p>
+      </div>
+
+      <div class="abil rv">
+        <div class="ab">
+          <p class="ab-q">场景 01</p>
+          <h3>抢购的时候卖超了，库存还变成负数</h3>
+          <p>把「先查再减」换成一次原子扣减，扣不动就明确失败；再用 32 线程压测对账，错一条都算没过。</p>
+          <p class="ab-ev">12376 → 0 <span>· 件二</span></p>
+        </div>
+        <div class="ab">
+          <p class="ab-q">场景 02</p>
+          <h3>换个参数，就能看到别人的订单</h3>
+          <p>越权通常不是「忘了登录」，而是「查数据时没带上我是谁」。三类路径全部补测试堵死，换身份也拿不到。</p>
+          <p class="ab-ev">3 类越权 <span>· 件二</span></p>
+        </div>
+        <div class="ab">
+          <p class="ab-q">场景 03</p>
+          <h3>AI 一放手就去改真实数据</h3>
+          <p>给每个工具定危险等级，写数据、发通知这类动作必须停下来等人点头，点完从断点继续，不从头重来。</p>
+          <p class="ab-ev">审批门 <span>· 件三</span></p>
+        </div>
+        <div class="ab">
+          <p class="ab-q">场景 04</p>
+          <h3>AI 答得不准，但没人说得清有多不准</h3>
+          <p>先出题再改代码：252 道检索题 + 99 道人工标注题，改一次跑一次，分数掉了立刻知道。</p>
+          <p class="ab-ev">0.9343 <span>· 件三</span></p>
+        </div>
+        <div class="ab">
+          <p class="ab-q">场景 05</p>
+          <h3>一断电重跑，同一件事被做了两遍</h3>
+          <p>每一步都留一句「我打算做什么」和一张「已经做完了」的回执，重启先查回执。重复扣款就是这么来的。</p>
+          <p class="ab-ev">20 / 20 <span>· 件一</span></p>
+        </div>
+        <div class="ab">
+          <p class="ab-q">场景 06</p>
+          <h3>改完不敢上线，怕碰坏别的</h3>
+          <p>三个项目合计 758 项自动检查，跟着代码一起提交。不是「我觉得没问题」，是「跑过了」。</p>
+          <p class="ab-ev">758 项 <span>· 合计</span></p>
+        </div>
+      </div>
+
+      <div class="tools rv">
+        <div class="tools-cap"><b>器物清单</b> — 分三级，按我自己简历的写法，不写「精通」</div>
+        <div class="tools-row">
+          <b>项目实践</b>
+          <div class="stack">
+            <span class="chip">Java 21</span><span class="chip">Spring Boot 3</span><span class="chip">MyBatis-Plus</span>
+            <span class="chip">MySQL</span><span class="chip">Redis</span><span class="chip">JUnit 5</span>
+            <span class="chip">LangGraph4j</span><span class="chip">RAG</span>
+          </div>
+        </div>
+        <div class="tools-row">
+          <b>熟悉</b>
+          <div class="stack">
+            <span class="chip">并发与锁</span><span class="chip">状态机</span><span class="chip">幂等设计</span>
+            <span class="chip">分布式事务</span><span class="chip">Git</span><span class="chip">Linux</span>
+          </div>
+        </div>
+        <div class="tools-row">
+          <b>了解</b>
+          <div class="stack">
+            <span class="chip">Kafka</span><span class="chip">Docker</span><span class="chip">Nacos</span>
+            <span class="chip">JVM 调优</span><span class="chip">前端基础</span>
+          </div>
+        </div>
+        <p class="tools-note"><b>「了解」的意思是：读过、改过，还没自己扛过线上。</b>我把这一层留着，因为它比把什么都写成「熟悉」更可信。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 05 怎么干活 ============ -->
+  <section class="sec" id="method">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <p class="kicker">05 — 怎么干活</p>
+        <h2>五条习惯，每条都挂着一个真实例子</h2>
+        <p class="sec-note">这些不是方法论，是被坑过之后留下的条件反射。</p>
+      </div>
+      <div class="meth rv">
+        <div class="meth-i">
+          <span class="n">01</span>
+          <h3>先写「怎么样算错」，再写代码</h3>
+          <p>飞升ABC 的库存模块，我是先写压测对账脚本，再动扣减逻辑。因为它必须先红一次，才知道修好没有。</p>
+        </div>
+        <div class="meth-i">
+          <span class="n">02</span>
+          <h3>能算出来的，不靠「感觉」</h3>
+          <p>「感觉答得不错」不能当验收标准。所以先出 252 道题打分，再改检索——改完是升是降，一眼看到。</p>
+        </div>
+        <div class="meth-i">
+          <span class="n">03</span>
+          <h3>副作用只准发生一次</h3>
+          <p>写文件、发通知、扣库存，都属于「做两遍就出事」的动作。每一步都留回执，重启先查回执。</p>
+        </div>
+        <div class="meth-i">
+          <span class="n">04</span>
+          <h3>代价写在明面上</h3>
+          <p>为了一致性，每次扣减多花 46 毫秒。我不藏着——等你自己压测发现，比我说出来难看得多。</p>
+        </div>
+        <div class="meth-i">
+          <span class="n">05</span>
+          <h3>改动要小到能被看懂</h3>
+          <p>26 次被接受的改动，每次都很小：一个问题、一段检查、一句说明。能被看懂、能被审查的改动，才会真的进主干。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 06 边界 ============ -->
+  <section class="sec" id="limits">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <p class="kicker dim">06 — 到此为止的部分</p>
+        <h2>我还没做过的三件事</h2>
+        <p class="sec-note">这一页如果全是优点，可信度反而会掉。所以短板我自己写。</p>
+      </div>
+      <div class="lim rv">
+        <div class="lim-i">
+          <b>没有真实流量</b>
+          <p>三个项目都在本机和测试环境跑过，压测是模拟的并发。真上线的、被陌生用户折腾过的系统，我还没做过。</p>
+        </div>
+        <div class="lim-i">
+          <b>分布式事务只到会用</b>
+          <p>单库事务和幂等我有把握；跨服务的一致性，我读过方案、用过框架，但没有在真实故障里扛过。</p>
+        </div>
+        <div class="lim-i">
+          <b>部署侧偏薄</b>
+          <p>会打包、会写脚本、能看懂容器；但完整的 CI/CD、监控告警、容量规划，我还没独立搭过一套。</p>
+        </div>
+      </div>
+      <p class="lim-close rv">但有一件事我可以说满：<strong>我做的东西，我知道它错在哪、为什么错、怎么证明改好了。</strong>这比多会一个框架难，也比多会一个框架值钱。</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <h2>这一页讲完了，<br>代码还在跑。</h2>
+    <p class="foot-sub">三个项目的自动检查每次提交都会跑一遍；上面那些数字会变，改一次更新一次。想确认某处到底怎么改的，最直接的入口是上游那几次提交。</p>
+    <div class="foot-cta">
+      <a class="btn solid" href="index.html">回到席位列 →</a>
+      <a class="btn" href="#top">回到顶部</a>
+    </div>
+    <div class="foot-links">
+      <a class="soc" href="https://github.com/redis/lettuce/pull/3959" target="_blank" rel="noopener">lettuce #3959 ↗</a>
+      <a class="soc" href="https://github.com/qos-ch/logback/pull/1076" target="_blank" rel="noopener">logback #1076 ↗</a>
+      <a class="soc" href="https://github.com/baomidou/dynamic-datasource/pull/823" target="_blank" rel="noopener">dynamic-datasource #823 ↗</a>
+    </div>
+    <div class="foot-end">
+      <span>档案 Ⅻ · 专业 · rev.2026.11</span>
+      <span>本站手写，无框架 · 无追踪 · 无 Cookie</span>
+    </div>
+  </div>
+</footer>
+
+<div class="pal" id="pal" role="dialog" aria-modal="true" aria-label="快速跳转">
+  <div class="pal-box">
+    <input class="pal-in" id="palIn" type="text" placeholder="跳到哪一页？试试「项目」或「开源」" autocomplete="off">
+    <ul class="pal-list" id="palList"></ul>
+    <div class="pal-foot"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>↵</kbd> 跳转</span><span><kbd>Esc</kbd> 关闭</span></div>
+  </div>
+</div>
+
+<script>
+(function(){
+'use strict';
+var d = document, h = d.documentElement;
+// 保险：任何运行错误都撤掉入场隐藏，保证内容一定看得见
+window.addEventListener('error', function(){ h.classList.remove('js'); });
+var rm = window.matchMedia('(prefers-reduced-motion: reduce)');
+var isStatic = /(\?|&)static/.test(location.search);
+function $(s,c){ return (c||d).querySelector(s); }
+function $$(s,c){ return Array.prototype.slice.call((c||d).querySelectorAll(s)); }
+
+/* ---------- 走马灯 ---------- */
+var TK = [
+  'MINIAGENT · 1200 行 零框架',
+  '飞升ABC · 32 线程压测 错账 <b>0</b>',
+  'GOODAGENT · 252 道题 <b>0.9343</b>',
+  '<b>758</b> 项自动检查',
+  'LETTUCE <b>#3959</b> 已合入',
+  'LOGBACK <b>#1076</b> 已合入',
+  'DYNAMIC-DATASOURCE <b>#823</b> 已合入',
+  '<b>51</b> 次提交 · <b>26</b> 次合入 · <b>20</b> 次在等'
+];
+var tk = $('#tk');
+if(tk){
+  var set = TK.map(function(t){ return '<span class="tk-i">'+t+'</span>'; }).join('');
+  tk.innerHTML = set + set;
+}
+
+/* ---------- 贡献墙 / 明细 / 筛选（数据驱动，数字与 GitHub 实时一致） ---------- */
+var CATS = [
+  {k:'all',    t:'全部'},
+  {k:'proto',  t:'数据·协议'},
+  {k:'compat', t:'框架兼容'},
+  {k:'agent',  t:'AI·Agent'},
+  {k:'sec',    t:'安全'},
+  {k:'sched',  t:'定时·重试'},
+  {k:'docs',   t:'文档·测试'}
+];
+/* PRS: [编号, 仓库, 类别, 状态(m=已合入 o=在等 c=关闭未合入), 链接, 中文说明] —— 全部来自 GitHub 真实记录 */
+var PRS = [
+  [505,'langgraph4j/langgraph4j','agent','m','https://github.com/langgraph4j/langgraph4j/pull/505','Checkpoint 时间改名 savedAt，跨节点按存储侧时间排序'],
+  [16916,'apache/lucene','docs','o','https://github.com/apache/lucene/pull/16916','修正 IBSimilarity Javadoc 里写错的 DistributionSPL'],
+  [5434,'apache/eventmesh','proto','o','https://github.com/apache/eventmesh/pull/5434','无分区归属的投递不再做围栏确认(ack fencing)'],
+  [15941,'alibaba/nacos','sched','m','https://github.com/alibaba/nacos/pull/15941','修复 redo 定时任务在抛 Error 后被静默取消'],
+  [3979,'redis/lettuce','proto','o','https://github.com/redis/lettuce/pull/3979','json 命令不要把 nil 元素转发给 stream 订阅者'],
+  [3731,'agentscope-ai/agentscope-java','compat','m','https://github.com/agentscope-ai/agentscope-java/pull/3731','实例心跳失败时重新注册'],
+  [1504,'hcoles/pitest','docs','m','https://github.com/hcoles/pitest/pull/1504','让 NULL_RETURNS 识别 JSpecify 的空值默认值'],
+  [3709,'agentscope-ai/agentscope-java','compat','m','https://github.com/agentscope-ai/agentscope-java/pull/3709','命名空间 owner id 不再误入 agent id 校验'],
+  [5431,'apache/eventmesh','proto','o','https://github.com/apache/eventmesh/pull/5431','修正 A2A 用法文档：用 CloudEvent 替换非公开对象'],
+  [3700,'agentscope-ai/agentscope-java','agent','o','https://github.com/agentscope-ai/agentscope-java/pull/3700','max-iterations 摘要为空时返回提示信息'],
+  [3964,'redis/lettuce','proto','o','https://github.com/redis/lettuce/pull/3964','把无键命令的参数错误当作客户端错误'],
+  [1095,'stleary/JSON-java','docs','m','https://github.com/stleary/JSON-java/pull/1095','更新 fromJson() 的 Javadoc'],
+  [19936,'spring-projects/spring-security','sec','o','https://github.com/spring-projects/spring-security/pull/19936','修复 KerberosRestTemplate 把无返回体的成功调用判为失败'],
+  [6139,'eclipse-ee4j/jersey','compat','o','https://github.com/eclipse-ee4j/jersey/pull/6139','按 type/subtype 缓存 context resolvers，忽略 media type 参数'],
+  [16875,'apache/lucene','docs','o','https://github.com/apache/lucene/pull/16875','修正多处 Javadoc 拼写错误'],
+  [1093,'stleary/JSON-java','proto','m','https://github.com/stleary/JSON-java/pull/1093','修复序列化到 XML 时 TAB/LF/CR 的转义'],
+  [5430,'apache/eventmesh','proto','o','https://github.com/apache/eventmesh/pull/5430','修正 A2A 用法文档：用 CloudEvent 替换非公开对象'],
+  [4474,'h2database/h2database','proto','m','https://github.com/h2database/h2database/pull/4474','拒绝重复 MERGE USING：首个 action 已隐藏目标行时'],
+  [4473,'h2database/h2database','proto','m','https://github.com/h2database/h2database/pull/4473','CSVWRITE 时把 binary 与 BLOB 以十六进制写出'],
+  [1503,'hcoles/pitest','docs','o','https://github.com/hcoles/pitest/pull/1503','允许 feature 参数值包含任意字符'],
+  [535,'everit-org/json-schema','proto','o','https://github.com/everit-org/json-schema/pull/535','接受带零小数部分的数字作为整数'],
+  [1091,'json-path/JsonPath','proto','o','https://github.com/json-path/JsonPath/pull/1091','限制 filter 表达式里数值字面量的长度'],
+  [7201,'pmd/pmd','proto','m','https://github.com/pmd/pmd/pull/7201','暴露 ClassRefExpression 上被引用类型的名字'],
+  [5182,'javaparser/javaparser','compat','o','https://github.com/javaparser/javaparser/pull/5182','修正带注解成员缩进错误'],
+  [4472,'h2database/h2database','proto','m','https://github.com/h2database/h2database/pull/4472','修复含重复列复合条件的「Unexpected code path」'],
+  [4345,'chinabugotech/hutool','compat','m','https://github.com/chinabugotech/hutool/pull/4345','修复 Base32.decode 单字符输入抛 ArrayIndexOutOfBounds'],
+  [4801,'redis/jedis','compat','c','https://github.com/redis/jedis/pull/4801','弃用 Response.setDependency 与 exception 字段（已关闭未合入）'],
+  [499,'qos-ch/slf4j','sec','o','https://github.com/qos-ch/slf4j/pull/499','澄清 Object... 日志方法里 throwable 的判定'],
+  [333,'apache/commons-math','compat','m','https://github.com/apache/commons-math/pull/333','同步 SynchronizedDescriptiveStatistics 剩余的可变方法'],
+  [414,'apache/commons-net','compat','o','https://github.com/apache/commons-net/pull/414','拒绝 IMAP 命令与参数中的 CR 或 LF'],
+  [1076,'qos-ch/logback','sec','m','https://github.com/qos-ch/logback/pull/1076','把 SyslogOutputStream 的 DatagramSocket 连接到 syslog 主机'],
+  [3959,'redis/lettuce','proto','m','https://github.com/redis/lettuce/pull/3959','forward RESP3 callbacks in wrapper CommandOutputs'],
+  [87,'jobrunr/clabot-config','compat','m','https://github.com/jobrunr/clabot-config/pull/87','把 Lyin-OTTF 加入 CLA 贡献者名单'],
+  [1629,'jobrunr/jobrunr','docs','m','https://github.com/jobrunr/jobrunr/pull/1629','澄清改动既有 recurring job 的 OSS 边界'],
+  [823,'baomidou/dynamic-datasource','compat','m','https://github.com/baomidou/dynamic-datasource/pull/823','guard setReapTimeout for Atomikos 6'],
+  [7398,'redisson/redisson','compat','m','https://github.com/redisson/redisson/pull/7398','RRateLimiter 拒绝 0 或负数的 rate / interval'],
+  [4344,'chinabugotech/hutool','compat','c','https://github.com/chinabugotech/hutool/pull/4344','修复 Base32.decode 单字符输入抛异常（已关闭未合入）'],
+  [7186,'baomidou/mybatis-plus','compat','m','https://github.com/baomidou/mybatis-plus/pull/7186','selectOne 用 ResultHandler 时映射第二行后停止'],
+  [877,'langchain4j/langchain4j-community','agent','o','https://github.com/langchain4j/langchain4j-community/pull/877','mcp-server 增加 Resources 与 Prompts 支持'],
+  [1297,'YunaiV/ruoyi-vue-pro','compat','m','https://github.com/YunaiV/ruoyi-vue-pro/pull/1297','property 值页查询中 propertyId 声明为 Long'],
+  [1194,'modelcontextprotocol/java-sdk','sec','c','https://github.com/modelcontextprotocol/java-sdk/pull/1194','在 GET 首个事件前先 commit SSE 响应（已关闭未合入）'],
+  [5423,'apache/eventmesh','proto','m','https://github.com/apache/eventmesh/pull/5423','停止把心跳负载字段当成实例地址读取'],
+  [5014,'alibaba/spring-ai-alibaba','agent','o','https://github.com/alibaba/spring-ai-alibaba/pull/5014','把 Windows shell transcript 排除在 command 输出之外'],
+  [641,'bucket4j/bucket4j','docs','m','https://github.com/bucket4j/bucket4j/pull/641','新增关于桶数学模型的文档页'],
+  [2590,'littlehorse-enterprises/littlehorse','compat','c','https://github.com/littlehorse-enterprises/littlehorse/pull/2590','Kafka Streams 关闭后把 store 报为不可用（已关闭未合入）'],
+  [64,'Snailclimb/interview-guide','compat','c','https://github.com/Snailclimb/interview-guide/pull/64','简历分析失败不再降级为 0 分（已关闭未合入）'],
+  [498,'langgraph4j/langgraph4j','agent','m','https://github.com/langgraph4j/langgraph4j/pull/498','转发 AgentExecutorEx.Builder 的 node 与 edge hooks'],
+  [497,'langgraph4j/langgraph4j','docs','m','https://github.com/langgraph4j/langgraph4j/pull/497','演示 interrupt-before-tool 与外部结果恢复'],
+  [114,'spring-ai-community/spring-ai-agent-utils','agent','o','https://github.com/spring-ai-community/spring-ai-agent-utils/pull/114','交互式工具调用等待人工时增加可配置心跳'],
+  [343,'ageerle/ruoyi-ai','agent','o','https://github.com/ageerle/ruoyi-ai/pull/343','修复 aiflow 开始节点原地改名导致下游拿到空 prompt'],
+  [496,'langgraph4j/langgraph4j','agent','m','https://github.com/langgraph4j/langgraph4j/pull/496','给 Checkpoint 增加创建时间，支持按时间点恢复']
+];
+var STLABEL = {m:'已合入', o:'在等', c:'关闭'};
+var wall = $('#wall');
+if(wall){
+  var wf = d.createDocumentFragment();
+  PRS.forEach(function(p, i){
+    var a = d.createElement('a');
+    a.className = 'wm ' + p[3];
+    a.href = p[4]; a.target = '_blank'; a.rel = 'noopener';
+    var nn = (i+1<10?'0':'')+(i+1);
+    a.setAttribute('aria-label', '第 '+nn+' 处 · '+p[1]+' #'+p[0]+' · '+STLABEL[p[3]]);
+    a.setAttribute('data-tip', '<b>#'+p[0]+'</b> '+p[1]+' · '+STLABEL[p[3]]);
+    wf.appendChild(a);
+  });
+  wall.appendChild(wf);
+
+  var tip = d.createElement('div');
+  tip.className = 'tip';
+  d.body.appendChild(tip);
+  function showTip(t){
+    if(!t || !t.classList.contains('wm')) return;
+    if(tip._for !== t){ tip.innerHTML = t.getAttribute('data-tip'); tip._for = t; }
+    var r = t.getBoundingClientRect();
+    tip.style.left = (r.left + r.width/2 + window.scrollX) + 'px';
+    tip.style.top = (r.top + window.scrollY - 8) + 'px';
+    tip.style.position = 'absolute';
+    tip.classList.add('on');
+  }
+  wall.addEventListener('mouseover', function(e){ showTip(e.target.closest('.wm')); });
+  wall.addEventListener('mouseout', function(e){ if(e.target.closest('.wm')) tip.classList.remove('on'); });
+  wall.addEventListener('scroll', function(){ tip.classList.remove('on'); }, true);
+}
+
+/* 明细表 */
+var ledgerEl = $('#ledger');
+if(ledgerEl){
+  var lf = d.createDocumentFragment();
+  PRS.forEach(function(p){
+    var tr = d.createElement('tr');
+    tr.setAttribute('data-t', p[2]);
+    var sc = p[3]==='m' ? 'st-m' : (p[3]==='o' ? 'st-o' : 'st-c');
+    tr.innerHTML = '<td class="lc-repo">'+p[1]+' <span class="lc-no">#'+p[0]+'</span></td>'
+      + '<td class="lc-desc">'+p[5]+'</td>'
+      + '<td class="lc-st"><a class="'+sc+'" href="'+p[4]+'" target="_blank" rel="noopener">'+STLABEL[p[3]]+' ↗</a></td>';
+    lf.appendChild(tr);
+  });
+  ledgerEl.appendChild(lf);
+}
+
+/* 筛选器（计数由数据生成，不会和方块数对不上） */
+var filtersEl = $('#filters');
+if(filtersEl){
+  CATS.forEach(function(cat, i){
+    var n = cat.k==='all' ? PRS.length : PRS.filter(function(p){ return p[2]===cat.k; }).length;
+    var b = d.createElement('button');
+    b.type = 'button';
+    b.className = 'fbtn' + (i===0 ? ' on' : '');
+    b.setAttribute('data-f', cat.k);
+    b.textContent = cat.t + ' ' + n;
+    filtersEl.appendChild(b);
+  });
+}
+
+/* ---------- 入场与计数 ---------- */
+var rvs = $$('.rv');
+function revealAll(){
+  rvs.forEach(function(el){ el.classList.add('in'); });
+  if(wall) wall.classList.add('on');
+  $$('.num').forEach(function(el){ el.textContent = el.getAttribute('data-to'); });
+}
+if(!('IntersectionObserver' in window) || isStatic || rm.matches){
+  revealAll();
+} else {
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, {rootMargin:'0px 0px -10% 0px', threshold:.06});
+  rvs.forEach(function(el){ io.observe(el); });
+
+  if(wall){
+    var wio = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ wall.classList.add('on'); wio.unobserve(wall); } });
+    }, {threshold:.12});
+    wio.observe(wall);
+  }
+
+  var nums = $$('.num');
+  var nio = new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(!e.isIntersecting) return;
+      var el = e.target, to = parseInt(el.getAttribute('data-to'),10), t0 = null, dur = 900;
+      nio.unobserve(el);
+      function step(ts){
+        if(t0===null) t0 = ts;
+        var k = Math.min(1,(ts-t0)/dur);
+        var e2 = 1 - Math.pow(1-k,3);
+        el.textContent = Math.round(to*e2);
+        if(k<1) requestAnimationFrame(step); else el.textContent = to;
+      }
+      requestAnimationFrame(step);
+    });
+  }, {threshold:.5});
+  nums.forEach(function(el){ nio.observe(el); });
+}
+
+/* ---------- 进度与当前页 ---------- */
+var prog = $('#prog'), navA = $$('#topNav a');
+var secs = navA.map(function(a){ return d.querySelector(a.getAttribute('href')); });
+var ticking = false;
+function onScroll(){
+  if(ticking) return;
+  ticking = true;
+  requestAnimationFrame(function(){
+    var max = h.scrollHeight - h.clientHeight;
+    var y = window.scrollY || h.scrollTop;
+    if(prog) prog.style.width = (max>0 ? (y/max*100) : 0) + '%';
+    var idx = -1;
+    for(var i=0;i<secs.length;i++){
+      if(secs[i] && secs[i].getBoundingClientRect().top <= 140) idx = i;
+    }
+    navA.forEach(function(a,i){ a.classList.toggle('on', i===idx); });
+    ticking = false;
+  });
+}
+window.addEventListener('scroll', onScroll, {passive:true});
+window.addEventListener('resize', onScroll);
+onScroll();
+
+/* ---------- 筛选 ---------- */
+var fbtns = $$('.fbtn'), rows = $$('#ledger tbody tr');
+fbtns.forEach(function(b){
+  b.addEventListener('click', function(){
+    var f = b.getAttribute('data-f');
+    fbtns.forEach(function(x){ x.classList.toggle('on', x===b); });
+    rows.forEach(function(r){ r.hidden = !(f==='all' || r.getAttribute('data-t')===f); });
+  });
+});
+
+/* ---------- 命令面板 ---------- */
+var PAL = [
+  {href:'#top',       n:'00', t:'开场',       d:'封面'},
+  {href:'#who',       n:'01', t:'我是谁',     d:'自我介绍'},
+  {href:'#works',     n:'02', t:'三个项目',   d:'3 件'},
+  {href:'#opensource',n:'03', t:'开源贡献',   d:'51 次'},
+  {href:'#ability',   n:'04', t:'能解决什么', d:'6 个场景'},
+  {href:'#method',    n:'05', t:'怎么干活',   d:'5 条习惯'},
+  {href:'#limits',    n:'06', t:'边界',       d:'还没做过的'}
+];
+var pal = $('#pal'), palIn = $('#palIn'), palList = $('#palList');
+var sel = 0;
+
+function drawPal(q){
+  q = (q||'').trim().toLowerCase();
+  var list = PAL.filter(function(p){
+    return !q || (p.t+p.d+p.n).toLowerCase().indexOf(q) >= 0;
+  });
+  if(sel > list.length-1) sel = Math.max(0, list.length-1);
+  palList.innerHTML = list.map(function(p,i){
+    return '<li class="'+(i===sel?'sel':'')+'" data-h="'+p.href+'"><span class="n">'+p.n+'</span><span class="t">'+p.t+'</span><span class="d">'+p.d+'</span></li>';
+  }).join('') || '<li><span class="t" style="color:var(--fg3)">没有这一页</span></li>';
+}
+function openPal(){
+  pal.classList.add('on');
+  palIn.value = '';
+  sel = 0;
+  drawPal('');
+  setTimeout(function(){ palIn.focus(); }, 30);
+}
+function closePal(){ pal.classList.remove('on'); }
+function goPal(){
+  var li = palList.querySelector('li.sel') || palList.querySelector('li[data-h]');
+  if(!li) return;
+  var href = li.getAttribute('data-h');
+  if(href) location.hash = href;
+  closePal();
+}
+var palBtn = $('#palBtn');
+if(palBtn) palBtn.addEventListener('click', openPal);
+if(palIn) palIn.addEventListener('input', function(){ sel = 0; drawPal(palIn.value); });
+if(pal) pal.addEventListener('click', function(e){
+  if(e.target === pal){ closePal(); return; }
+  var li = e.target.closest('li');
+  if(li){ var i = $$('li', palList).indexOf(li); sel = i; goPal(); }
+});
+
+/* ---------- 键盘 ---------- */
+var order = PAL.map(function(p){ return p.href; });
+d.addEventListener('keydown', function(e){
+  var meta = e.metaKey || e.ctrlKey;
+  if(meta && e.key.toLowerCase() === 'k'){ e.preventDefault(); pal.classList.contains('on') ? closePal() : openPal(); return; }
+  if(pal.classList.contains('on')){
+    if(e.key === 'Escape'){ closePal(); return; }
+    if(e.key === 'ArrowDown' || e.key === 'ArrowUp'){
+      e.preventDefault();
+      var lis = $$('li[data-h]', palList);
+      if(!lis.length) return;
+      sel = (sel + (e.key==='ArrowDown'?1:-1) + lis.length) % lis.length;
+      lis.forEach(function(l,i){ l.classList.toggle('sel', i===sel); });
+      return;
+    }
+    if(e.key === 'Enter'){ e.preventDefault(); goPal(); return; }
+  }
+  if(e.target.matches('input,textarea,select')) return;
+  if(e.key === 'j' || e.key === 'J'){
+    var y = window.scrollY + 60, idx = 0;
+    order.forEach(function(sel2,i){ var el = d.querySelector(sel2); if(el && el.getBoundingClientRect().top + window.scrollY <= y) idx = i; });
+    var nx = d.querySelector(order[Math.min(order.length-1, idx+1)]);
+    if(nx) nx.scrollIntoView({behavior: rm.matches ? 'auto' : 'smooth'});
+  }
+  if(e.key === 'k' || e.key === 'K'){
+    var y2 = window.scrollY + 60, idx2 = order.length-1;
+    order.forEach(function(sel3,i){ var el = d.querySelector(sel3); if(el && el.getBoundingClientRect().top + window.scrollY <= y2) idx2 = i; });
+    var pv = d.querySelector(order[Math.max(0, idx2-1)]);
+    if(pv) pv.scrollIntoView({behavior: rm.matches ? 'auto' : 'smooth'});
+  }
+});
+
+/* ---------- 特效：十字点矩光源 + 电子闪花 ---------- */
+var fx = $('#fx'), flick = $('#flick'), fxBtn = $('#fxBtn');
+var fxOn = false;
+try{ fxOn = localStorage.getItem('pf-fx') !== '0'; }catch(err){ fxOn = true; }
+if(rm.matches || isStatic) fxOn = false;
+
+function setFx(on){
+  fxOn = on;
+  if(fxBtn){
+    fxBtn.textContent = on ? '特效 开' : '特效 关';
+    fxBtn.setAttribute('aria-pressed', String(on));
+  }
+  try{ localStorage.setItem('pf-fx', on ? '1' : '0'); }catch(err){}
+  if(on) scheduleSpark(400);
+}
+function spark(){
+  if(!fxOn || d.hidden || !fx) return;
+  var n = Math.random() < .22 ? 2 : 1;
+  for(var i=0;i<n;i++){
+    var s = d.createElement('i');
+    s.className = 'xp';
+    var size = 8 + Math.random()*13;
+    s.style.width = size + 'px';
+    s.style.height = size + 'px';
+    s.style.left = (6 + Math.random()*88) + 'vw';
+    s.style.top  = (6 + Math.random()*86) + 'vh';
+    fx.appendChild(s);
+    (function(el){ setTimeout(function(){ el.remove(); }, 700); })(s);
+    s.classList.add('on');
+  }
+}
+function scheduleSpark(delay){
+  if(!fxOn) return;
+  setTimeout(function(){
+    spark();
+    scheduleSpark(200 + Math.random()*380);
+  }, delay);
+}
+function doFlick(){
+  if(!fxOn || d.hidden || !flick){ if(fxOn) setTimeout(doFlick, 6000); return; }
+  flick.animate([
+    {opacity:0},{opacity:.045,offset:.14},{opacity:.006,offset:.32},
+    {opacity:.03,offset:.46},{opacity:0}
+  ], {duration:260, easing:'steps(1,end)'});
+  setTimeout(doFlick, 6000 + Math.random()*9000);
+}
+if(fxBtn){
+  fxBtn.setAttribute('aria-pressed', String(fxOn));
+  fxBtn.textContent = fxOn ? '特效 开' : '特效 关';
+  fxBtn.addEventListener('click', function(){ setFx(!fxOn); });
+}
+if(fxOn){ scheduleSpark(600); setTimeout(doFlick, 3200); }
+
+})();
+
+/* 从「一席」圆桌 / 书桌进入时，浮出「返回」入口
+   （返回入口位于本脚本之后，必须等 DOM 就绪再改） */
+(function(){
+  function apply(){
+    try{
+      var from = new URLSearchParams(location.search).get('from');
+      if(from === 'table' || from === 'desk'){
+        var b = document.getElementById('backTable');
+        if(b){
+          b.hidden = false;
+          if(from === 'desk'){
+            b.href = 'desk.html?resume=1';
+            b.textContent = '← 返回桌面';
+          }
+        }
+      }
+    }catch(e){}
+    try{
+      if(new URLSearchParams(location.search).get('from') === 'desk'){
+        document.querySelectorAll('a[href="index.html"]').forEach(function(a){ a.href = 'desk.html?resume=1'; });
+      }
+    }catch(e){}
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', apply);
+  else apply();
+})();
+</script>
+
+<a class="back-float" id="backTable" href="index.html" hidden>← 返回桌面</a>
+</body>
+</html>

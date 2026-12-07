@@ -1,0 +1,623 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>番剧档案 · ANI-LOG</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230B0C0E'/%3E%3Crect x='5.5' y='9' width='21' height='14' rx='2.5' fill='none' stroke='%23F5D02C' stroke-width='2'/%3E%3Ccircle cx='11.5' cy='16' r='2.6' fill='%23F5D02C'/%3E%3Ccircle cx='20.5' cy='16' r='2.6' fill='%23F5D02C'/%3E%3C/svg%3E">
+<style>
+/* ============ 01 tokens ============ */
+:root{
+  --ink:#0B0C0E; --panel:#15171C; --panel-2:#1B1E24;
+  --yellow:#F5D02C; --text:#E8ECF2; --muted:#8A909B; --cyan:#39C6D6;
+  --accent:#F5D02C;
+  --line:rgba(255,255,255,.09);
+  --ds-w:clamp(360px,40vw,528px);
+  --f-display:"Arial Black","Impact","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  --f-ui:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  --f-mono:"Consolas","SF Mono",ui-monospace,monospace;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--ink);color:var(--text);font-family:var(--f-ui)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--yellow);outline-offset:3px}
+::selection{background:var(--yellow);color:#000}
+
+/* ============ 02 shell ============ */
+.app{position:relative;width:100%;height:100vh;min-height:600px;overflow:hidden;
+  display:grid;grid-template-columns:minmax(0,1fr) clamp(370px,36vw,560px);
+  background:var(--ink)}
+.bg-hatch,.bg-type,.scanlines,.vignette{position:absolute;inset:0;pointer-events:none}
+.bg-hatch{z-index:0;background:repeating-linear-gradient(118deg,rgba(255,255,255,.018) 0 2px,transparent 2px 15px)}
+.bg-type{z-index:0;display:flex;flex-direction:column;justify-content:center;overflow:hidden;
+  transform:rotate(-8deg) scale(1.15);user-select:none}
+.bg-type b{display:block;font:900 clamp(110px,17vw,270px)/.82 var(--f-display);
+  color:rgba(255,255,255,.035);letter-spacing:-.075em;white-space:nowrap;
+  animation:drift 34s linear infinite alternate}
+.bg-type small{display:block;margin-top:18px;font:600 12px/1.6 var(--f-mono);
+  letter-spacing:.42em;color:rgba(255,255,255,.07);white-space:nowrap;
+  animation:drift 46s linear infinite alternate-reverse}
+@keyframes drift{from{transform:translateX(-2%)}to{transform:translateX(2%)}}
+.scanlines{z-index:40;opacity:.16;background:repeating-linear-gradient(0deg,rgba(0,0,0,.55) 0 1px,transparent 1px 3px);
+  animation:scan 8s linear infinite}
+@keyframes scan{to{background-position-y:60px}}
+.vignette{z-index:39;background:radial-gradient(120% 90% at 40% 50%,transparent 42%,rgba(0,0,0,.72) 100%)}
+
+/* ============ 03 topbar ============ */
+.topbar{position:absolute;z-index:22;top:0;left:0;right:0;height:78px;padding:0 26px;
+  display:flex;align-items:center;gap:14px;pointer-events:none}
+.topbar>*{pointer-events:auto}
+.back{width:42px;height:42px;border:1px solid var(--line);border-radius:50%;
+  background:rgba(18,20,24,.72);color:var(--text);font-size:19px;line-height:1;
+  display:grid;place-items:center;transition:transform .25s var(--ease),border-color .25s}
+.back:hover{transform:translateX(-4px);border-color:var(--yellow)}
+.crumb{height:38px;padding:0 18px;display:flex;align-items:center;gap:10px;
+  border:1px solid var(--line);border-radius:999px;background:rgba(18,20,24,.72);
+  font-size:13px;font-weight:700;letter-spacing:.04em}
+.crumb i{width:7px;height:7px;background:var(--yellow);border-radius:50%;box-shadow:0 0 10px var(--yellow)}
+.crumb em{font-style:normal;font:600 10px var(--f-mono);letter-spacing:.22em;color:var(--muted)}
+.top-actions{margin-left:auto;display:flex;gap:10px}
+.tool{height:38px;padding:0 16px;display:flex;align-items:center;gap:8px;
+  border:1px solid var(--line);border-radius:999px;background:rgba(18,20,24,.78);
+  font-size:12px;font-weight:700;letter-spacing:.04em;transition:background .2s,color .2s,border-color .2s}
+.tool:hover,.tool[aria-pressed="true"]{background:var(--yellow);color:#0B0C0E;border-color:var(--yellow)}
+.tool svg{width:14px;height:14px;fill:currentColor}
+
+/* ============ 04 stage ============ */
+.stage{position:relative;z-index:1;overflow:hidden;isolation:isolate}
+.media{position:absolute;inset:0;z-index:1;overflow:hidden}
+.media .backdrop{position:absolute;inset:-8%;width:116%;height:116%;object-fit:cover;
+  filter:blur(38px) brightness(.34) saturate(.8);transform:scale(1.06)}
+.media video,.media .still{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  opacity:0;transition:opacity .55s ease,transform 1.2s var(--ease);transform:scale(1.045)}
+.media video.ready,.media .still.ready{opacity:1}
+.media video.enter,.media .still.enter{animation:pushIn .9s var(--ease) both}
+@keyframes pushIn{from{transform:scale(1.1);filter:blur(6px)}to{transform:scale(1.045);filter:blur(0)}}
+.media::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,rgba(11,12,14,.76) 0%,rgba(11,12,14,.12) 46%,rgba(11,12,14,.40) 100%),
+             linear-gradient(0deg,rgba(11,12,14,.84) 0%,transparent 48%)}
+.media .frame-mark{position:absolute;z-index:3;width:26px;height:26px;border:2px solid var(--yellow);opacity:.75}
+.media .frame-mark.tl{top:96px;left:26px;border-right:0;border-bottom:0}
+.media .frame-mark.br{bottom:26px;right:26px;border-left:0;border-top:0}
+
+.rec{position:absolute;z-index:6;top:98px;left:52px;display:flex;align-items:center;gap:9px;
+  font:700 11px var(--f-mono);letter-spacing:.2em;color:var(--muted);
+  text-shadow:0 1px 8px rgba(0,0,0,.95),0 0 3px rgba(0,0,0,.8)}
+.rec b{color:#FF4D4D;font-size:12px;animation:blink 1.6s steps(1) infinite}
+@keyframes blink{50%{opacity:.25}}
+.rec #timecode{color:var(--text)}
+.stage-caption{position:absolute;z-index:6;top:124px;left:52px;max-width:32ch;
+  font:600 11px/1.9 var(--f-mono);letter-spacing:.12em;color:rgba(232,236,242,.72);
+  text-shadow:0 1px 8px rgba(0,0,0,.95),0 0 3px rgba(0,0,0,.8)}
+.media-status{position:absolute;z-index:7;right:26px;bottom:26px;max-width:250px;
+  font:600 10px/1.7 var(--f-mono);letter-spacing:.08em;color:var(--muted);text-align:right}
+.media-status.warn{color:var(--yellow)}
+.media-ctl{position:absolute;z-index:8;right:26px;top:96px;display:flex;gap:8px}
+.media-ctl button{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);
+  background:rgba(14,16,20,.8);display:grid;place-items:center;font-size:13px;
+  transition:background .2s,color .2s}
+.media-ctl button svg{width:16px;height:16px;fill:currentColor}
+.media-ctl button:hover{background:var(--yellow);color:#000}
+.play-cover{position:absolute;z-index:9;inset:0;display:none;place-items:center;
+  background:rgba(0,0,0,.35);border:0;color:#fff}
+.play-cover.show{display:grid}
+.play-cover span{width:78px;height:78px;border-radius:50%;border:2px solid var(--yellow);
+  display:grid;place-items:center;font-size:26px;background:rgba(0,0,0,.55);color:var(--yellow)}
+/* 浏览器拦截非静音自动播放时的补救入口：点它即解除静音 */
+.sound-hint{position:absolute;z-index:8;right:26px;top:142px;display:none;align-items:center;gap:7px;
+  padding:7px 13px;border-radius:999px;border:1px solid rgba(245,208,44,.45);
+  background:rgba(11,12,14,.88);color:var(--yellow);font:700 11px var(--f-ui);letter-spacing:.04em;
+  box-shadow:0 10px 26px rgba(0,0,0,.55);transition:background .2s,color .2s}
+.sound-hint.show{display:inline-flex}
+.sound-hint:hover{background:var(--yellow);color:#0B0C0E}
+.sound-hint b{font-size:12px;animation:blink 1.6s steps(1) infinite}
+
+/* nameplate */
+.nameplate{position:absolute;z-index:10;left:5%;bottom:5.5%;display:flex;align-items:center;gap:16px;
+  padding:11px 26px 11px 11px;border:1px solid #30343C;border-radius:999px;
+  background:linear-gradient(100deg,#121418,#1C1F26);box-shadow:0 16px 44px rgba(0,0,0,.7)}
+.np-icon{width:52px;height:52px;flex:0 0 52px;border-radius:50%;background:#2A2E36;
+  display:grid;place-items:center;border:1px solid #3A3F49}
+.np-icon svg{width:26px;height:26px;fill:var(--yellow)}
+.np-text{min-width:0}
+.np-title{font:900 clamp(19px,2.1vw,30px)/1.15 var(--f-display);letter-spacing:-.03em;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:min(38vw,470px)}
+.np-sub{margin-top:5px;font:600 10px var(--f-mono);letter-spacing:.16em;color:var(--muted)}
+.np-badge{margin-left:8px;padding:7px 12px;border-radius:999px;background:var(--accent);color:#0B0C0E;
+  font:900 12px var(--f-display);letter-spacing:.04em;transition:background .45s}
+
+/* tabs */
+.tabs{position:absolute;z-index:10;left:5%;bottom:23%;display:flex;flex-direction:column;gap:9px}
+.tabs button{min-width:112px;padding:9px 20px;border-radius:999px;border:1px solid #343940;
+  background:rgba(12,14,18,.86);font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--muted);
+  text-align:left;transition:transform .25s var(--ease),background .2s,color .2s,border-color .2s}
+.tabs button:hover{transform:translateX(6px);color:var(--text)}
+.tabs button.active{background:var(--yellow);color:#0B0C0E;border-color:var(--yellow);transform:translateX(10px)}
+
+/* info panel */
+/* 页签多了一个 MV，四颗按钮往上长，面板要让开左侧这一列，否则会盖住页签 */
+.info-panel{position:absolute;z-index:11;left:calc(5% + 126px);top:20%;width:min(390px,44%);padding:22px 26px;
+  background:rgba(13,15,19,.94);border-left:3px solid var(--accent);border-top:1px solid var(--line);
+  border-right:1px solid var(--line);border-bottom:1px solid var(--line);
+  box-shadow:0 24px 60px rgba(0,0,0,.65);
+  opacity:0;transform:translateX(-18px);pointer-events:none;
+  transition:opacity .35s ease,transform .35s var(--ease)}
+.info-panel.open{opacity:1;transform:none;pointer-events:auto}
+.info-panel h3{margin:0 0 14px;font:900 15px var(--f-display);letter-spacing:.06em}
+.info-panel dl{margin:0;display:grid;grid-template-columns:74px 1fr;gap:9px 12px;font-size:12px;line-height:1.6}
+.info-panel dt{font:600 10px var(--f-mono);letter-spacing:.12em;color:var(--muted);padding-top:3px}
+.info-panel dd{margin:0;color:var(--text)}
+.info-panel p{margin:16px 0 0;font-size:12px;line-height:1.9;color:#C3C9D2}
+.info-panel .close{position:absolute;top:12px;right:14px;border:0;background:none;color:var(--muted);font-size:18px}
+.info-panel .close:hover{color:var(--yellow)}
+
+/* MV 点播列表：番内 MV 直接列在资料面板里，点一行就换带 */
+.info-panel .mv-list{list-style:none;margin:2px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.info-panel .mv-row{display:grid;grid-template-columns:22px minmax(0,1fr) auto;align-items:center;gap:10px;
+  width:100%;padding:8px 10px;border:1px solid rgba(255,255,255,.1);border-radius:3px;
+  background:rgba(255,255,255,.028);color:var(--text);text-align:left;
+  transition:border-color .2s,background .2s,transform .2s var(--ease)}
+.info-panel .mv-row:hover{border-color:var(--accent);background:rgba(255,255,255,.07);transform:translateX(3px)}
+.info-panel .mv-row .idx{font:900 10px var(--f-mono);letter-spacing:.06em;color:var(--muted);text-align:center}
+.info-panel .mv-row .t{display:block;font:800 12.5px var(--f-ui);letter-spacing:.02em;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.info-panel .mv-row .sub{display:block;margin-top:3px;font:600 9px var(--f-mono);letter-spacing:.12em;
+  color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.info-panel .mv-row .dur{font:600 10px var(--f-mono);letter-spacing:.06em;color:var(--muted)}
+.info-panel .mv-row.is-playing{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 24%,transparent)}
+.info-panel .mv-row.is-playing .t,.info-panel .mv-row.is-playing .idx,
+.info-panel .mv-row.is-playing .dur{color:#fff}
+.info-panel .mv-empty{margin:4px 0 0;font-size:12px;line-height:1.9;color:var(--muted)}
+.info-panel .mv-note{margin:13px 0 0;font-size:11px;line-height:1.8;color:#7E858F}
+
+/* ============ 05 wall ============ */
+.rail{position:relative;z-index:2;overflow:hidden}
+.rail::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,rgba(11,12,14,.9),rgba(11,12,14,.05) 22%,rgba(11,12,14,.4) 100%)}
+.rail-head{position:absolute;z-index:6;top:26px;left:22px;right:56px;display:flex;justify-content:space-between;
+  align-items:baseline;font:600 10px var(--f-mono);letter-spacing:.22em;color:var(--muted)}
+.rail-head b{color:var(--yellow);font-size:13px}
+.wall-viewport{position:absolute;inset:64px 0 40px 0;overflow-y:auto;overflow-x:hidden;
+  scrollbar-width:none;overscroll-behavior:contain}
+.wall-viewport::-webkit-scrollbar{display:none}
+.wall{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:9px;
+  padding:12px 30px 60px 8px;transform:skewY(8deg);transform-origin:top left;will-change:transform}
+.col{display:flex;flex-direction:column;gap:9px}
+.col:nth-child(2){padding-top:82px}
+.col:nth-child(3){padding-top:34px}
+.card{position:relative;aspect-ratio:3/4;border:1px solid rgba(255,255,255,.12);
+  background:#20232A;overflow:hidden;cursor:pointer;padding:0;text-align:left;
+  transition:transform .32s var(--ease),filter .32s ease,box-shadow .32s ease,opacity .32s ease;
+  animation:cardIn .6s var(--ease) both;animation-delay:calc(var(--i) * 42ms)}
+@keyframes cardIn{from{opacity:0;transform:translateX(64px)}to{opacity:1;transform:none}}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;
+  transition:transform .5s var(--ease)}
+.card::after{content:"";position:absolute;inset:auto 0 0 0;height:46%;pointer-events:none;
+  background:linear-gradient(transparent,rgba(0,0,0,.86))}
+.card:hover{transform:translateY(-6px) scale(1.025);z-index:4;filter:brightness(1.16) saturate(1.1)}
+.card:hover img{transform:scale(1.07)}
+.wall.has-active .card:not(.is-active){filter:saturate(.55) brightness(.62)}
+.wall.has-active .card:not(.is-active):hover{filter:saturate(.9) brightness(.95)}
+.card.is-active{z-index:8;transform:scale(1.075);outline:3px solid var(--yellow);outline-offset:-3px;
+  box-shadow:0 0 0 1px #000,0 18px 40px rgba(0,0,0,.85),0 0 30px color-mix(in srgb,var(--yellow) 45%,transparent);
+  animation:none}
+.card.is-active img{transform:scale(1.03)}
+.card .corner{position:absolute;top:0;right:0;width:0;height:0;
+  border-top:26px solid var(--yellow);border-left:26px solid transparent;opacity:0;transition:opacity .25s}
+.card.is-active .corner{opacity:1}
+/* 序号角标：01–53 的顺序标识，压在左上，不干扰海报主体 */
+.card .no{position:absolute;z-index:3;top:0;left:0;padding:4px 8px 5px;
+  background:rgba(11,12,14,.82);color:var(--yellow);
+  font:900 11px/1 var(--f-mono);letter-spacing:.06em;
+  border-bottom-right-radius:8px;backdrop-filter:blur(2px)}
+.card.is-active .no{background:var(--yellow);color:#0B0C0E}
+.card .meta{position:absolute;z-index:2;left:8px;bottom:7px;right:8px;
+  display:flex;align-items:center;gap:6px;transform:skewY(-8deg);transform-origin:left bottom}
+.card .meta .dot{width:15px;height:15px;flex:0 0 15px;border-radius:50%;background:var(--yellow);
+  color:#000;display:grid;place-items:center;font:900 9px var(--f-display)}
+.card .meta span.txt{font:900 10px/1.2 var(--f-mono);letter-spacing:.04em;color:#fff;
+  text-shadow:0 1px 3px #000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card.is-pending{filter:grayscale(1) brightness(.48)}
+.card.is-pending:hover{filter:grayscale(.5) brightness(.82)}
+.card .lock{position:absolute;z-index:3;inset:0;display:none;place-items:center;
+  font:900 11px var(--f-mono);letter-spacing:.18em;color:#fff;text-shadow:0 2px 6px #000}
+.card.is-pending .lock{display:grid}
+.card .lock::before{content:"⌗";display:block;font-size:28px;margin-bottom:4px;opacity:.8}
+.rail-foot{position:absolute;z-index:6;bottom:12px;left:22px;
+  font:600 9px var(--f-mono);letter-spacing:.18em;color:var(--muted)}
+
+/* ============ 06 select rail / dossier ============ */
+.select-rail{position:absolute;z-index:46;right:0;top:36%;width:44px;height:214px;
+  border:0;padding:0;background:var(--accent);color:#0B0C0E;display:grid;place-items:center;
+  clip-path:polygon(20% 0,100% 0,100% 100%,20% 100%,0 50%);
+  transition:background .45s ease,transform .52s var(--ease),filter .25s;
+  box-shadow:-8px 0 24px rgba(0,0,0,.5)}
+.select-rail span{writing-mode:vertical-rl;transform:rotate(180deg);
+  font:900 13px var(--f-display);letter-spacing:.24em}
+.select-rail::after{content:"";position:absolute;top:14px;right:11px;width:5px;height:5px;
+  border-radius:50%;background:#0B0C0E;opacity:.55;animation:railPulse 2.6s ease-in-out infinite}
+@keyframes railPulse{0%,100%{opacity:.25;transform:scale(.7)}50%{opacity:.8;transform:scale(1)}}
+.select-rail:hover{filter:brightness(1.12)}
+.app.ds-open .select-rail{transform:translateX(calc(-1 * var(--ds-w)))}
+
+.dossier{position:absolute;z-index:45;top:0;right:0;height:100%;width:var(--ds-w);
+  display:flex;flex-direction:column;
+  background:linear-gradient(180deg,#12141A 0%,#0B0C0F 62%,#0A0B0D 100%);
+  border-left:1px solid #2A2E36;box-shadow:-34px 0 90px rgba(0,0,0,.78);
+  transform:translateX(100%);transition:transform .52s var(--ease)}
+.app.ds-open .dossier{transform:none}
+.dossier::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;
+  background:var(--accent);transition:background .45s ease}
+.app.ds-open .wall{filter:brightness(.5) saturate(.6);transition:filter .4s ease}
+
+.ds-head{position:relative;padding:26px 30px 18px 32px;flex:0 0 auto;
+  background:linear-gradient(180deg,rgba(30,34,42,.9),rgba(18,20,26,.35));
+  border-bottom:1px solid var(--line)}
+.ds-eyebrow{display:flex;align-items:center;gap:10px;
+  font:600 10px var(--f-mono);letter-spacing:.22em;color:var(--muted)}
+.ds-eyebrow b{color:var(--accent);font-size:10px;letter-spacing:.22em}
+.ds-eyebrow i{width:22px;height:1px;background:var(--line)}
+.ds-title{margin:12px 0 0;font:900 clamp(22px,2.4vw,30px)/1.1 var(--f-display);
+  letter-spacing:-.02em;padding-right:34px}
+.ds-sub{margin:7px 0 0;font:600 10px/1.6 var(--f-mono);letter-spacing:.1em;color:var(--muted)}
+.ds-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:14px}
+.ds-tags span{padding:3px 8px;border:1px solid #3A4049;border-radius:3px;
+  font:700 10px var(--f-ui);letter-spacing:.06em;color:#C4CBD5;background:rgba(255,255,255,.045)}
+.ds-close{position:absolute;top:20px;right:20px;width:30px;height:30px;border-radius:50%;
+  border:1px solid #343940;background:rgba(10,11,13,.6);color:var(--muted);
+  font-size:16px;line-height:1;display:grid;place-items:center;transition:.2s}
+.ds-close:hover{background:var(--accent);color:#0B0C0E;border-color:var(--accent)}
+
+.ds-body{flex:1 1 auto;overflow-y:auto;overscroll-behavior:contain;padding:22px 30px 46px;
+  scrollbar-width:thin;scrollbar-color:#3A3F49 transparent}
+.ds-body::-webkit-scrollbar{width:6px}
+.ds-body::-webkit-scrollbar-thumb{background:#3A3F49;border-radius:3px}
+.ds-block{margin-bottom:30px}
+.ds-block h3{margin:0 0 12px;display:flex;align-items:baseline;gap:9px;
+  font:900 12px var(--f-display);letter-spacing:.14em}
+.ds-block h3 em{font:600 9px var(--f-mono);letter-spacing:.2em;color:var(--muted);font-style:normal;
+  margin-left:auto}
+.ds-block h3::before{content:"";width:3px;height:12px;background:var(--accent);align-self:center}
+.ds-syn{margin:0;font-size:13px;line-height:2;color:#CBD1DA;letter-spacing:.01em}
+
+.ds-cast{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:1px}
+.ds-cast li{display:grid;grid-template-columns:34px 1fr;gap:12px;padding:12px 0;
+  border-top:1px solid rgba(255,255,255,.055)}
+.ds-cast li:last-child{border-bottom:1px solid rgba(255,255,255,.055)}
+.ds-cast .badge{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;
+  border:1px solid #3A3F49;color:#C6CCD5;font:900 13px var(--f-display);background:#171A20}
+.ds-cast li.lead .badge{background:var(--accent);color:#0B0C0E;border-color:var(--accent)}
+.ds-cast .name{font:900 13.5px var(--f-ui);letter-spacing:.01em}
+.ds-cast .role{margin-left:8px;font:600 9.5px var(--f-mono);letter-spacing:.1em;color:#7E8590}
+.ds-cast .desc{margin:5px 0 0;font-size:12px;line-height:1.75;color:#9CA4B0}
+
+.ds-meta{margin:0;display:grid;grid-template-columns:70px 1fr;gap:8px 14px;font-size:11.5px}
+.ds-meta dt{font:600 9px var(--f-mono);letter-spacing:.12em;color:var(--muted);padding-top:3px}
+.ds-meta dd{margin:0;color:#C6CCD5;line-height:1.5}
+
+/* 抽屉底部的「卡带标签」：补满长屏空白，也交代收起方式 */
+.ds-foot{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:15px 30px 17px;border-top:1px solid var(--line);
+  font:600 9.5px var(--f-mono);letter-spacing:.14em;color:#6E747F;
+  background:linear-gradient(0deg,rgba(0,0,0,.55),transparent)}
+.ds-foot b{color:var(--accent);letter-spacing:.2em;margin-right:6px}
+.ds-foot i{font-style:normal;color:#9AA2AE}
+.ds-foot .ds-key{color:#5C626C}
+
+.uid{position:absolute;z-index:18;right:12px;bottom:10px;font:600 9px var(--f-mono);
+  letter-spacing:.14em;color:rgba(232,236,242,.34)}
+
+/* ============ 07 filter panel ============ */
+.filter-panel{position:absolute;z-index:26;top:70px;right:22px;width:280px;padding:20px;
+  background:rgba(15,17,21,.96);border:1px solid #343940;border-top:3px solid var(--yellow);
+  box-shadow:0 24px 60px rgba(0,0,0,.7);
+  opacity:0;transform:translateY(-12px);pointer-events:none;transition:opacity .25s,transform .25s var(--ease)}
+.filter-panel.open{opacity:1;transform:none;pointer-events:auto}
+.filter-panel h3{margin:0 0 12px;font:900 13px var(--f-display);letter-spacing:.1em}
+.filter-panel input[type=search]{width:100%;height:36px;padding:0 12px;background:#0B0C0E;
+  border:1px solid #343940;border-radius:6px;font-size:12px;margin-bottom:14px}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chips button{padding:6px 11px;border:1px solid #343940;border-radius:999px;background:#121418;
+  font-size:11px;font-weight:700}
+.chips button[aria-pressed="true"]{background:var(--yellow);border-color:var(--yellow);color:#000}
+.filter-foot{margin-top:16px;display:flex;justify-content:space-between;align-items:center;
+  font:600 10px var(--f-mono);color:var(--muted)}
+.filter-foot button{border:0;background:none;color:var(--yellow);font:700 11px var(--f-mono);letter-spacing:.1em}
+
+/* ============ 08 boot + glitch ============ */
+.boot{position:absolute;z-index:100;inset:0;background:#000;animation:bootOut 1s .05s forwards}
+.boot::before{content:"";position:absolute;left:0;right:0;top:50%;height:3px;background:#fff;
+  transform-origin:center;box-shadow:0 0 34px 6px rgba(255,255,255,.8);
+  animation:tvOpen .72s var(--ease) forwards}
+@keyframes tvOpen{0%{transform:translateY(-50%) scaleX(.002);height:3px;opacity:1}
+  38%{transform:translateY(-50%) scaleX(1);height:3px;opacity:1}
+  100%{transform:translateY(-50%) scaleX(1);height:130vh;opacity:0}}
+@keyframes bootOut{0%,52%{opacity:1}100%{opacity:0;visibility:hidden}}
+.glitch{position:absolute;z-index:60;inset:0;pointer-events:none;opacity:0;overflow:hidden}
+.is-glitching .glitch{animation:glitchLife .42s steps(1) forwards}
+@keyframes glitchLife{0%,78%{opacity:1}100%{opacity:0}}
+.glitch .flash{position:absolute;inset:0;background:#fff;mix-blend-mode:screen;animation:flash .42s ease-out forwards}
+@keyframes flash{0%{opacity:.85}22%{opacity:0}55%{opacity:.35}100%{opacity:0}}
+.glitch .noise{position:absolute;inset:-20%;opacity:.55;mix-blend-mode:screen;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+  animation:noiseJump .08s steps(2) infinite}
+@keyframes noiseJump{50%{transform:translate(3%,-2%)}}
+.glitch .slice{position:absolute;left:-4%;right:-4%;height:9%;mix-blend-mode:screen;
+  background:linear-gradient(90deg,rgba(255,32,96,.5),rgba(40,220,255,.5));
+  animation:sliceMove .16s steps(2) infinite alternate}
+@keyframes sliceMove{from{transform:translateX(-3%)}to{transform:translateX(4%)}}
+.is-glitching .media{animation:rgbShift .34s steps(2) 2}
+@keyframes rgbShift{0%,100%{transform:none;filter:none}
+  30%{transform:translateX(-9px);filter:saturate(2.2) hue-rotate(28deg)}
+  65%{transform:translateX(8px);filter:saturate(1.8) hue-rotate(-30deg)}}
+
+/* ============ 09 responsive ============ */
+@media (max-width:980px){
+  .app{display:flex;flex-direction:column;height:auto;min-height:100vh;overflow:visible}
+  .stage{height:58vh;min-height:340px;flex:0 0 auto}
+  .rail{height:42vh;min-height:300px;flex:0 0 auto}
+  /* 竖排变横排后整页高度变高，居中的大字层会正好压在 ARCHIVE 标题行上；
+     改为贴住页面底部，让大字藏在卡片墙后面当纹理 */
+  .bg-type{justify-content:flex-end;padding-bottom:3vh}
+  .bg-type b{font-size:19vw}
+  .bg-type small{margin-top:10px;letter-spacing:.24em;font-size:10px}
+  .tabs{left:4%;bottom:22%;flex-direction:row;flex-wrap:wrap;gap:6px}
+  .tabs button{min-width:0;padding:7px 14px;font-size:11px}
+  .nameplate{left:4%;bottom:5%;padding:8px 16px 8px 8px;gap:10px}
+  .np-icon{width:40px;height:40px;flex-basis:40px}
+  .np-title{font-size:18px;max-width:60vw}
+  /* 小屏舞台本身不高，面板必须限高 + 内部滚动，否则剧情/人物/提示会被舞台底边切掉 */
+  .info-panel{left:4%;top:15%;width:min(360px,90%);padding:18px 20px;
+              max-height:calc(100% - 78px);overflow-y:auto}
+  .info-panel .mv-row{padding:7px 9px}
+  .info-panel .mv-note{font-size:10px;margin-top:8px}
+  /* 卡片墙的排布在下一个媒体块里定义，这里只定容器位置 */
+  .wall-viewport{inset:48px 0 8px 0}
+  .select-rail{top:26vh;width:34px;height:120px}
+  .select-rail span{font-size:11px;letter-spacing:.2em}
+  .app.ds-open .select-rail{transform:none;opacity:0;pointer-events:none}
+  /* 平板宽度下不铺满，避免剧情一行太长；整屏只在手机上出现 */
+  .dossier{width:min(100vw,640px)}
+  .ds-head{padding:20px 20px 14px 22px}
+  .ds-title{font-size:23px}
+  .ds-body{padding:18px 20px 40px}
+  .ds-foot{padding:13px 20px 15px}
+  .ds-foot .ds-key{display:none}
+  .rail-head{left:16px;top:16px}
+  .rail-foot{display:none}
+  .uid{position:fixed;bottom:8px;left:12px;right:auto}
+  .rec,.stage-caption{left:22px}
+  .media .frame-mark.tl{left:20px;top:88px}
+}
+
+/* 小屏卡片墙：竖屏与横屏都走横向卡带，01 → 02 → 03 从左往右读。
+   .col 被 display:contents 铺平后 DOM 仍是列优先（01,04,07…），
+   必须用 --o（当前筛选结果里的真实序号）做 order 才能还原成横向读序。 */
+@media (max-width:980px){
+  .wall-viewport{overflow-x:auto;overflow-y:hidden}
+  .wall{transform:none;display:flex;flex-direction:row;align-items:center;gap:9px;
+        height:100%;padding:8px 16px;width:max-content}
+  .col{display:contents}
+  .card{flex:0 0 132px;width:132px;height:176px;aspect-ratio:auto;order:var(--o)}
+  .card .meta{transform:none}
+}
+
+/* 横屏：屏幕矮，卡带会被挤成一条缝，所以把舞台与卡片墙对半分、卡片压小一档，
+   一屏能扫到 6–7 张，纵向不留大块空白。 */
+@media (max-width:980px) and (orientation:landscape){
+  /* 横屏一屏放下：整页锁高，舞台 44%、卡片墙吃掉剩余高度，页面本身不滚动 */
+  .app{height:100vh;min-height:0;overflow:hidden}
+  .stage{height:auto;min-height:0;flex:0 0 56%}
+  .rail{height:auto;min-height:0;flex:1 1 auto}
+  .wall-viewport{inset:26px 0 4px 0}
+  .wall{padding:0 14px;gap:8px}
+  .card{flex:0 0 88px;width:88px;height:117px}
+  .card .no{font-size:9px;padding:3px 6px 4px}
+  /* 88px 宽的卡片放不下一行「年份 · 类型」，只留左上角序号，避免一片截断文本 */
+  .card .meta{display:none}
+  /* 舞台被顶栏吃掉一截，页签放到名牌正上方，两者不再压在一起 */
+  .tabs{bottom:56px;gap:5px}
+  .tabs button{padding:5px 11px;font-size:10px}
+  /* 矮屏让位：舞台左下角的 TAPE 说明会和页签打架，右侧控件要让开 SELECT 把手 */
+  .stage-caption{display:none}
+  .media-ctl{right:48px;top:92px;bottom:auto}
+  .sound-hint{right:48px}
+  .uid{display:none}
+  .nameplate{bottom:4px;padding:6px 12px 6px 6px}
+  .np-icon{width:32px;height:32px;flex-basis:32px}
+  .np-title{font-size:15px}
+  .np-sub{font-size:9px;margin-top:3px}
+  .rail-head{top:10px;left:12px;font-size:9px}
+  /* 面板在矮屏上会顶出舞台，收紧尺寸并允许内部滚动 */
+  .info-panel{top:56px;width:min(300px,52vw);max-height:calc(100% - 62px);overflow-y:auto;
+              padding:16px 18px}
+  .info-panel h3{font-size:13px;margin-bottom:10px}
+  .info-panel .mv-row{padding:6px 8px}
+}
+@media (max-width:520px){
+  .stage{height:52vh;min-height:300px}
+  .rail{height:40vh;min-height:270px}
+  .topbar{padding:0 14px;gap:8px}
+  .back{width:36px;height:36px;flex:0 0 36px}
+  .crumb{padding:0 12px;font-size:12px}
+  .crumb em{display:none}
+  .top-actions{gap:6px}
+  .tool{width:36px;padding:0;font-size:0;justify-content:center}
+  .tool svg{width:15px;height:15px}
+  /* 小屏保留资料页签（横向胶囊），否则移动端会失去「基础 / 制作 / OP / MV」入口 */
+  .tabs{display:flex;gap:5px}
+  .tabs button{padding:6px 11px;font-size:10px;letter-spacing:.06em}
+  .tabs button:hover,.tabs button.active{transform:none}
+  .stage-caption{display:none}
+  .nameplate{width:calc(100% - 8%);justify-content:flex-start}
+  /* 长标题（如「破碎的世界与无法唱歌的未来」12 字）在 390px 下约 202px，
+     50vw=195px 会截掉末尾，放宽到 60vw；名牌已横贯 92%，右侧徽章仍有余位 */
+  .np-title{font-size:16px;max-width:60vw}
+  .select-rail{top:24vh;height:104px}
+  .media-ctl{top:96px;right:12px}
+  .media-ctl button{width:32px;height:32px}
+  .sound-hint{top:140px;right:12px;font-size:10px;padding:6px 11px}
+  /* 小屏保留序号徽章：它承担「按清单顺序」的定位信息 */
+  .np-badge{display:inline-flex;align-items:center;margin-left:6px;padding:5px 9px;font-size:10px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;
+    transition-duration:.001ms!important}
+  .bg-type b,.bg-type small,.scanlines{animation:none!important}
+}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <div class="bg-hatch"></div>
+  <div class="bg-type" aria-hidden="true">
+    <b>ANIME ARCHIVE</b>
+    <small>HOLLOWS ARE AN APOCALYPTIC DISASTER · THE INTERNAL SPACE-TIME ENTROPY</small>
+  </div>
+  <div class="scanlines"></div>
+  <div class="vignette"></div>
+
+  <header class="topbar">
+    <button class="back" id="backBtn" aria-label="返回桌面" title="返回桌面">↩</button>
+    <div class="crumb"><i></i>番剧档案 <em>/ 53 TAPES</em></div>
+    <div class="top-actions">
+      <button class="tool" id="filterBtn" aria-label="筛选番剧" aria-expanded="false">
+        <svg viewBox="0 0 24 24"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg>筛选
+      </button>
+      <button class="tool" id="starBtn" aria-label="收藏当前番剧" aria-pressed="false">
+        <svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7 .9-5.1 4.9 1.3 7L12 18l-6.2 3.4 1.3-7L2 9.5l7-.9z"/></svg>收藏
+      </button>
+    </div>
+  </header>
+
+  <section class="stage" id="stage" aria-label="番剧 MV 舞台">
+    <div class="media" id="media">
+      <img class="backdrop" id="backdrop" alt="">
+      <video id="opVideo" muted playsinline preload="none"></video>
+      <img class="still" id="still" alt="">
+      <div class="frame-mark tl"></div><div class="frame-mark br"></div>
+    </div>
+    <button class="play-cover" id="playCover" aria-label="点击播放"><span>▶</span></button>
+
+    <div class="rec"><b>●</b> REC <span id="timecode">00:00:00</span></div>
+    <div class="stage-caption" id="stageCaption">TAPE 01 / 播放中 · 片源 720P</div>
+    <div class="media-status" id="mediaStatus"></div>
+    <div class="media-ctl">
+      <button id="muteBtn" aria-label="开启声音" aria-pressed="false">
+        <svg viewBox="0 0 24 24"><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/></svg>
+      </button>
+      <button id="replayBtn" aria-label="从头播放">
+        <svg viewBox="0 0 24 24"><path d="M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z"/></svg>
+      </button>
+    </div>
+    <button class="sound-hint" id="soundHint" type="button"><b>🔊</b> 点击开启声音</button>
+
+    <div class="nameplate" aria-live="polite">
+      <div class="np-icon" aria-hidden="true">
+        <svg viewBox="0 0 32 32"><ellipse cx="16" cy="21" rx="8" ry="6.5"/><circle cx="7" cy="10" r="3"/><circle cx="13" cy="7" r="3"/><circle cx="20" cy="7" r="3"/><circle cx="26" cy="11" r="3"/></svg>
+      </div>
+      <div class="np-text">
+        <div class="np-title" id="npTitle">载入中…</div>
+        <div class="np-sub" id="npSub">ANI-LOG / INITIALIZING</div>
+      </div>
+      <div class="np-badge" id="npBadge">★ —</div>
+    </div>
+
+    <nav class="tabs" id="tabs" aria-label="番剧资料页签">
+      <button data-tab="info" class="active">基础</button>
+      <button data-tab="staff">制作</button>
+      <button data-tab="op">OP</button>
+      <button data-tab="mv">MV</button>
+    </nav>
+
+    <div class="info-panel" id="infoPanel" role="region" aria-label="番剧详情">
+      <button class="close" id="infoClose" aria-label="关闭详情">×</button>
+      <div id="infoBody"></div>
+    </div>
+
+    <div class="glitch" id="glitch" aria-hidden="true">
+      <div class="flash"></div><div class="noise"></div>
+      <div class="slice" style="top:8%"></div><div class="slice" style="top:24%;height:5%;animation-delay:.05s"></div>
+      <div class="slice" style="top:42%;height:12%;animation-delay:.1s"></div>
+      <div class="slice" style="top:61%;height:4%;animation-delay:.03s"></div>
+      <div class="slice" style="top:78%;height:8%;animation-delay:.12s"></div>
+    </div>
+  </section>
+
+  <aside class="rail" aria-label="番剧列表">
+    <div class="rail-head"><span>ARCHIVE 收录</span><b id="countLabel">— / —</b></div>
+    <div class="wall-viewport" id="wallViewport"><div class="wall" id="wall" role="listbox" aria-label="番剧卡片"></div></div>
+    <div class="rail-foot">滚轮浏览 · ↑↓ 切换 · ENTER 资料 · SELECT 档案</div>
+  </aside>
+
+  <button class="select-rail" id="selectRail" type="button" aria-expanded="false"
+          aria-controls="dossier" aria-label="打开当前番剧档案"><span>SELECT</span></button>
+
+  <aside class="dossier" id="dossier" role="dialog" aria-labelledby="dsTitle" aria-hidden="true">
+    <div class="ds-head">
+      <div class="ds-eyebrow"><b>FILE</b><i></i><span id="dsNo">No.01</span></div>
+      <h2 class="ds-title" id="dsTitle">—</h2>
+      <p class="ds-sub" id="dsSub">—</p>
+      <div class="ds-tags" id="dsTags"></div>
+      <button class="ds-close" id="dsClose" type="button" aria-label="关闭档案">×</button>
+    </div>
+    <div class="ds-body" id="dsBody">
+      <section class="ds-block">
+        <h3>剧情<em>SYNOPSIS</em></h3>
+        <p class="ds-syn" id="dsSyn"></p>
+      </section>
+      <section class="ds-block">
+        <h3>主要人物<em id="dsCastN">CAST</em></h3>
+        <ul class="ds-cast" id="dsCast"></ul>
+      </section>
+      <section class="ds-block">
+        <h3>卡带<em>TAPE</em></h3>
+        <dl class="ds-meta" id="dsMeta"></dl>
+      </section>
+    </div>
+    <footer class="ds-foot">
+      <span><b>SIDE B</b> 收录 No.<i id="dsFootNo">01</i> / 53</span>
+      <span class="ds-key">ESC 或点左侧 SELECT 收起</span>
+    </footer>
+  </aside>
+
+  <div class="uid">UID · ANILOG-001</div>
+
+  <div class="filter-panel" id="filterPanel" role="dialog" aria-label="筛选">
+    <h3>筛选 / FILTER</h3>
+    <input type="search" id="searchInput" placeholder="搜索标题…" aria-label="搜索标题">
+    <div class="chips" id="chips"></div>
+    <div class="filter-foot"><span id="filterCount">—</span><button id="resetFilter">全部清除</button></div>
+  </div>
+
+  <div class="boot" id="boot" aria-hidden="true"></div>
+</div>
+
+<script src="js/data-snapshot.js"></script>
+<script src="js/app.js"></script>
+<script>
+  /* 打包自检：组件缺失时明确提示缺什么，避免永远停在"载入中…" */
+  setTimeout(function () {
+    var t = document.getElementById('npTitle');
+    var s = document.getElementById('npSub');
+    var boot = document.getElementById('boot');
+    if (!t || t.textContent !== '载入中…') return; // 已正常加载
+    if (boot) boot.style.display = 'none';
+    var msg;
+    if (!window.AnimeSectionAPI) {
+      msg = '缺少 js 文件夹，请连同 app.js / data-snapshot.js 一起复制';
+    } else if (!window.ANIME_SNAPSHOT) {
+      msg = '缺少 js/data-snapshot.js，请完整复制 js 文件夹';
+    } else {
+      msg = '数据未就绪，请确认 data/anime.json 存在';
+    }
+    t.textContent = '载入失败';
+    t.style.color = '#ff6b6b';
+    if (s) s.textContent = msg;
+  }, 2500);
+</script>
+</body>
+</html>

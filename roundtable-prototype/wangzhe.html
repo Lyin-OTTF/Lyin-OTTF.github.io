@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="night">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>个人主页 · 王者荣耀</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3l11 5v10c0 7-5 11-11 13C10 29 5 25 5 18V8z' fill='%230C2444' stroke='%23E8C77C' stroke-width='2'/%3E%3Cpath d='M16 9v14M11 14l5-5 5 5' stroke='%236FD6F2' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+<style>
+/* ============ 王者游戏内视觉体系 ============ */
+:root{
+  --bg0:#061427; --bg1:#0C2846; --bg2:#174A79;
+  --panel:rgba(12,38,68,.62); --panel2:rgba(16,48,84,.78);
+  --line:rgba(126,193,240,.26); --line2:rgba(126,193,240,.13);
+  --gold:#EBCB86; --gold2:#B98C43; --goldsoft:rgba(235,203,134,.16);
+  --txt:#E9F3FC; --mut:#9CBEDC; --faint:#6389AC;
+  --cyan:#6FD6F2; --blue:#3D9BE8;
+  --nav:172px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;color:var(--txt);
+  font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+  background:
+    radial-gradient(120% 80% at 78% -10%,rgba(58,132,196,.34),transparent 62%),
+    radial-gradient(90% 60% at 8% 100%,rgba(20,70,120,.40),transparent 70%),
+    linear-gradient(158deg,var(--bg0) 0%,var(--bg1) 48%,#071A31 100%);
+  min-height:100vh;overflow-x:hidden;
+  font-variant-numeric:tabular-nums;
+}
+body::before{ /* 斜向光带 + 星点 */
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    linear-gradient(114deg,transparent 42%,rgba(120,190,240,.055) 48%,transparent 55%),
+    linear-gradient(104deg,transparent 66%,rgba(120,190,240,.04) 70%,transparent 76%);
+}
+body::after{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;
+  background-image:radial-gradient(1px 1px at 12% 18%,#cfe9ff 99%,transparent),
+    radial-gradient(1px 1px at 32% 9%,#cfe9ff 99%,transparent),
+    radial-gradient(1px 1px at 68% 24%,#cfe9ff 99%,transparent),
+    radial-gradient(1px 1px at 86% 12%,#cfe9ff 99%,transparent),
+    radial-gradient(1px 1px at 54% 62%,#cfe9ff 99%,transparent),
+    radial-gradient(1px 1px at 22% 76%,#cfe9ff 99%,transparent);
+}
+::selection{background:rgba(111,214,242,.28)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img{display:block;max-width:100%}
+
+/* ============ 外壳 / 左竖导航（游戏内骨架） ============ */
+.shell{position:relative;z-index:1;display:grid;grid-template-columns:var(--nav) minmax(0,1fr);min-height:100vh}
+.g-nav{
+  position:sticky;top:0;height:100vh;padding:22px 0 24px;
+  background:linear-gradient(180deg,rgba(6,22,42,.92),rgba(9,32,58,.86) 60%,rgba(6,22,42,.92));
+  border-right:1px solid var(--line2);
+  display:flex;flex-direction:column;backdrop-filter:blur(10px);
+}
+.g-logo{width:34px;height:34px;margin:0 0 26px 26px;border-radius:50%;
+  background:conic-gradient(from 210deg,#7FD9F5,#1E5B98,#0B2A4C,#7FD9F5);
+  box-shadow:inset 0 0 0 3px rgba(6,22,42,.9),0 0 18px rgba(90,180,240,.32);position:relative}
+.g-logo::after{content:"";position:absolute;inset:9px;border-radius:50%;background:#08203C}
+.nav-item{
+  display:block;width:100%;text-align:left;padding:13px 20px 13px 30px;
+  font-size:15px;letter-spacing:.16em;color:var(--mut);position:relative;
+  transition:color .22s,background .22s;
+}
+.nav-item:hover{color:var(--txt);background:rgba(90,170,235,.07)}
+.nav-item.on{color:#fff;background:linear-gradient(90deg,rgba(42,124,205,.62),rgba(42,124,205,.02));
+  text-shadow:0 0 14px rgba(160,220,255,.6)}
+.nav-item.on::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:3px;
+  background:linear-gradient(180deg,transparent,var(--cyan),transparent);box-shadow:0 0 12px var(--cyan)}
+.nav-item.on::after{content:"";position:absolute;right:14px;top:50%;width:5px;height:5px;
+  border-radius:50%;background:var(--cyan);transform:translateY(-50%);box-shadow:0 0 8px var(--cyan)}
+.nav-sub{padding:9px 20px 9px 42px;font-size:12.5px;letter-spacing:.13em;color:var(--faint)}
+.nav-sub.live{color:#fff;cursor:pointer;position:relative;
+  background:linear-gradient(90deg,rgba(42,124,205,.32),transparent);
+  text-shadow:0 0 12px rgba(160,220,255,.5)}
+.nav-sub.live::after{content:"";position:absolute;right:20px;top:50%;width:4px;height:4px;border-radius:50%;
+  background:var(--cyan);transform:translateY(-50%)}
+.nav-sub.live:hover{color:var(--cyan)}
+.nav-tail{margin-top:auto;padding:0 26px;font-size:11px;line-height:1.9;color:var(--faint);letter-spacing:.08em}
+.back{display:inline-flex;align-items:center;gap:6px;color:var(--gold);text-decoration:none;
+  font-size:12px;letter-spacing:.12em;border-bottom:1px solid rgba(235,203,134,.3);padding-bottom:3px}
+.back:hover{color:#fff;border-color:#fff}
+
+/* ============ 主舞台 ============ */
+.stage{min-width:0;padding:0 clamp(20px,3.4vw,58px) 90px}
+.g-top{height:74px;display:flex;align-items:center;gap:26px;border-bottom:1px solid var(--line2)}
+.g-top .tabs{display:flex;gap:24px;font-size:15px;letter-spacing:.14em}
+.g-top .tabs b{font-weight:600;color:#fff;position:relative;padding-bottom:8px}
+.g-top .tabs b::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--cyan),transparent)}
+.g-top .tabs span{color:var(--faint)}
+.g-top .right{margin-left:auto;display:flex;align-items:center;gap:14px;font-size:11.5px;color:var(--faint);letter-spacing:.1em}
+.g-top .right i{width:5px;height:5px;border-radius:50%;background:var(--gold);display:inline-block;margin-right:6px}
+
+/* ============ 首屏：个人主页 1:1 ============ */
+.home{position:relative;margin-top:26px;min-height:clamp(600px,74vh,780px);overflow:hidden;
+  border:1px solid var(--line);border-radius:3px;
+  background:linear-gradient(120deg,rgba(10,36,66,.82),rgba(14,50,88,.42) 55%,rgba(9,30,56,.7));
+  box-shadow:0 24px 70px rgba(0,0,0,.34),inset 0 1px 0 rgba(180,225,255,.12)}
+.home::before{content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(70% 90% at 78% 8%,rgba(120,190,235,.24),transparent 62%),
+    radial-gradient(48% 60% at 30% 20%,rgba(90,150,210,.16),transparent 70%),
+    linear-gradient(74deg,transparent 46%,rgba(150,210,250,.07) 52%,transparent 60%);
+  mix-blend-mode:screen}
+.home::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,rgba(6,20,40,.86) 0%,rgba(6,20,40,.56) 42%,transparent 68%),
+    linear-gradient(0deg,rgba(6,20,40,.66),transparent 32%)}
+.hero-art{position:absolute;right:0;bottom:0;height:100%;width:56%;max-width:56%;z-index:1;pointer-events:none}
+.hero-art .hero-img,.hero-art .hero-vid{position:absolute;right:0;bottom:0;height:100%;width:auto;max-width:100%;
+  object-fit:contain;object-position:bottom right;
+  filter:drop-shadow(0 20px 50px rgba(0,0,0,.35))}
+.hero-vid{display:none}
+.hero-art.has-video .hero-vid{display:block}
+.hero-art.has-video .hero-img{display:none}
+/* 没有视频文件时的「活着」处理：极慢呼吸 + 底层光带缓移，不抢戏 */
+.hero-art:not(.has-video) .hero-img{animation:heroBreath 16s ease-in-out infinite;transform-origin:52% 94%}
+@keyframes heroBreath{0%,100%{transform:scale(1) translateY(0)}50%{transform:scale(1.022) translateY(-.5%)}}
+.home-in{position:relative;z-index:2;padding:clamp(26px,3.4vw,50px);width:min(62%,700px)}
+
+.id-row{display:flex;align-items:center;gap:16px}
+.avatar{width:88px;height:88px;border-radius:14px;flex:0 0 auto;padding:4px;
+  background:linear-gradient(140deg,var(--gold),#6C4C1C 55%,var(--gold));
+  box-shadow:0 0 0 1px rgba(235,203,134,.5),0 8px 26px rgba(0,0,0,.4)}
+.avatar img{width:100%;height:100%;object-fit:cover;border-radius:10px}
+.id-txt{min-width:0}
+.id-lv{display:flex;align-items:center;gap:9px;font-size:11px;color:var(--mut);letter-spacing:.1em}
+.id-lv b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;
+  background:linear-gradient(140deg,#2A6EB4,#123A68);border:1px solid var(--line);font-size:11px;color:#fff}
+.id-name{font-size:clamp(20px,2.1vw,27px);font-weight:600;letter-spacing:.08em;margin:7px 0 8px;
+  text-shadow:0 2px 12px rgba(0,0,0,.5)}
+.id-title{display:inline-block;font-size:11px;letter-spacing:.14em;padding:3px 11px;
+  color:var(--gold);border:1px solid rgba(235,203,134,.42);border-radius:2px;
+  background:linear-gradient(90deg,rgba(235,203,134,.14),transparent)}
+
+.rank-line{margin-top:22px;display:flex;align-items:center;gap:12px}
+.rank-emblem{width:62px;height:62px;flex:0 0 auto;position:relative;
+  filter:drop-shadow(0 8px 18px rgba(235,203,134,.34))}
+.rank-emblem img{width:100%;height:100%;display:block}
+.rank-txt small{display:block;font-size:10.5px;letter-spacing:.22em;color:var(--faint)}
+.rank-txt b{display:block;font-size:20px;letter-spacing:.14em;color:var(--gold);font-weight:600;margin-top:3px;
+  text-shadow:0 0 20px rgba(235,203,134,.32)}
+
+.sec-mark{margin:30px 0 14px;display:flex;align-items:center;gap:10px;
+  font-size:11px;letter-spacing:.24em;color:var(--faint)}
+.sec-mark::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,var(--line),transparent)}
+
+.badges{display:flex;flex-wrap:wrap;gap:clamp(10px,1.5vw,22px)}
+.badge{width:76px;text-align:center;font-size:10.5px;color:var(--mut);letter-spacing:.06em}
+.badge .ic{width:48px;height:48px;margin:0 auto 7px;display:grid;place-items:center;
+  border-radius:50%;background:radial-gradient(circle at 50% 25%,rgba(120,195,245,.22),rgba(10,36,66,.6));
+  border:1px solid var(--line);box-shadow:inset 0 0 14px rgba(90,170,235,.14)}
+.badge .ic svg{width:26px;height:26px}
+.badge.hi .ic{border-color:rgba(235,203,134,.5);background:radial-gradient(circle at 50% 25%,rgba(235,203,134,.24),rgba(10,36,66,.6))}
+
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:8px}
+.stat{text-align:center;padding:10px 2px;position:relative}
+.stat+.stat::before{content:"";position:absolute;left:0;top:22%;height:56%;width:1px;background:var(--line2)}
+.stat b{display:block;font-size:clamp(17px,1.7vw,23px);font-weight:600;color:#fff;letter-spacing:.02em;
+  text-shadow:0 0 18px rgba(130,205,250,.28)}
+.stat span{display:block;font-size:10.5px;color:var(--faint);margin-top:5px;letter-spacing:.08em}
+.stats.sub{margin-top:16px}
+.stats.sub .stat b{font-size:clamp(14px,1.35vw,18px);color:var(--mut);font-weight:500}
+
+.snapshot{margin-top:26px;font-size:10.5px;letter-spacing:.12em;color:var(--faint);
+  display:flex;align-items:center;gap:8px}
+.snapshot::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
+
+/* ============ 区段通用 ============ */
+section{scroll-margin-top:18px}
+.sec-head{display:flex;align-items:flex-end;gap:18px;margin:64px 0 22px;flex-wrap:wrap}
+.sec-head h2{margin:0;font-size:clamp(19px,2vw,25px);font-weight:600;letter-spacing:.16em;
+  display:flex;align-items:center;gap:12px}
+.sec-head h2::before{content:"";width:3px;height:22px;background:linear-gradient(180deg,var(--gold),transparent)}
+.sec-head p{margin:0;font-size:11.5px;color:var(--faint);letter-spacing:.1em;line-height:1.7}
+.sec-head .tail{margin-left:auto;font-size:11px;color:var(--faint);letter-spacing:.12em}
+
+/* ============ 本命双雄 ============ */
+.mains{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,26px)}
+.main-card{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:22px;padding:16px;
+  background:linear-gradient(120deg,rgba(18,52,90,.72),rgba(10,34,62,.5));
+  border:1px solid rgba(235,203,134,.26);position:relative;overflow:hidden}
+.main-card::before{content:"";position:absolute;left:0;top:0;width:80px;height:2px;
+  background:linear-gradient(90deg,var(--gold),transparent)}
+.main-card .pic{position:relative;border:1px solid rgba(235,203,134,.4);padding:5px;background:rgba(6,22,42,.6)}
+.main-card .pic img{width:100%;aspect-ratio:.639;object-fit:cover}
+.main-card .pic span{position:absolute;left:10px;bottom:12px;font-size:12px;letter-spacing:.2em;
+  color:#fff;text-shadow:0 2px 8px #000}
+.mc-body{display:flex;flex-direction:column;justify-content:center;min-width:0}
+.mc-tag{font-size:10.5px;letter-spacing:.24em;color:var(--gold)}
+.mc-name{font-size:26px;font-weight:600;letter-spacing:.16em;margin:5px 0 3px}
+.mc-role{font-size:11.5px;color:var(--mut);letter-spacing:.1em}
+.mc-nums{margin-top:16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.mc-nums div{border-left:1px solid var(--line);padding-left:10px}
+.mc-nums small{display:block;font-size:10px;color:var(--faint);letter-spacing:.08em}
+.mc-nums b{display:block;font-size:17px;color:#fff;margin-top:3px}
+.mc-quote{margin-top:14px;font-size:11px;color:var(--faint);letter-spacing:.06em}
+
+/* ============ 分路轨道 ============ */
+.lane-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
+.lane-tab{padding:8px 16px;font-size:12px;letter-spacing:.12em;color:var(--mut);
+  border:1px solid var(--line2);background:rgba(12,38,68,.5);transition:.2s}
+.lane-tab:hover{border-color:var(--line);color:#fff}
+.lane-tab.on{color:#fff;border-color:rgba(111,214,242,.6);
+  background:linear-gradient(180deg,rgba(42,124,205,.5),rgba(20,62,108,.42));
+  box-shadow:inset 0 -2px 0 var(--cyan)}
+.lane-meta{display:flex;align-items:center;gap:14px;margin:0 0 14px;font-size:11px;color:var(--faint);letter-spacing:.1em}
+.lane-meta b{color:var(--gold);font-weight:500}
+.track{display:flex;gap:clamp(10px,1.4vw,18px);overflow-x:auto;padding-bottom:8px;
+  scrollbar-width:thin;scrollbar-color:rgba(126,193,240,.35) transparent}
+.hcard{flex:0 0 clamp(140px,15vw,186px);position:relative;cursor:zoom-in;transition:transform .25s,box-shadow .25s}
+.hcard:hover{transform:translateY(-4px)}
+.hcard .frame{padding:5px;border:1px solid var(--line);background:rgba(9,30,56,.72);
+  box-shadow:0 8px 22px rgba(0,0,0,.3)}
+.hcard img{width:100%;aspect-ratio:.639;object-fit:cover}
+.hcard .foot{height:12px;margin-top:3px;position:relative;border-top:1px solid var(--line)}
+.hcard .foot::after{content:"";position:absolute;left:50%;top:-3px;width:6px;height:6px;
+  transform:translateX(-50%) rotate(45deg);border:1px solid rgba(126,193,240,.55);background:#0B2A4C}
+.hcard .nm{margin-top:9px;font-size:14px;letter-spacing:.14em;text-align:center;color:var(--txt)}
+.hcard .lane{text-align:center;font-size:10px;color:var(--faint);letter-spacing:.1em;margin-top:3px}
+.hcard.main-h::after{content:"本命";position:absolute;top:10px;left:10px;z-index:2;font-size:9.5px;
+  letter-spacing:.14em;color:#1A1206;background:linear-gradient(120deg,var(--gold),#A87C35);padding:2px 7px}
+
+/* ============ 皮肤海报柜：1:1 复刻「皮肤展示」 ============ */
+.cabinet{position:relative;border:1px solid var(--line);padding:clamp(18px,2.4vw,32px);
+  background:linear-gradient(150deg,rgba(11,38,70,.72),rgba(8,28,52,.55));
+  box-shadow:inset 0 1px 0 rgba(180,225,255,.08)}
+.cabinet::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(80% 50% at 50% -10%,rgba(80,160,225,.13),transparent)}
+.cab-top{display:flex;align-items:center;gap:14px;margin-bottom:24px;flex-wrap:wrap}
+.cab-top h3{margin:0;font-size:18px;letter-spacing:.2em;font-weight:500}
+.cab-top h3 i{font-style:normal;font-size:11px;color:var(--faint);border:1px solid var(--line);
+  border-radius:50%;width:16px;height:16px;display:inline-grid;place-items:center;margin-left:8px;vertical-align:2px}
+.cab-top .cnt{margin-left:auto;font-size:11px;color:var(--faint);letter-spacing:.12em}
+.filters{display:flex;gap:5px;margin-left:12px;flex-wrap:wrap}
+.filter{padding:5px 12px;font-size:11px;letter-spacing:.1em;color:var(--faint);border:1px solid transparent}
+.filter:hover{color:var(--txt)}
+.filter.on{color:var(--gold);border-color:rgba(235,203,134,.4);background:var(--goldsoft)}
+.posters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2.2vw,30px) clamp(14px,1.9vw,26px)}
+/* 皮肤卡整体等比缩到 75%（约 -25%），仍是同一套 4 列柜，只在列内居中 */
+.poster{position:relative;min-width:0;cursor:zoom-in;width:75%;justify-self:center;
+  padding:7px 7px 0;border:1px solid rgba(126,193,240,.34);
+  background:linear-gradient(160deg,rgba(38,92,146,.42),rgba(12,40,74,.5));
+  box-shadow:0 10px 26px rgba(0,0,0,.32),inset 0 0 0 1px rgba(6,22,42,.6);
+  transition:transform .25s,box-shadow .25s,border-color .25s}
+.poster:hover{transform:translateY(-5px);border-color:rgba(235,203,134,.68);
+  box-shadow:0 18px 38px rgba(0,0,0,.45),0 0 22px rgba(235,203,134,.12)}
+.poster img{width:100%;aspect-ratio:.639;object-fit:cover;
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.6)}
+.poster .rail{height:15px;margin-top:5px;position:relative;border-top:1px solid rgba(126,193,240,.36)}
+.poster .rail::before,.poster .rail::after{content:"";position:absolute;top:5px;width:22%;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(126,193,240,.55))}
+.poster .rail::before{left:8%}
+.poster .rail::after{right:8%;transform:scaleX(-1)}
+.poster .rail i{position:absolute;left:50%;top:1px;width:7px;height:7px;transform:translateX(-50%) rotate(45deg);
+  border:1px solid rgba(126,193,240,.7);background:#0C2C50}
+.poster .idx{position:absolute;top:12px;left:12px;z-index:2;font-size:10px;letter-spacing:.1em;
+  color:rgba(255,255,255,.5);opacity:0;transition:opacity .2s}
+.poster:hover .idx{opacity:1}
+
+/* ============ 高光时刻：视频 + 战绩长廊 ============ */
+.hl-feature{border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#04101f;
+  box-shadow:0 18px 46px rgba(0,0,0,.4)}
+.hl-feature video{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#04101f}
+.hl-cap{padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  background:linear-gradient(120deg,rgba(16,48,84,.92),rgba(8,28,52,.94));border-top:1px solid var(--line2)}
+.hl-cap h3{margin:0 0 4px;font-size:15px;letter-spacing:.12em;color:#fff;font-weight:600}
+.hl-cap p{margin:0;font-size:11px;color:var(--mut);letter-spacing:.08em;line-height:1.6}
+.hl-cap .hl-tag{font-size:9.5px;letter-spacing:.16em;color:var(--gold);border:1px solid rgba(235,203,134,.4);
+  padding:5px 10px;border-radius:2px;white-space:nowrap}
+
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.rcard{min-width:0;border:1px solid var(--line2);border-radius:5px;overflow:hidden;background:var(--panel);
+  cursor:zoom-in;display:flex;flex-direction:column;transition:border-color .25s,transform .25s,box-shadow .25s}
+.rcard:hover{border-color:rgba(235,203,134,.5);transform:translateY(-3px);box-shadow:0 14px 34px rgba(0,0,0,.36)}
+.rcard .thumb{position:relative;aspect-ratio:16/9;background:#05121f;overflow:hidden}
+.rcard .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .45s}
+.rcard:hover .thumb img{transform:scale(1.035)}
+.rcard .thumb.tall img{object-position:center top}
+.rcard .chip{position:absolute;left:10px;top:10px;font-size:9.5px;letter-spacing:.12em;padding:4px 9px;
+  border-radius:2px;background:rgba(6,20,40,.82);border:1px solid var(--line);color:var(--gold)}
+.rcard .body{padding:14px 16px 16px}
+.rcard .body h4{margin:0 0 4px;font-size:15px;letter-spacing:.04em;color:#f2f7ff;font-weight:600}
+.rcard .body .kda{font-size:10.5px;color:var(--cyan);letter-spacing:.08em;margin-bottom:11px;line-height:1.5}
+.rcard .para,.rcard .cmt{font-size:11.5px;line-height:1.75;letter-spacing:.02em;margin:0}
+.rcard .para{color:var(--mut);border-left:2px solid var(--line);padding-left:10px;margin-bottom:9px}
+.rcard .para b,.rcard .cmt b{display:inline-block;font-size:9.5px;letter-spacing:.16em;font-weight:600;margin-right:6px}
+.rcard .para b{color:var(--gold2)}
+.rcard .cmt{color:var(--gold)}
+.rcard .cmt b{color:var(--faint)}
+.wall-note{margin-top:18px;font-size:10.5px;color:var(--faint);letter-spacing:.08em;line-height:1.8}
+
+/* ============ 放大层 ============ */
+.lb{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;
+  background:rgba(3,10,22,.88);backdrop-filter:blur(9px);padding:24px}
+.lb.on{display:flex}
+.lb-in{position:relative;display:flex;gap:24px;align-items:center;max-width:min(1000px,94vw)}
+.lb-in img{max-height:82vh;max-width:min(560px,60vw);object-fit:contain;
+  border:1px solid rgba(235,203,134,.4);box-shadow:0 24px 70px rgba(0,0,0,.6)}
+.lb-side{width:230px;color:var(--mut);font-size:12px;line-height:2;letter-spacing:.06em}
+.lb-side h4{margin:0 0 12px;font-size:20px;color:#fff;letter-spacing:.16em;font-weight:600}
+.lb-side .kv{display:flex;justify-content:space-between;border-bottom:1px solid var(--line2);padding:3px 0}
+.lb-side .kv b{color:var(--gold);font-weight:500}
+.lb-side .sw{margin-top:18px;display:flex;gap:6px;flex-wrap:wrap}
+.lb-side .sw button{padding:6px 12px;font-size:11px;border:1px solid var(--line);color:var(--mut)}
+.lb-side .sw button.on{color:var(--gold);border-color:rgba(235,203,134,.5);background:var(--goldsoft)}
+.lb-close{position:absolute;right:-6px;top:-42px;font-size:12px;letter-spacing:.16em;color:var(--mut)}
+.lb-close:hover{color:#fff}
+.lb-hint{margin-top:16px;font-size:10.5px;color:var(--faint)}
+.lb-side .lb-blk{margin:14px 0 0}
+.lb-side .lb-blk b{display:block;font-size:9.5px;letter-spacing:.16em;color:var(--gold2);margin-bottom:4px}
+.lb-side .lb-blk p{margin:0;font-size:12px;line-height:1.8;color:var(--mut)}
+.lb-side .lb-blk.cmt b{color:var(--faint)}
+.lb-side .lb-blk.cmt p{color:var(--gold)}
+
+footer{margin-top:72px;padding-top:20px;border-top:1px solid var(--line2);
+  display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  font-size:10.5px;color:var(--faint);letter-spacing:.1em}
+
+/* ============ BGM 播放器 ============ */
+.bgm{position:fixed;right:22px;bottom:22px;z-index:40;
+  display:flex;align-items:center;gap:12px;padding:9px 15px 9px 9px;border-radius:999px;
+  background:linear-gradient(120deg,rgba(12,40,70,.88),rgba(8,26,48,.92));
+  border:1px solid rgba(235,203,134,.34);
+  box-shadow:0 12px 34px rgba(0,0,0,.44),inset 0 1px 0 rgba(180,225,255,.16);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  transition:border-color .25s,transform .25s}
+.bgm:hover{border-color:rgba(235,203,134,.62)}
+.bgm-btn{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;flex:0 0 auto;
+  background:radial-gradient(circle at 50% 34%,#F5DCA4,#C79A4E 66%,#8A6426);
+  box-shadow:0 0 0 1px rgba(255,242,206,.42),0 5px 14px rgba(0,0,0,.4);
+  transition:transform .2s}
+.bgm-btn:hover{transform:scale(1.05)}
+.bgm-btn svg{width:15px;height:15px;fill:#12253C}
+.bgm-btn .i-pause{display:none}
+.bgm.playing .bgm-btn .i-play{display:none}
+.bgm.playing .bgm-btn .i-pause{display:block}
+.bgm-meta{min-width:0}
+.bgm-title{font-size:12px;letter-spacing:.10em;color:#EAF4FF;white-space:nowrap;line-height:1.1}
+.bgm-title small{display:block;font-size:9px;color:var(--faint);letter-spacing:.16em;margin-top:2px}
+.bgm-track{width:clamp(88px,15vw,148px);height:2px;border-radius:2px;margin-top:7px;
+  background:rgba(126,193,240,.22);overflow:hidden}
+.bgm-track span{display:block;height:100%;width:0;border-radius:2px;
+  background:linear-gradient(90deg,var(--cyan),var(--gold))}
+.bgm-time{font-size:9.5px;color:var(--faint);letter-spacing:.04em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bgm.missing{opacity:.6}
+.bgm.missing .bgm-btn{filter:grayscale(.7)}
+
+/* ============ 响应式 ============ */
+@media(max-width:1100px){
+  :root{--nav:132px}
+  .home-in{width:70%}
+  .stats{grid-template-columns:repeat(3,1fr);row-gap:12px}
+  .stats .stat:nth-child(4)::before{display:none}
+  .posters{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:760px){
+  .shell{display:block}
+  .g-nav{position:sticky;top:0;height:auto;flex-direction:row;align-items:center;overflow-x:auto;
+    padding:10px 12px;border-right:0;border-bottom:1px solid var(--line);z-index:20}
+  .g-logo{margin:0 14px 0 0;width:26px;height:26px;flex:0 0 auto}
+  .g-logo::after{inset:7px}
+  .nav-item{width:auto;white-space:nowrap;padding:9px 13px;font-size:13px}
+  .nav-item.on::before{display:none}
+  .nav-item.on::after{display:none}
+  .nav-sub,.nav-tail{display:none}
+  .stage{padding:0 16px 60px}
+  .g-top{height:58px}
+  .home{margin-top:16px;min-height:660px}
+  .home::after{background:linear-gradient(0deg,rgba(6,20,40,.97) 0%,rgba(6,20,40,.9) 38%,rgba(6,20,40,.2) 100%)}
+  .hero-art{height:62%;width:100%;max-width:100%;right:-8%;bottom:auto;top:0;opacity:.5;
+    -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 52%,transparent 100%);
+    mask-image:linear-gradient(180deg,#000 0%,#000 52%,transparent 100%)}
+  .home-in{width:100%;padding:24px 16px 28px;position:relative;z-index:3;margin-top:236px;
+    background:linear-gradient(180deg,transparent,rgba(6,20,40,.82) 14%,rgba(6,20,40,.9) 100%)}
+  .avatar{width:68px;height:68px}
+  .rank-emblem{width:52px;height:52px}
+  .bgm{right:12px;bottom:12px;padding:8px 12px 8px 8px;gap:9px}
+  .bgm-track{width:82px}
+  .bgm-time{display:none}
+  .stats{grid-template-columns:repeat(3,1fr)}
+  .stat b{font-size:17px}
+  .mains{grid-template-columns:1fr}
+  .main-card{grid-template-columns:120px 1fr;gap:14px}
+  .mc-name{font-size:21px}
+  .posters{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .gallery{grid-template-columns:1fr;gap:14px}
+  .hl-cap h3{font-size:13px}
+  .lb-in{flex-direction:column;gap:14px;max-width:94vw}
+  .lb-in img{max-height:56vh;max-width:88vw}
+  .lb-side{width:88vw;max-width:420px}
+  .cab-top .cnt{margin-left:0;width:100%}
+  .filters{margin-left:0;width:100%}
+  .lb-in{flex-direction:column;gap:12px}
+  .lb-in img{max-width:82vw;max-height:62vh}
+  .lb-side{width:100%;text-align:center}
+  .lb-side .kv{max-width:320px;margin:0 auto}
+  .lb-side .sw{justify-content:center}
+  .lb-close{right:0;top:-34px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="g-nav">
+    <div class="g-logo" aria-hidden="true"></div>
+    <button class="nav-item on" data-go="home">主页</button>
+    <button class="nav-item" data-go="record">战绩</button>
+    <button class="nav-item" data-go="hero">英雄</button>
+    <button class="nav-item" data-go="cabinet">图鉴</button>
+    <div class="nav-sub">万象图鉴</div>
+    <div class="nav-sub">皮肤图鉴</div>
+    <div class="nav-sub live" data-go="cabinet">皮肤展示</div>
+    <button class="nav-item" data-go="home">荣誉</button>
+    <div class="nav-tail">
+      <a class="back" id="backLink" href="index.html">← 回到圆桌</a><br>
+      S45 · 手动整理
+    </div>
+  </aside>
+
+  <main class="stage">
+    <div class="g-top">
+      <div class="tabs"><b>个人主页</b></div>
+      <div class="right"><span><i></i>数据快照 2026.11.14</span></div>
+    </div>
+
+    <!-- ===== 首屏：游戏内个人主页 1:1 ===== -->
+    <section class="home" id="home">
+      <div class="hero-art" id="heroArt">
+        <video class="hero-vid" id="heroVid" muted loop playsinline preload="none" poster="assets/wz/guanyu.webp" aria-label="关羽主页动画"></video>
+        <img class="hero-img" src="assets/wz/guanyu.webp" alt="关羽立绘">
+      </div>
+      <div class="home-in">
+        <div class="id-row">
+          <div class="avatar"><img src="assets/wz/avatar.webp" alt="头像"></div>
+          <div class="id-txt">
+            <div class="id-lv"><b>78</b> 级 · 王者生涯</div>
+            <div class="id-name">想吃扬人粉</div>
+            <span class="id-title">新锐收藏家</span>
+          </div>
+        </div>
+
+        <div class="rank-line">
+          <div class="rank-emblem">
+            <img src="assets/wz/rank-nonfan.svg" alt="非凡王者段位徽章">
+          </div>
+          <div class="rank-txt"><small>HIGHEST RANK · 最高段位</small><b>非凡王者</b></div>
+        </div>
+
+        <div class="sec-mark">荣耀徽章</div>
+        <div class="badges">
+          <div class="badge"><div class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M4 8l4-4 4 4 4-4 4 4v9l-4 3-4-3-4 3-4-3z" stroke="#9CC9EC" stroke-width="1.3"/></svg></div>5v5赛季</div>
+          <div class="badge hi"><div class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2l3 5 6 1-4.5 4.3 1 6.2L12 15.6 6.5 18.5l1-6.2L3 8l6-1z" stroke="#EBCB86" stroke-width="1.3"/></svg></div>5v5历史</div>
+          <div class="badge hi"><div class="ic"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="#EBCB86" stroke-width="1.3"/><path d="M12 6v12M8 10h8" stroke="#EBCB86" stroke-width="1.3"/></svg></div>王者印记</div>
+          <div class="badge"><div class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M5 19V8l7-4 7 4v11l-7 3z" stroke="#9CC9EC" stroke-width="1.3"/></svg></div>对抗路 6 段</div>
+          <div class="badge"><div class="ic"><svg viewBox="0 0 24 24" fill="none"><circle cx="9" cy="9" r="3.2" stroke="#9CC9EC" stroke-width="1.3"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M16 7a3 3 0 010 6" stroke="#9CC9EC" stroke-width="1.3"/></svg></div>我的英雄</div>
+        </div>
+
+        <div class="sec-mark">生涯数据</div>
+        <div class="stats">
+          <div class="stat"><b>2921</b><span>对战场次</span></div>
+          <div class="stat"><b>3597</b><span>对战被赞</span></div>
+          <div class="stat"><b>7</b><span>信誉等级</span></div>
+          <div class="stat"><b>27</b><span>图鉴等级</span></div>
+          <div class="stat"><b>105</b><span>皮肤数量</span></div>
+        </div>
+        <div class="stats sub">
+          <div class="stat"><b>4933</b><span>生涯热力</span></div>
+          <div class="stat"><b>3784</b><span>游戏天数</span></div>
+          <div class="stat"><b>1766</b><span>王者峡谷</span></div>
+          <div class="stat"><b>28</b><span>共鸣之战</span></div>
+          <div class="stat"><b>19</b><span>常用英雄</span></div>
+        </div>
+        <div class="snapshot">以上数据取自游戏内个人主页 · 静态快照，不接官方接口</div>
+      </div>
+    </section>
+
+    <!-- ===== 英雄 ===== -->
+    <section id="hero">
+      <div class="sec-head">
+        <h2>我的英雄</h2>
+        <p>本命双雄保留战力数据，其余按分路排成榜单轨道。<br>卡片封面已换成官方高清竖版海报。</p>
+        <div class="tail">19 位 · 5 条分路</div>
+      </div>
+
+      <div class="mains" id="mains"></div>
+
+      <div class="sec-head" style="margin-top:44px">
+        <h2>分路榜单</h2>
+        <p>点卡看大图；「前五 / 前三」本来就是排名，横滑轨道比网格更贴近游戏里的表达。</p>
+      </div>
+      <div class="lane-tabs" id="laneTabs"></div>
+      <div class="lane-meta" id="laneMeta"></div>
+      <div class="track" id="laneTrack"></div>
+    </section>
+
+    <!-- ===== 皮肤展示柜 1:1 ===== -->
+    <section id="cabinet">
+      <div class="sec-head">
+        <h2>皮肤展示</h2>
+        <p>照游戏内「皮肤展示」页复刻：4 列海报、金蓝描边、品质角标、底部装饰横条。<br>右下角留了原画切换，放大时可看官网高清版。</p>
+        <div class="tail">30 款 · 4 页</div>
+      </div>
+      <div class="cabinet">
+        <div class="cab-top">
+          <h3>皮肤展示 <i>?</i></h3>
+          <div class="filters" id="filters"></div>
+          <div class="cnt" id="cabCount"></div>
+        </div>
+        <div class="posters" id="posters"></div>
+      </div>
+    </section>
+
+    <!-- ===== 高光时刻 ===== -->
+    <section id="record">
+      <div class="sec-head">
+        <h2>高光时刻</h2>
+        <p>一段实战高光 + 22 帧战绩档案。<br>每张附一句解读与短评，点开看原图与完整故事。</p>
+        <div class="tail">22 帧 · 1 段高光</div>
+      </div>
+
+      <!-- 实战高光视频 -->
+      <div class="hl-feature">
+        <video id="hlVideo" controls playsinline preload="metadata"
+               poster="assets/wz/records/poster.png" aria-label="王者荣耀实战高光视频">
+          <source src="assets/wz/records/highlight.mp4" type="video/mp4">
+          你的浏览器不支持视频播放。
+        </video>
+        <div class="hl-cap">
+          <div>
+            <h3>峡谷实录 · 高光混剪</h3>
+            <p>35 秒实战片段 · 团战 / 收割 / 推进，记录在排位与巅峰里的那些瞬间。</p>
+          </div>
+          <span class="hl-tag">GAMEPLAY · 00:35</span>
+        </div>
+      </div>
+
+      <div class="gallery" id="wall" style="margin-top:22px"></div>
+      <div class="wall-note">档案按时间从旧到新排列；重复 screenshot（03-26 同一张 MVP 致敬页）已省略。麒麟臂与欧气，皆来自真实对局。</div>
+    </section>
+
+    <footer>
+      <span>峡谷档案 · 静态快照 S45 · 2026.11.14</span>
+      <a class="back" id="backLink2" href="index.html">← 回到圆桌</a>
+    </footer>
+  </main>
+</div>
+
+<div class="lb" id="lb">
+  <div class="lb-in">
+    <button class="lb-close" id="lbClose">关闭 ✕</button>
+    <img id="lbImg" src="" alt="">
+    <div class="lb-side">
+      <h4 id="lbTitle"></h4>
+      <div id="lbKv"></div>
+      <div id="lbExtra"></div>
+      <div class="sw" id="lbSw"></div>
+      <div class="lb-hint">ESC 或点空白处关闭</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== BGM 播放器 ===== -->
+<div class="bgm" id="bgmBar" aria-label="背景音乐播放器">
+  <button class="bgm-btn" id="bgmBtn" aria-label="播放背景音乐" aria-pressed="false">
+    <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5l11 6.5-11 6.5z"/></svg>
+    <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h2.4v14H9zM12.6 5H15v14h-2.4z"/></svg>
+  </button>
+  <div class="bgm-meta">
+    <div class="bgm-title">王者战歌<small>HONOR OF KINGS</small></div>
+    <div class="bgm-track"><span id="bgmFill"></span></div>
+  </div>
+  <span class="bgm-time" id="bgmTime">--:--</span>
+  <audio id="bgm" src="assets/wz/bgm/wangzhe-zhange.mp3" loop preload="metadata"></audio>
+</div>
+
+<script>
+/* ===== 主题参数仅用于回传主站；本页固定王者深蓝皮肤 ===== */
+try{
+  const q=new URLSearchParams(location.search);
+  const t=q.get('theme');
+  document.documentElement.dataset.theme=(t==='day'||t==='light')?'day':'night';
+  ['backLink','backLink2'].forEach(id=>{
+    const p=new URLSearchParams(); if(t)p.set('theme',t); p.set('from','wangzhe');
+    document.getElementById(id).href='index.html?'+p.toString();
+  });
+}catch(e){}
+
+/* ===== 数据：全部抽成数组，补图补文案只改这里 ===== */
+const PROFILE={
+  name:'想吃扬人粉', lv:78, rank:'非凡王者', title:'新锐收藏家',
+  mains:[
+    {key:'guanyu',name:'关羽',role:'对抗路 · 战士',power:'4063',games:'491',win:'59.1%',
+     quote:'从第一赛季骑到现在，本命里的本命。'},
+    {key:'hainuo',name:'海诺',role:'中路 · 法师',power:'5547',games:'349',win:'59.0%',
+     quote:'战力最高的一位，也是打得最顺手的一位。'}
+  ]
+};
+
+/* 分路清单：按你截图的时间顺序 2 + 5 + 3 + 3 + 3 + 3 归档
+   h = 英雄卡裁图编号；s = 皮肤柜里同一张海报编号（复用更清晰的那份）；hd = 官方高清竖版原画 */
+const LANES=[
+  {n:'对抗路',rank:'对抗路 6 段',list:[
+    {name:'曹操',    key:'caocao',    h:2,  s:20, skin:'死神来了'},
+    {name:'孙策',    key:'sunce',     h:3,  s:17, skin:'猫狗日记'},
+    {name:'杨戬',    key:'yangjian',  h:4,  s:null,skin:'挑战者杯'},
+    {name:'蒙恬',    key:'mengtian',  h:5,  s:null,skin:'—'},
+    {name:'蚩奼',    key:'chicha',    h:6,  s:11, skin:'史诗'}
+  ]},
+  {n:'中路',rank:'常用 3 位',list:[
+    {name:'张良',    key:'zhangliang',h:7,  s:3,  skin:'马年限定'},
+    {name:'女娲',    key:'nvwa',      h:8,  s:8,  skin:'10 周年限定'},
+    {name:'海月',    key:'haiyue',    h:9,  s:null,skin:'S43 限定'}
+  ]},
+  {n:'发育路',rank:'常用 3 位',list:[
+    {name:'后羿',    key:'houyi',     h:10, s:24, skin:'S43 限定'},
+    {name:'艾琳',    key:'ailin',     h:11, s:null,skin:'S44 限定'},
+    {name:'公孙离',  key:'gongsunli', h:12, s:14, skin:'涂山容容'}
+  ]},
+  {n:'打野',rank:'常用 3 位',list:[
+    {name:'宫本武藏',key:'gongben',   h:13, s:16, skin:'地狱之眼'},
+    {name:'刘备',    key:'liubei',    h:14, s:null,skin:'马年限定'},
+    {name:'云缨',    key:'yunying',   h:15, s:1,  skin:'马年限定'}
+  ]},
+  {n:'游走',rank:'常用 3 位',list:[
+    {name:'刘禅',    key:'liushan',   h:16, s:null,skin:'源·梦'},
+    {name:'明世隐',  key:'mingshiyin',h:17, s:10, skin:'限定'},
+    {name:'少司缘',  key:'shaosiyuan',h:18, s:9,  skin:'10 周年限定'}
+  ]}
+];
+
+/* 30 张皮肤柜海报：角标已含在裁图里，q 只用于筛选 */
+const SKINS=[
+  {q:'限定',n:'马年限定'},{q:'限定',n:'马年限定'},{q:'限定',n:'520 限定'},{q:'限定',n:'挑战者杯'},
+  {q:'传说',n:'FMVP'},{q:'限定',n:'周年限定'},{q:'限定',n:'马年限定'},{q:'传说',n:'传说'},
+  {q:'限定',n:'10 周年限定'},{q:'限定',n:'10 周年限定'},{q:'限定',n:'限定'},{q:'史诗',n:'史诗'},
+  {q:'限定',n:'限定'},{q:'史诗',n:'史诗'},{q:'限定',n:'狐妖小红娘'},{q:'限定',n:'S42 限定'},
+  {q:'史诗',n:'史诗'},{q:'史诗',n:'史诗'},{q:'史诗',n:'史诗'},{q:'史诗',n:'史诗'},
+  {q:'史诗',n:'史诗'},{q:'史诗',n:'史诗'},{q:'史诗',n:'史诗'},{q:'史诗',n:'史诗'},
+  {q:'限定',n:'S43 限定'},{q:'史诗',n:'史诗'},{q:'源梦',n:'源·梦'},{q:'史诗',n:'史诗'},
+  {q:'史诗',n:'史诗'},{q:'源梦',n:'源·梦'}
+];
+
+/* 战绩档案：按时间从旧到新。
+   字段：img 封面 / tall 长图裁切 / cat 类别 / title 标题 / data 数据行
+        read 解读 / note 短评。点击卡片进灯箱看原图。 */
+const RECORDS=[
+  {img:'rec01.webp', cat:'战绩结算', title:'后羿 · 五连绝世', data:'18 / 9 / 18 · 超神 · 金牌射手',
+   read:'早期代表作。精灵王皮肤下一波五连绝世，18 杀收尾，把发育路当成个人秀场。',
+   note:'看到 18 杀就知道，这局后羿没人管得住。'},
+  {img:'rec21.webp', cat:'结算致敬', title:'关羽 · 顶级对抗路', data:'MVP · 金牌对抗路 · 关键团战输出',
+   read:'本命关羽的里程碑局，系统给出「顶级对抗路」评价，致敬页里队友排队点赞。',
+   note:'从 S1 骑到现在的英雄，值得一个顶级。'},
+  {img:'rec13.webp', cat:'对局实况', title:'攻破水晶 · 27 分钟鏖战', data:'3 / 7 / 11 · 5v5 · 27:26',
+   read:'回放定格在推掉敌方水晶的那一刻。一局打了 27 分钟的硬仗，靠团队运营磨到终点。',
+   note:'赢得不华丽，但水晶爆炸那下是真爽。'},
+  {img:'rec14.webp', cat:'战绩结算', title:'10v10 · 八连绝世', data:'23 / 2 / 24 · 14.0 分 · 金牌法师',
+   read:'神农战场 10v10 大混战，23 杀 24 助攻、评分 14.0，八连绝世加超神，把团战效率拉满。',
+   note:'十个人抢人头还能 23 杀，手速是租不来的。'},
+  {img:'rec15.webp', cat:'战绩结算', title:'排位 · 35 分钟翻盘局', data:'5v5 排位 · 35:14 · 胜利',
+   read:'一张完整结算全景：中路 15.9 分拿下 MVP，9/0/15 的死亡控制极为干净，全队协同打满 35 分钟。',
+   note:'35 分钟的长局，比的是谁先不耐烦。'},
+  {img:'rec16.webp', cat:'对局实况', title:'关羽 · 过关斩将', data:'4 / 5 / 4 · 15:37 · 对抗路',
+   read:'中期对抗路的实时画面，关羽触发「过关斩将」提示，装备与铭文都是本命的一套。',
+   note:'本命出场，光是骑马的样子就很安心。'},
+  {img:'rec17.webp', cat:'MVP 致敬', title:'关羽 · RESPECT', data:'金牌对抗路 · 全场致敬',
+   read:'系统致敬页：「你赢得了我的尊重」。队友逐个点赞，是对抗路玩家最有分量的一张名片。',
+   note:'金牌对抗路 + 全队致敬，这波排面拉满。'},
+  {img:'rec03.webp', cat:'荣耀称号', title:'海诺 · 南明区第 77', data:'战力 5074 · 2026.03.09 · 最强王者',
+   read:'海诺的第一张地区称号卡，贵阳市南明区排名第 77，也是本命战力稳步爬升的起点。',
+   note:'第七十七，离榜首还有路，但已经很能打。'},
+  {img:'rec02.webp', cat:'战绩结算', title:'神骥 · 越千峰', data:'16 / 1 / 9 · 五连绝世 · 金牌战士',
+   read:'马年限定皮肤下的一波高强度收割，16 杀仅 1 死，五连绝世加超神，操作与皮肤同样亮眼。',
+   note:'16-1 的战绩，配马年限定刚刚好。'},
+  {img:'rec04.webp', cat:'战绩结算', title:'关羽 · 四连超凡', data:'17 / 3 / 13 · MVP · 金牌战士',
+   read:'关羽马年限定「神骥·镇沧海」的高光局，四连超凡加 MVP，本命战力的一张硬核证明。',
+   note:'四连超凡 + 金身关羽，这就是本命的含金量。'},
+  {img:'rec05.webp', cat:'结算致敬', title:'顶级中路 · 心动手记', data:'MVP · 情侣皮肤 · 全场点赞',
+   read:'心动手记情侣皮下的中路局，系统给出「顶级中路」，队友在致敬页留下互动。',
+   note:'皮肤是甜的，操作是狠的。'},
+  {img:'rec06.webp', cat:'荣耀称号', title:'海诺 · 大连高校第 96', data:'战力 4150 · 高校排行榜',
+   read:'高校战力榜单截图，海诺跻身大连市高校第 96，战力 4150，是校园赛区里的硬实力证明。',
+   note:'校园榜第 96，海诺走到哪都能上榜。'},
+  {img:'rec07.webp', cat:'战绩结算', title:'海诺 · 五连绝世', data:'12 / 2 / 15 · MVP · 金牌法师',
+   read:'520 限定「心动手记」的海诺打出五连绝世，12 杀 2 死，超神加金牌法师收官。',
+   note:'法师五杀不常见，海诺这波很给面子。'},
+  {img:'rec08.webp', cat:'战绩评分', title:'海诺 · 12.4 分', data:'4 / 4 / 10 · 前 15% · 连胜',
+   read:'评分结算卡：海诺 12.4 分进入全服前 15%，金牌对抗路、连胜、MVP 三个标识齐挂，本局星级 +2。',
+   note:'评分 12.4，比五杀更能说明稳定性。'},
+  {img:'rec09.webp', cat:'荣耀称号', title:'海诺 · 南明区第 94', data:'战力 3173 · 2026.09.28 · 铂金 IV',
+   read:'又一张海诺地区称号卡，贵阳市南明区第 94。战力与排名是实时波动的，能反复上榜才是真本事。',
+   note:'榜单位次会掉，但海诺的排面一直在。'},
+  {img:'rec10.webp', cat:'战力档案', title:'海诺 · 战力 5547', data:'732 场 · 57.0% 胜率 · 190 MVP · 铂金 II',
+   read:'海诺英雄战力详情页：5547 战力、732 场、57% 胜率、190 次 MVP，与主页「本命双雄」的 5547 完全对得上。',
+   note:'5547 战力，主页那个数字不是白写的。'},
+  {img:'rec18.webp', cat:'结算致敬', title:'海诺 · 毕竟是你的海诺', data:'顶级中路 · MVP · 49% 输出',
+   read:'队友致敬语「你这海诺，太顶了！」——49% 输出占比、203% 伤害转化率，中路核心名副其实。',
+   note:'一半输出都靠他，队友的敬意是真心的。'},
+  {img:'rec19.webp', cat:'战绩结算', title:'排位 · 25:12 速胜', data:'5v5 排位 · 14:47 · 胜利',
+   read:'一张干净利落的排位结算：25:12 人头比，中路 15.0 分 MVP、13/1/7，顺风局把节奏压到极致。',
+   note:'13-1-7，赢得干脆，连回放都不用看第二遍。'},
+  {img:'rec11.webp', cat:'战绩结算', title:'海诺 · 七星连珠', data:'81 / 0 / 3 · 超神 · 八方纵横',
+   read:'全档案里最夸张的一张：81 杀 0 死，七星连珠、六六六六、五连绝世 stacked 在一起，属于娱乐局里的名场面。',
+   note:'81-0，看看就好，别问是不是开挂。'},
+  {img:'rec12.webp', cat:'战绩结算', title:'刘备 · 超神 MVP', data:'17 / 1 / 7 · 超神 · 金牌战士',
+   read:'刘备「督灵司正」新皮肤的高光局，17 杀 1 死、超神加 MVP，射手打出了刺客般的收割节奏。',
+   note:'刘备玩到超神，对面后排要睡不着了。'},
+  {img:'rec20.webp', cat:'战绩列表', title:'连胜 · 一路金牌', data:'7 场全胜 · 5v5 排位 / 匹配',
+   read:'战绩列表连续截取：顶级中路、金牌中路、金牌发育路连成一片，7 场全胜、场场 MVP，状态最热的一段。',
+   note:'翻战绩全是金色 MVP，这就是手感的顶点。'},
+  {img:'rec22.webp', tall:true, cat:'复盘拼图', title:'海诺 · 中路核心收割者', data:'13 / 1 / 7 · 营地 AI 复盘 · 依旧爆炸输出',
+   read:'结算图 + 营地 AI 分析的拼接长图。AI 把这场 25:12 的顺风局判为「中路核心收割者」，与实战数据相互印证。',
+   note:'连 AI 都说爆炸输出，这局没得洗。'}
+];
+
+const pad=n=>String(n).padStart(2,'0');
+const skinSrc=i=>`assets/wz/skins/s${pad(i)}.webp`;
+const heroSrc=h=>`assets/wz/heroes/h${pad(h)}.webp`;
+const hdSrc=k=>`assets/wz/hd/${k}.webp`;
+const recSrc=f=>`assets/wz/records/${f}`;
+const cardSrc=o=>o.s!==null&&o.s!==undefined?skinSrc(o.s):heroSrc(o.h);
+
+/* ===== 本命双雄 ===== */
+document.getElementById('mains').innerHTML=PROFILE.mains.map(m=>`
+  <div class="main-card">
+    <div class="pic" data-zoom="main" data-key="${m.key}" data-name="${m.name}" data-skin="${m.key==='guanyu'?'马年限定':'520 限定'}" style="cursor:zoom-in">
+      <img src="${skinSrc(m.key==='guanyu'?0:2)}" alt="${m.name}">
+    </div>
+    <div class="mc-body">
+      <div class="mc-tag">本命英雄 · MAIN</div>
+      <div class="mc-name">${m.name}</div>
+      <div class="mc-role">${m.role}</div>
+      <div class="mc-nums">
+        <div><small>最高战力</small><b>${m.power}</b></div>
+        <div><small>英雄场次</small><b>${m.games}</b></div>
+        <div><small>英雄胜率</small><b>${m.win}</b></div>
+      </div>
+      <div class="mc-quote">${m.quote}</div>
+    </div>
+  </div>`).join('');
+
+/* ===== 分路轨道 ===== */
+let curLane=0;
+const tabs=document.getElementById('laneTabs');
+tabs.innerHTML=LANES.map((l,i)=>`<button class="lane-tab${i===0?' on':''}" data-i="${i}">${l.n} <span style="opacity:.55">${l.list.length}</span></button>`).join('');
+function renderLane(){
+  const l=LANES[curLane];
+  document.getElementById('laneMeta').innerHTML=`<b>${l.n}</b> · ${l.rank} · 按你截图的顺序排列`;
+  document.getElementById('laneTrack').innerHTML=l.list.map(o=>`
+    <div class="hcard" data-zoom="hero" data-h="${o.h}" data-s="${o.s===null?'':o.s}" data-key="${o.key}"
+         data-name="${o.name}" data-skin="${o.skin}" data-lane="${l.n}">
+      <div class="frame"><img src="${cardSrc(o)}" alt="${o.name}"></div>
+      <div class="foot"></div>
+      <div class="nm">${o.name}</div>
+      <div class="lane">${l.n}</div>
+    </div>`).join('');
+}
+tabs.addEventListener('click',e=>{
+  const b=e.target.closest('.lane-tab'); if(!b)return;
+  curLane=+b.dataset.i;
+  [...tabs.children].forEach((x,i)=>x.classList.toggle('on',i===curLane));
+  renderLane();
+});
+renderLane();
+
+/* ===== 皮肤展示柜 ===== */
+let curQ='全部';
+const QS=['全部','限定','传说','史诗','源梦'];
+const fbox=document.getElementById('filters');
+fbox.innerHTML=QS.map(q=>`<button class="filter${q==='全部'?' on':''}" data-q="${q}">${q}</button>`).join('');
+function renderSkins(){
+  const list=SKINS.map((s,i)=>({...s,i})).filter(s=>curQ==='全部'||s.q===curQ);
+  document.getElementById('cabCount').textContent=`展示 ${list.length} 款 · 共 ${SKINS.length} 款`;
+  document.getElementById('posters').innerHTML=list.map(s=>`
+    <div class="poster" data-zoom="skin" data-i="${s.i}" data-name="皮肤 ${pad(s.i+1)}" data-skin="${s.n}">
+      <span class="idx">${pad(s.i+1)}</span>
+      <img src="${skinSrc(s.i)}" alt="皮肤 ${pad(s.i+1)}">
+      <div class="rail"><i></i></div>
+    </div>`).join('');
+}
+fbox.addEventListener('click',e=>{
+  const b=e.target.closest('.filter'); if(!b)return;
+  curQ=b.dataset.q;
+  [...fbox.children].forEach(x=>x.classList.toggle('on',x.dataset.q===curQ));
+  renderSkins();
+});
+renderSkins();
+
+/* ===== 战绩长廊：档案卡 + 解读/短评 ===== */
+document.getElementById('wall').innerHTML=RECORDS.map((r,i)=>`
+  <article class="rcard" data-zoom="record" data-i="${i}" tabindex="0" role="button" aria-label="查看：${r.title}">
+    <div class="thumb${r.tall?' tall':''}">
+      <img src="${recSrc(r.img)}" alt="${r.title} 战绩截图" loading="lazy">
+      <span class="chip">${r.cat}</span>
+    </div>
+    <div class="body">
+      <h4>${r.title}</h4>
+      <div class="kda">${r.data}</div>
+      <p class="para"><b>解读</b>${r.read}</p>
+      <p class="cmt"><b>短评</b>${r.note}</p>
+    </div>
+  </article>`).join('');
+
+/* ===== 放大层：游戏内海报 ⇄ 官网高清原画 ===== */
+const lb=document.getElementById('lb'),lbImg=document.getElementById('lbImg');
+let lbState=null;
+function kv(pairs){return pairs.map(([k,v])=>`<div class="kv"><span>${k}</span><b>${v}</b></div>`).join('')}
+function openZoom(el){
+  const d=el.dataset, type=d.zoom;
+  let primary='', hd='', name=d.name||'', extra=[];
+  if(type==='skin'){
+    primary=skinSrc(+d.i); name=`皮肤 ${pad(+d.i+1)}`;
+    extra=[['品质',d.skin],['来源','游戏内「皮肤展示」截图'],['编号',pad(+d.i+1)+' / 30']];
+  }else if(type==='hero'){
+    primary=(d.s!==''&&d.s!==undefined)?skinSrc(+d.s):heroSrc(+d.h);
+    hd=hdSrc(d.key);
+    extra=[['分路',d.lane],['当前皮肤',d.skin],['封面','游戏内卡面 / 官方高清']];
+  }else if(type==='record'){
+    const r=RECORDS[+d.i];
+    primary=recSrc(r.img); name=r.title;
+    extra=[['类别',r.cat],['数据',r.data]];
+    const side=document.getElementById('lbExtra');
+    side.innerHTML=`<div class="lb-blk"><b>解读</b><p>${r.read}</p></div>
+                    <div class="lb-blk cmt"><b>短评</b><p>${r.note}</p></div>`;
+  }else{
+    primary=skinSrc(d.key==='guanyu'?0:2); hd=hdSrc(d.key);
+    const m=PROFILE.mains.find(x=>x.key===d.key);
+    extra=[['定位',m.role],['最高战力',m.power],['英雄场次',m.games],['英雄胜率',m.win]];
+  }
+  if(type!=='record')document.getElementById('lbExtra').innerHTML='';
+  lbState={primary,hd,name,extra,useHd:false};
+  document.getElementById('lbTitle').textContent=name;
+  document.getElementById('lbKv').innerHTML=kv(extra);
+  const sw=document.getElementById('lbSw');
+  sw.innerHTML=hd?`<button class="on" data-v="game">游戏内卡面</button><button data-v="hd">官方高清原画</button>`:'';
+  sw.onclick=e=>{
+    const b=e.target.closest('button'); if(!b)return;
+    lbState.useHd=b.dataset.v==='hd';
+    [...sw.children].forEach(x=>x.classList.toggle('on',x===b));
+    paintLb();
+  };
+  paintLb(); lb.classList.add('on');
+}
+function paintLb(){lbImg.src=lbState.useHd&&lbState.hd?lbState.hd:lbState.primary}
+document.addEventListener('click',e=>{
+  const z=e.target.closest('[data-zoom]');
+  if(z){openZoom(z);return}
+  if(e.target===lb||e.target.id==='lbClose')lb.classList.remove('on');
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape')lb.classList.remove('on');
+  if((e.key==='Enter'||e.key===' ')&&document.activeElement&&document.activeElement.dataset&&document.activeElement.dataset.zoom){
+    e.preventDefault();openZoom(document.activeElement);
+  }
+});
+
+/* ===== 左导航：只保留有内容的项，其余不放按钮 ===== */
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{
+  const t=document.getElementById(b.dataset.go); if(!t)return;
+  t.scrollIntoView({behavior:'smooth',block:'start'});
+  document.querySelectorAll('.nav-item').forEach(x=>x.classList.toggle('on',x===b));
+}));
+
+/* ===== BGM：王者战歌（进入即播，不做状态记忆） ===== */
+(function(){
+  const bar=document.getElementById('bgmBar'),btn=document.getElementById('bgmBtn');
+  const a=document.getElementById('bgm'),fill=document.getElementById('bgmFill'),tm=document.getElementById('bgmTime');
+  if(!a||!btn)return;
+  a.volume=.5;
+  const fmt=s=>{if(!isFinite(s))return '--:--';s=Math.max(0,Math.floor(s));
+    return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+  function paint(){
+    const d=a.duration||0,c=a.currentTime||0;
+    fill.style.width=(d?Math.min(100,c/d*100):0).toFixed(2)+'%';
+    tm.textContent=d?fmt(c)+' / '+fmt(d):'--:--';
+    const playing=!a.paused;
+    bar.classList.toggle('playing',playing);
+    btn.setAttribute('aria-pressed',playing?'true':'false');
+    btn.setAttribute('aria-label',playing?'暂停背景音乐':'播放背景音乐');
+  }
+  function kick(){const p=a.play();if(p&&p.catch)p.catch(()=>{});}
+  btn.addEventListener('click',()=>{ if(a.paused)kick(); else a.pause(); });
+  ['play','pause','timeupdate','loadedmetadata','durationchange','ended'].forEach(e=>a.addEventListener(e,paint));
+  a.addEventListener('error',()=>{bar.classList.add('missing');btn.disabled=true;tm.textContent='音频缺失';});
+
+  /* 进入即播：先直接尝试；被自动播放策略拦截时，首次交互兜底启动（仅一次，不记忆） */
+  kick();
+  if(a.readyState<2)a.addEventListener('canplay',()=>{if(a.paused)kick()},{once:true});
+  const evs=['pointerdown','keydown','touchstart'];
+  function unlock(e){
+    if(e&&e.target&&e.target.closest&&e.target.closest('#bgmBar'))return;
+    if(a.paused)kick();
+    evs.forEach(x=>document.removeEventListener(x,unlock));
+  }
+  evs.forEach(x=>document.addEventListener(x,unlock,{passive:true}));
+  paint();
+})();
+
+/* ===== 关羽主页动画：放入 guanyu.mp4 / .webm 即循环播放，否则退回静态立绘 ===== */
+(function(){
+  const wrap=document.getElementById('heroArt'),vid=document.getElementById('heroVid');
+  if(!wrap||!vid)return;
+  const srcs=['assets/wz/guanyu.mp4','assets/wz/guanyu.webm'];
+  (async()=>{
+    for(const s of srcs){
+      try{
+        const r=await fetch(s,{method:'HEAD'});
+        if(!r.ok)continue;
+        const src=document.createElement('source');
+        src.src=s; src.type=/\.webm$/.test(s)?'video/webm':'video/mp4';
+        vid.appendChild(src); vid.load();
+        await new Promise((res,rej)=>{
+          vid.addEventListener('canplay',res,{once:true});
+          vid.addEventListener('error',rej,{once:true});
+          setTimeout(()=>rej(new Error('timeout')),6000);
+        });
+        wrap.classList.add('has-video');
+        vid.muted=true;
+        const p=vid.play(); if(p&&p.catch)p.catch(()=>{});
+        return;
+      }catch(err){/* 换下一种格式 */}
+    }
+  })();
+})();
+</script>
+</body>
+</html>

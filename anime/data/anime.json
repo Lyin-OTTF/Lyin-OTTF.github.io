@@ -1,0 +1,2995 @@
+{
+ "schemaVersion": 1,
+ "section": "anime",
+ "title": "番剧档案",
+ "subtitle": "ANI-LOG · 追过的番与收藏",
+ "updatedAt": "2026-11-19",
+ "order": "anime_list.txt 原图排版顺序 01-53",
+ "mediaPolicy": {
+  "poster": {
+   "width": 460,
+   "format": "jpg",
+   "quality": 84
+  },
+  "op": {
+   "resolution": 720,
+   "maxSeconds": 95,
+   "codec": "h264",
+   "crf": 30,
+   "audioBitrate": "160-320k",
+   "maxBytes": 17000000
+  },
+  "fallbackOrder": [
+   "local",
+   "remote",
+   "embed",
+   "poster"
+  ],
+  "note": "本地 720P H.264 优先；缺失时依次回退远程直链、官方嵌入、海报静帧。"
+ },
+ "entries": [
+  {
+   "id": "a01",
+   "order": 1,
+   "title": "你的名字。",
+   "titleJa": "君の名は。",
+   "titleEn": "Your Name.",
+   "year": 2016,
+   "studio": "CoMix Wave",
+   "format": "剧场版",
+   "genres": [
+    "剧情",
+    "恋爱",
+    "超自然"
+   ],
+   "tags": [],
+   "status": "confirmed",
+   "accent": "#2FAFEF",
+   "score": null,
+   "note": "",
+   "poster": "assets/posters/01.jpg",
+   "op": {
+    "kind": "主题曲 MV",
+    "song": "",
+    "artist": "",
+    "src": "assets/op/01.mp4",
+    "remote": "",
+    "embed": "",
+    "start": 0,
+    "duration": 95,
+    "resolution": 720
+   },
+   "synopsis": "住在深山小镇的少女三叶厌倦了闭塞的生活，做梦都想变成东京的帅气男孩；同一时刻，东京少年泷在梦里变成了山间小镇的女孩。两人以交换身体的方式通信，替对方过完一天又一天，直到那颗千年一遇的彗星落下——他们才发现隔在中间的，不只是距离，还有三年的时差。",
+   "characters": [
+    {
+     "name": "立花泷",
+     "role": "主角 · 东京高中生",
+     "desc": "在意大利餐厅打工，梦想当建筑设计师；有点笨拙，但能为一个人翻山越岭。"
+    },
+    {
+     "name": "宫水三叶",
+     "role": "女主角 · 糸守町高中生",
+     "desc": "神社巫女家的长女，厌倦小镇、向往东京，性子比谁都倔。"
+    },
+    {
+     "name": "奥寺美纪",
+     "role": "配角 · 打工前辈",
+     "desc": "咖啡厅的前辈，泷暗恋的对象，也是两人寻访路上的同行者。"
+    },
+    {
+     "name": "宫水四叶",
+     "role": "配角 · 三叶的妹妹",
+     "desc": "小学四年级，古灵精怪，最早察觉「姐姐今天不对劲」。"
+    }
+   ]
+  },
+  {
+   "id": "a02",
+   "order": 2,
+   "title": "间谍过家家第二季",
+   "titleJa": "SPY×FAMILY Season 2",
+   "titleEn": "SPY x FAMILY Season 2",
+   "year": 2023,
+   "studio": "WIT STUDIO",
+   "format": "TV 动画",
+   "genres": [
+    "动作",
+    "喜剧",
+    "日常",
+    "超自然"
+   ],
+   "tags": [],
+   "status": "confirmed",
+   "accent": "#498FD4",
+   "score": null,
+   "note": "",
+   "poster": "assets/posters/02.jpg",
+   "op": {
+    "kind": "OP",
+    "song": "",
+    "artist": "",
+    "src": "assets/op/02.mp4",
+    "remote": "",
+    "embed": "",
+    "start": 0,
+    "duration": 90,
+    "resolution": 720
+   },
+   "synopsis": "为了维系「枭」计划，王牌间谍黄昏拼出一个假家庭：杀手妻子约尔、会读心的女儿阿尼亚。第二季里，阿尼亚继续在伊甸学园为「好朋友作战」奔波，约尔接下新的委托，家里还多了一只预言未来的大白狗邦德。表面的日常越像样，背后的暗流就越急——一艘被劫持的游轮，把这家人推到了台前。",
+   "characters": [
+    {
+     "name": "劳埃德·福杰",
+     "role": "主角 · 间谍「黄昏」",
+     "desc": "西国顶尖间谍，伪装成精神科医生与父亲，日常被妻女打乱阵脚。"
+    },
+    {
+     "name": "约尔·福杰",
+     "role": "女主角 · 杀手「荆棘公主」",
+     "desc": "白天是市政府职员，夜里是暗杀组织的顶尖杀手，笨拙地学当妻子和母亲。"
+    },
+    {
+     "name": "阿尼亚·福杰",
+     "role": "核心 · 读心超能力者",
+     "desc": "实验室逃出的实验体，为帮爸爸完成任务努力考好成绩，最爱花生与间谍动画。"
+    },
+    {
+     "name": "尤利·布莱尔",
+     "role": "配角 · 约尔的弟弟",
+     "desc": "国家保安局审讯官，极度恋姐，见姐夫一次查一次。"
+    }
+   ]
+  },
+  {
+   "id": "a03",
+   "order": 3,
+   "title": "天气之子",
+   "titleJa": "天気の子",
+   "titleEn": "Weathering With You",
+   "year": 2019,
+   "studio": "CoMix Wave",
+   "format": "剧场版",
+   "genres": [
+    "剧情",
+    "恋爱",
+    "日常",
+    "超自然"
+   ],
+   "tags": [],
+   "status": "confirmed",
+   "accent": "#7DCDE8",
+   "score": null,
+   "note": "",
+   "poster": "assets/posters/03.jpg",
+   "op": {
+    "kind": "主题曲 MV",
+    "song": "",
+    "artist": "",
+    "src": "assets/op/03.mp4",
+    "remote": "",
+    "embed": "",
+    "start": 0,
+    "duration": 95,
+    "resolution": 720
+   },
+   "synopsis": "离家出走的少年帆高在东京靠打零工糊口，遇见了能让小范围天空放晴的少女阳菜。两人做起了「晴女」的生意，替人祈晴挣钱，也终于有了落脚的地方。可每一次祈祷都在悄悄索取代价——当东京的雨再也停不下来，帆高必须选：救这座城市，还是救她一个人。",
+   "characters": [
+    {
+     "name": "森嶋帆高",
+     "role": "主角 · 离家少年",
+     "desc": "从离岛来到东京，被这座城市挤到边缘，只想好好活下去。"
+    },
+    {
+     "name": "天野阳菜",
+     "role": "女主角 · 晴女",
+     "desc": "与弟弟相依为命，能让局部天空放晴，代价是自身逐渐透明。"
+    },
+    {
+     "name": "天野凪",
+     "role": "配角 · 阳菜的弟弟",
+     "desc": "小学五年级，早熟又会撩人，把帆高当成半个家人。"
+    },
+    {
+     "name": "须贺圭介",
+     "role": "配角 · 编辑部老板",
+     "desc": "落魄记者，收留帆高打工，也在逃避自己的丧妻之痛。"
+    }
+   ]
+  },
+  {
+   "id": "a04",
+   "order": 4,
+   "title": "言叶之庭",
+   "titleJa": "言の葉の庭",
+   "titleEn": "The Garden of Words",
+   "year": 2013,
+   "studio": "CoMix Wave",
+   "format": "剧场版",
+   "genres": [
+    "剧情",
+    "心理",
+    "恋爱",
+    "日常"
+   ],
+   "tags": [],
+   "status": "confirmed",
+   "accent": "#49D48F",
+   "score": null,
+   "note": "",
+   "poster": "assets/posters/04.jpg",
+   "op": {
+    "kind": "主题曲 MV",
+    "song": "",
+    "artist": "",
+    "src": "assets/op/04.mp4",
+    "remote": "",
+    "embed": "",
+    "start": 0,
+    "duration": 95,
+    "resolution": 720
+   },
+   "synopsis": "立志做鞋匠的高中生孝雄，每到下雨的清晨就翘课去新宿御苑的亭子里画设计图。他在那里遇见了同样在逃避的成年女性雪野——一个被流言逼到无法上课的老师。两人只在下雨天见面，谁也没问对方的名字，直到雨季结束，现实追上这场躲雨。",
+   "characters": [
+    {
+     "name": "秋月孝雄",
+     "role": "主角 · 高中生",
+     "desc": "想做鞋匠，雨天逃课去庭园画设计稿；母亲离家、哥哥搬走，一个人生活。"
+    },
+    {
+     "name": "雪野百香里",
+     "role": "女主角 · 古文教师",
+     "desc": "因校园流言失去味觉与勇气，雨天独自喝啤酒配巧克力。"
+    },
+    {
+     "name": "孝雄的母亲",
+     "role": "配角 · 家庭线索",
+     "desc": "和儿子相处得像朋友，感情生活散漫，正是孝雄早早独立的缘由。"
+    }
+   ]
+  },
+  {
+   "id": "a05",
+   "order": 5,
+   "title": "你好世界",
+   "titleJa": "HELLO WORLD",
+   "titleEn": "HELLO WORLD",
+   "year": 2019,
+   "studio": "Graphinica",
+   "format": "剧场版",
+   "genres": [
+    "剧情",
+    "心理",
+    "恋爱",
+    "科幻"
+   ],
+   "tags": [],
+   "status": "confirmed",
+   "accent": "#4949D4",
+   "score": null,
+   "note": "",
+   "poster": "assets/posters/05.jpg",
+   "op": {
+    "kind": "主题曲 MV",
+    "song": "",
+    "artist": "",
+    "src": "assets/op/05.mp4",
+    "remote": "",
+    "embed": "",
+    "start": 0,
+    "duration": 95,
+    "resolution": 720
+   },
+   "synopsis": "内向的京都高中生坚书直实，突然被「十年后的自己」找上：请救下三个月后会死于雷击的同学琉璃。他照着未来自己的指示改写现实，却发现这个京都只是一层虚拟的壳。当真相被揭开，救人变成了一场赌上两个世界、也赌上「谁留下来」的选择。",
+   "characters": [
+    {
+     "name": "坚书直实",
+     "role": "主角 · 高中生",
+     "desc": "图书馆委员，怕生爱读书，被未来的自己一步步推向行动。"
+    },
+    {
+     "name": "琉璃",
+     "role": "女主角 · 同班同学",
+     "desc": "直实心仪的女孩，一场雷击事故夺走她的意识，是全盘棋局的中心。"
+    },
+    {
+     "name": "未来的直实",
+     "role": "配角 · 十年后的自己",
+     "desc": "为救恋人篡改记录，冷静到近乎冷酷，也让少年直面选择的代价。"
+    }
+   ]
+  },
+  {
+   "id": "a06",
+   "order": 6,
+   "title": "小林家的龙女仆",
+   "titleJa": "小林さんちのメイドラゴン",
+   "titleEn": "Miss Kobayashi's Dragon Maid",
+   "year": 2017,
+   "studio": "Kyoto Animation",
+   "format": "TV 动画",
+   "genres": [
+    "喜剧",
+    "奇幻",
+    "日常"
+   ],
+   "tags": [],
+   "status": "confirmed",
+   "accent": "#4949D4",
+   "score": null,
+   "note": "",
+   "poster": "assets/posters/06.jpg",
+   "op": {
+    "kind": "OP",
+    "song": "",
+    "artist": "",
+    "src": "assets/op/06.mp4",
+    "remote": "",
+    "embed": "",
+    "start": 0,
+    "duration": 91,
+    "resolution": 720
+   },
+   "synopsis": "加班到深夜的女程序员小林喝醉了酒，把一条受伤的龙背回了家。第二天，那条龙化成女仆托尔，赖在她家不走了。此后幼龙康娜、暴脾气的小龙、还有一群不请自来的龙陆续搬进这间单身公寓。龙不懂人类的规矩，却比谁都认真地在过人类的日子——洗衣、做饭、上学、吃炸鸡，顺便把单身公寓变成了热闹的家。",
+   "characters": [
+    {
+     "name": "托尔",
+     "role": "主角 · 龙女仆",
+     "desc": "来自异世界的混沌势龙，对人类生活充满热情，对小林近乎执着。"
+    },
+    {
+     "name": "小林",
+     "role": "主角 · 程序员",
+     "desc": "寡言、爱酒，理性又温柔，是托尔留在这个世界的理由。"
+    },
+    {
+     "name": "康娜·卡姆依",
+     "role": "配角 · 龙族幼女",
+     "desc": "追随托尔而来，上了小学，安静、爱吃，什么都会往嘴里放。"
+    },
+    {
+     "name": "艾尔玛",
+     "role": "配角 · 调和势龙",
+     "desc": "化身公司职员，认真到迂腐，和托尔是天生对手。"
+    }
+   ]
+  },
+  {
+   "id": "a07",
+   "order": 7,
+   "title": "干物妹！小埋",
+   "titleJa": "干物妹！うまるちゃん",
+   "titleEn": "Himouto! Umaru-chan",
+   "year": 2015,
+   "studio": "Doga Kobo",
+   "format": "TV 动画",
+   "genres": [
+    "喜剧",
+    "日常"
+   ],
+   "tags": [],
+   "status": "confirmed",
+   "accent": "#EA8A5A",
+   "score": null,
+   "note": "",
+   "poster": "assets/posters/07.jpg",
+   "op": {
+    "kind": "OP",
+    "song": "",
+    "artist": "",
+    "src": "assets/op/07.mp4",
+    "remote": "",
+    "embed": "",
+    "start": 0,
+    "duration": 89,
+    "resolution": 720
+   },
+   "synopsis": "在学校是成绩顶尖、人见人爱的完美优等生小埋，一进家门就缩成圆滚滚的「干物妹」：薯片、可乐、游戏机不离手，全靠哥哥太平收拾残局。双面生活闹出的笑料之外，是兄妹俩相依为命、谁也没说出口的那点体贴——她要的从来不是被宠，而是有个能毫无形象待着的地方。",
+   "characters": [
+    {
+     "name": "土间埋",
+     "role": "主角 · 双面高中生",
+     "desc": "外头端庄、成绩体育全能；回家立刻变成 Q 版形态，家务全靠哥哥。"
+    },
+    {
+     "name": "土间太平",
+     "role": "主角 · 小埋的哥哥",
+     "desc": "普通上班族，温柔可靠，负责照顾妹妹的全部饮食起居。"
+    },
+    {
+     "name": "海老名菜菜",
+     "role": "配角 · 同学",
+     "desc": "内向害羞的邻居，成绩优秀，对小埋羡慕又依赖。"
+    },
+    {
+     "name": "本场切绘",
+     "role": "配角 · 同学",
+     "desc": "外表冷酷的打架高手，内里是怕生的小孩脾气。"
+    }
+   ]
+  },
+  {
+   "id": "a08",
+   "order": 8,
+   "title": "堀与宫村",
+   "titleJa": "ホリミヤ",
+   "titleEn": "Horimiya",
+   "year": 2021,
+   "studio": "CloverWorks",
+   "format": "TV 动画",
+   "genres": [
+    "喜剧",
+    "恋爱",
+    "日常"
+   ],
+   "tags": [],
+   "status": "confirmed",
+   "accent": "#E3C382",
+   "score": null,
+   "note": "",
+   "poster": "assets/posters/08.jpg",
+   "op": {
+    "kind": "OP",
+    "song": "",
+    "artist": "",
+    "src": "assets/op/08.mp4",
+    "remote": "",
+    "embed": "",
+    "start": 0,
+    "duration": 90,
+    "resolution": 720
+   },
+   "synopsis": "班上光鲜亮丽的堀京子，回家却是操持全部家务的姐姐；不起眼、被当成「宅男」的宫村伊澄，私底下打着耳洞、戴满饰品。两人偶然撞见彼此的反差，秘密成了靠近的理由。从互相帮忙遮掩，到认真说出喜欢，这段关系在校园与家庭之间慢慢落地。",
+   "characters": [
+    {
+     "name": "堀京子",
+     "role": "女主角 · 优等生",
+     "desc": "成绩好、人气高，代替忙碌的父母照顾弟弟，家务与省钱一把抓。"
+    },
+    {
+     "name": "宫村伊澄",
+     "role": "男主角 · 低调同学",
+     "desc": "长发遮脸、存在感稀薄，剪短头发后判若两人，私下温柔又会照顾人。"
+    },
+    {
+     "name": "石川透",
+     "role": "配角 · 同学",
+     "desc": "堀的青梅竹马，直率热心，这段关系的见证者兼助攻。"
+    },
+    {
+     "name": "绫崎礼美",
+     "role": "配角 · 同学",
+     "desc": "堀的好友，爱热闹的情报通。"
+    }
+   ]
+  },
+  {
+   "id": "a09",
+   "order": 9,
+   "title": "辉夜大小姐想让我告白",
+   "titleJa": "かぐや様は告らせたい-ウルトラロマンティック-",
+   "titleEn": "Kaguya-sama: Love is War -Ultra Romantic-",
+   "year": 2022,
+   "studio": "A-1 Pictures",
+   "format": "TV 动画",
+   "genres": [
+    "喜剧",
+    "心理",
+    "恋爱",
+    "日常"
+   ],
+   "tags": [],
+   "status": "confirmed",
+   "accent": "#D44949",
+   "score": null,
+   "note": "",
+   "poster": "assets/posters/09.jpg",
+   "op": {
+    "kind": "OP",
+    "song": "",
+    "artist": "",
+    "src": "assets/op/09.mp4",
+    "remote": "",
+    "embed": "",
+    "start": 0,
+    "duration": 92,
+    "resolution": 720
+   },
+   "synopsis": "秀知院学园的学生会正副会长互相心动，却都认定「先告白的人就输了」。于是恋爱变成一场精密的谋略战：试探、设局、以退为进，全都辅以书记藤原的天然搅局和会计石上的冷吐槽。两个人都聪明到能算尽一切，唯独算不准对方的心——而观众只想看他们谁先撑不住。",
+   "characters": [
+    {
+     "name": "四宫辉夜",
+     "role": "女主角 · 副会长",
+     "desc": "财阀千金，成绩全能、举止优雅，唯独在恋爱上幼稚得离谱。"
+    },
+    {
+     "name": "白银御行",
+     "role": "男主角 · 会长",
+     "desc": "靠打工与苦读爬上榜首的平民天才，自尊心极高，宁可熬夜也不认输。"
+    },
+    {
+     "name": "藤原千花",
+     "role": "配角 · 书记",
+     "desc": "天真又狡猾，总能无意间把两人的算计全部搅乱。"
+    },
+    {
+     "name": "石上优",
+     "role": "配角 · 会计",
+     "desc": "社恐阴角，说话一针见血，学生会里唯一的常识人。"
+    }
+   ]
+  },
+  {
+   "id": "a10",
+   "order": 10,
+   "title": "URARA迷路帖",
+   "titleJa": "うらら迷路帖",
+   "titleEn": "Urara Meirocho",
+   "year": 2017,
+   "studio": "J.C.STAFF",
+   "format": "TV 动画",
+   "genres": [
+    "喜剧",
+    "奇幻",
+    "日常"
+   ],
+   "tags": [],
+   "status": "confirmed",
+   "accent": "#D48F49",
+   "score": null,
+   "note": "",
+   "poster": "assets/posters/10.jpg",
+   "op": {
+    "kind": "OP",
+    "song": "",
+    "artist": "",
+    "src": "assets/op/10.mp4",
+    "remote": "",
+    "embed": "",
+    "start": 0,
+    "duration": 92,
+    "resolution": 720
+   },
+   "synopsis": "想成为占卜师的少女千矢来到占卜师聚集的小镇迷路町，住进「枣屋」，与另外三位见习占卜师一起修行。她不会用道具、也不太会占卜，却有一种能让人卸下心防的直觉。小镇的日常、师匠的古怪修行、还有一点点心动，都被收进这间小小的占卜屋。",
+   "characters": [
+    {
+     "name": "千矢",
+     "role": "主角 · 见习占卜师",
+     "desc": "在山里长大，嗅觉灵敏、不懂世事，凡事靠直觉。"
+    },
+    {
+     "name": "巽绀",
+     "role": "配角 · 名门之后",
+     "desc": "占卜世家出身，认真要强，常常被千矢带偏。"
+    },
+    {
+     "name": "雪见小梅",
+     "role": "配角 · 同伴",
+     "desc": "性格软糯胆小，擅长卡片占卜。"
+    },
+    {
+     "name": "枣乃乃",
+     "role": "配角 · 房东",
+     "desc": "枣屋的老板娘，看似懒散，其实是小镇的关键人物。"
+    }
+   ]
+  },
+  {
+   "id": "a11",
+   "order": 11,
+   "title": "请问您今天要来点兔子吗BLOOM",
+   "titleJa": "ご注文はうさぎですか？ BLOOM",
+   "titleEn": "Is the Order a Rabbit? BLOOM",
+   "year": 2020,
+   "studio": "Encourage Films",
+   "format": "TV 动画",
+   "genres": [
+    "喜剧",
+    "日常"
+   ],
+   "tags": [],
+   "status": "confirmed",
+   "accent": "#D44949",
+   "score": null,
+   "note": "",
+   "poster": "assets/posters/11.jpg",
+   "op": {
+    "kind": "OP",
+    "song": "",
+    "artist": "",
+    "src": "assets/op/11.mp4",
+    "remote": "",
+    "embed": "",
+    "start": 0,
+    "duration": 89,
+    "resolution": 720
+   },
+   "synopsis": "心爱、智乃与 Rabbit House 的伙伴们迎来了又一个夏天。咖啡店的生意、学校的课业、露营与街头祭典，木造小镇的节奏慢得刚刚好。这一季她们要面对的不只是新菜单和升级考试，还有「以后想成为什么样的人」这种有点重的问题——不过先喝杯咖啡再说。",
+   "characters": [
+    {
+     "name": "保登心爱",
+     "role": "主角 · 店员",
+     "desc": "元气满满，把智乃当亲妹妹疼爱，自称「姐姐」。"
+    },
+    {
+     "name": "香风智乃",
+     "role": "主角 · 咖啡店独生女",
+     "desc": "个子小、话少，是店里的招牌，其实很会照顾人。"
+    },
+    {
+     "name": "天天座理世",
+     "role": "配角 · 店员",
+     "desc": "军人家庭出身，可靠又爱闹，是店里的大姐姐。"
+    },
+    {
+     "name": "宇治松千夜",
+     "role": "配角 · 甘兔庵看板娘",
+     "desc": "和风咖啡店的女孩，擅长和果子，性格悠然。"
+    }
+   ]
+  },
+  {
+   "id": "a12",
+   "order": 12,
+   "title": "因为太怕痛就全点防御力了",
+   "titleJa": "痛いのは嫌なので防御力に極振りしたいと思います。",
+   "titleEn": "BOFURI: I Don't Want to Get Hurt, so I'll Max Out My Defense.",
+   "year": 2020,
+   "studio": "SILVER LINK.",
+   "format": "TV 动画",
+   "genres": [
+    "动作",
+    "冒险",
+    "喜剧",
+    "奇幻"
+   ],
+   "tags": [],
+   "status": "confirmed",
+   "accent": "#82A2E3",
+   "score": null,
+   "note": "",
+   "poster": "assets/posters/12.jpg",
+   "op": {
+    "kind": "OP",
+    "song": "",
+    "artist": "",
+    "src": "assets/op/12.mp4",
+    "remote": "",
+    "embed": "",
+    "start": 0,
+    "duration": 90,
+    "resolution": 720
+   },
+   "synopsis": "新手玩家梅普露怕痛，索性把所有属性点全堆在防御上，结果成了一个打不动的「移动要塞」。她带着好友莎莉组成「枫之树」，靠离谱的防御力一路觉醒各种怪技能，把硬核 VRMMO 玩成了娱乐活动，也顺手把排行榜搅得天翻地覆。",
+   "characters": [
+    {
+     "name": "梅普露",
+     "role": "主角 · 新手玩家",
+     "desc": "怕痛所以全点防御，误打误撞拿到毒龙、天使等夸张技能。"
+    },
+    {
+     "name": "莎莉",
+     "role": "配角 · 好友",
+     "desc": "操作犀利的回避型玩家，负责给梅普露收拾残局。"
+    },
+    {
+     "name": "霞",
+     "role": "配角 · 公会成员",
+     "desc": "双刀流，沉默寡言，靠速度与技巧作战。"
+    }
+   ]
+  },
+  {
+   "id": "a13",
+   "order": 13,
+   "title": "在魔王城说晚安",
+   "titleJa": "魔王城でおやすみ",
+   "titleEn": "Sleepy Princess in the Demon Castle",
+   "year": 2020,
+   "studio": "Doga Kobo",
+   "format": "TV 动画",
+   "genres": [
+    "喜剧",
+    "奇幻",
+    "日常"
+   ],
+   "tags": [],
+   "status": "confirmed",
+   "accent": "#EABA72",
+   "score": null,
+   "note": "",
+   "poster": "assets/posters/13.jpg",
+   "op": {
+    "kind": "OP",
+    "song": "",
+    "artist": "",
+    "src": "assets/op/13.mp4",
+    "remote": "",
+    "embed": "",
+    "start": 0,
+    "duration": 89,
+    "resolution": 720
+   },
+   "synopsis": "魔王抓走人类公主栖夜当人质，可这位公主只关心一件事：怎么睡得舒服。为了安眠，她半夜越狱、拆掉魔王的家具、绑走魔物当枕头，把整座魔王城折腾成了寝具工坊。看守她的恶魔们由最初的凶神恶煞，逐渐变成只想求她消停的保姆。",
+   "characters": [
+    {
+     "name": "栖夜莉丝公主",
+     "role": "主角 · 人质公主",
+     "desc": "被魔王军囚禁，唯一的欲望是优质睡眠，为此不择手段。"
+    },
+    {
+     "name": "魔王",
+     "role": "配角 · 魔王城之主",
+     "desc": "威严外表下是个心软的大家长，被公主睡遍全城搞到头痛。"
+    },
+    {
+     "name": "恶魔小熊",
+     "role": "配角 · 魔王城居民",
+     "desc": "毛茸茸的魔兽，被公主当成枕头与抱枕。"
+    }
+   ]
+  },
+  {
+   "id": "a14",
+   "order": 14,
+   "title": "理科生坠入情网故尝试证明",
+   "titleJa": "理系が恋に落ちたので証明してみた。",
+   "titleEn": "Science Fell in Love, So I Tried to Prove It",
+   "year": 2020,
+   "studio": "Zero-G",
+   "format": "网络动画",
+   "genres": [
+    "喜剧",
+    "恋爱"
+   ],
+   "tags": [],
+   "status": "confirmed",
+   "accent": "#82C3E3",
+   "score": null,
+   "note": "",
+   "poster": "assets/posters/14.jpg",
+   "op": {
+    "kind": "OP",
+    "song": "",
+    "artist": "",
+    "src": "assets/op/14.mp4",
+    "remote": "",
+    "embed": "",
+    "start": 0,
+    "duration": 89,
+    "resolution": 720
+   },
+   "synopsis": "理科研究生雪村心夜和冰室菖蒲坚信「喜欢」可以被数据证明。于是他们把恋爱搬进实验室：测心率、测瞳孔、建模、统计，用尽一切手段去量化心动，还把整个研究室拉来当被试。可实验越严谨，结论越跑偏——喜欢这件事，大概从一开始就不打算配合人类的公式。",
+   "characters": [
+    {
+     "name": "雪村心夜",
+     "role": "主角 · 理科研究生",
+     "desc": "坚信一切都能用公式解释，恋爱也要先立假设再做实验。"
+    },
+    {
+     "name": "冰室菖蒲",
+     "role": "女主角 · 理科研究生",
+     "desc": "头脑一流的后辈，先一步意识到喜欢，却坚持要证据。"
+    },
+    {
+     "name": "奏言叶",
+     "role": "配角 · 学妹",
+     "desc": "荒唐实验的受害者与吐槽担当，负责把话题拉回现实。"
+    }
+   ]
+  },
+  {
+   "id": "a15",
+   "order": 15,
+   "title": "我不是说了能力要平均值吗",
+   "titleJa": "私、能力は平均値でって言ったよね！",
+   "titleEn": "Didn't I Say to Make My Abilities Average in the Next Life?!",
+   "year": 2019,
+   "studio": "project No.9",
+   "format": "TV 动画",
+   "genres": [
+    "动作",
+    "冒险",
+    "喜剧",
+    "奇幻"
+   ],
+   "tags": [],
+   "status": "confirmed",
+   "accent": "#7DB2E8",
+   "score": null,
+   "note": "",
+   "poster": "assets/posters/15.jpg",
+   "op": {
+    "kind": "OP",
+    "song": "",
+    "artist": "",
+    "src": "assets/op/15.mp4",
+    "remote": "",
+    "embed": "",
+    "start": 0,
+    "duration": 92,
+    "resolution": 720
+   },
+   "synopsis": "转生异世界的少女麦露向神许愿「所有能力都取平均值」，没想到平均值里混进了远古巨龙，算出来的能力离谱到破坏平衡。她只想安安静静当个优等生、领一份冒险者的普通薪水，却被塞进一支全是怪咖的队伍，一路被推着去拯救世界。想要平凡，偏偏天赋不允许。",
+   "characters": [
+    {
+     "name": "麦露",
+     "role": "主角 · 转生者",
+     "desc": "想要普通，却因「平均值」设定成了最强，仍努力装成普通学生。"
+    },
+    {
+     "name": "蕾恩",
+     "role": "配角 · 队友",
+     "desc": "贵族出身，古板认真，常被麦露的怪力惊到。"
+    },
+    {
+     "name": "梅维斯",
+     "role": "配角 · 队友",
+     "desc": "元气直率，擅长弓术与野外行动。"
+    }
+   ]
+  },
+  {
+   "id": "a16",
+   "order": 16,
+   "title": "总之就是非常可爱",
+   "titleJa": "トニカクカワイイ",
+   "titleEn": "TONIKAWA: Over The Moon For You",
+   "year": 2020,
+   "studio": "Seven Arcs",
+   "format": "TV 动画",
+   "genres": [
+    "喜剧",
+    "恋爱",
+    "日常"
+   ],
+   "tags": [],
+   "status": "confirmed",
+   "accent": "#5AA2EA",
+   "score": null,
+   "note": "",
+   "poster": "assets/posters/16.jpg",
+   "op": {
+    "kind": "OP",
+    "song": "",
+    "artist": "",
+    "src": "assets/op/16.mp4",
+    "remote": "",
+    "embed": "",
+    "start": 0,
+    "duration": 92,
+    "resolution": 720
+   },
+   "synopsis": "一见钟情的少年星空追着神秘少女司跑了一整夜，被卡车撞进医院后，等来的回答是「可以结婚，但有个条件」。新婚生活甜得发腻，可司绝口不提自己的过去，也不肯说自己究竟是什么人。星空要做的不是查清她，而是让她愿意把明天也一起交出来。",
+   "characters": [
+    {
+     "name": "由崎星空",
+     "role": "主角 · 新婚丈夫",
+     "desc": "成绩顶尖、行动力过剩，对妻子一见倾心，拼命想配得上她。"
+    },
+    {
+     "name": "由崎司",
+     "role": "女主角 · 新婚妻子",
+     "desc": "神秘又完美的少女，隐藏着远超常人的身世与年龄。"
+    },
+    {
+     "name": "有栖川要",
+     "role": "配角 · 司的妹妹",
+     "desc": "活泼爱闹，自称「姐姐」，常来蹭饭。"
+    }
+   ]
+  },
+  {
+   "id": "a17",
+   "order": 17,
+   "title": "NEW GAME!",
+   "titleJa": "NEW GAME!",
+   "titleEn": "NEW GAME!",
+   "year": 2016,
+   "studio": "Doga Kobo",
+   "format": "TV 动画",
+   "genres": [
+    "喜剧",
+    "日常"
+   ],
+   "tags": [],
+   "status": "confirmed",
+   "accent": "#4949D4",
+   "score": null,
+   "note": "",
+   "poster": "assets/posters/17.jpg",
+   "op": {
+    "kind": "OP",
+    "song": "",
+    "artist": "",
+    "src": "assets/op/17.mp4",
+    "remote": "",
+    "embed": "",
+    "start": 0,
+    "duration": 91,
+    "resolution": 720
+   },
+   "synopsis": "高中毕业就进入心仪游戏公司 Eagle Jump 的凉风青叶，如愿成了角色设计新人。等待她的是截止日期、反复改稿、通宵赶工，和一群性格各异的女性前辈。第一次参与新作、第一次被署上名字，成长的甜与熬夜的苦一起吞下去。",
+   "characters": [
+    {
+     "name": "凉风青叶",
+     "role": "主角 · 新人角色设计",
+     "desc": "从小玩《Fairies Story》长大，个子小却干劲十足。"
+    },
+    {
+     "name": "泷本日富美",
+     "role": "配角 · 前辈设计师",
+     "desc": "社恐到只敢用聊天软件说话，工作能力却极强。"
+    },
+    {
+     "name": "八神光",
+     "role": "配角 · 角色设计组长",
+     "desc": "天才型上司，散漫又严格，是青叶憧憬的对象。"
+    },
+    {
+     "name": "远山伦",
+     "role": "配角 · 主美术",
+     "desc": "温和可靠，负责照顾组里的生活与情绪。"
+    }
+   ]
+  },
+  {
+   "id": "a18",
+   "order": 18,
+   "title": "隔壁的吸血鬼小妹",
+   "titleJa": "となりの吸血鬼さん",
+   "titleEn": "Ms. vampire who lives in my neighborhood.",
+   "year": 2018,
+   "studio": "Studio Gokumi",
+   "format": "TV 动画",
+   "genres": [
+    "喜剧",
+    "日常",
+    "超自然"
+   ],
+   "tags": [],
+   "status": "confirmed",
+   "accent": "#E382A2",
+   "score": null,
+   "note": "",
+   "poster": "assets/posters/18.jpg",
+   "op": {
+    "kind": "OP",
+    "song": "",
+    "artist": "",
+    "src": "assets/op/18.mp4",
+    "remote": "",
+    "embed": "",
+    "start": 0,
+    "duration": 91,
+    "resolution": 720
+   },
+   "synopsis": "住在郊外老宅的吸血鬼索菲·特瓦伊莱特，活了三百多年，白天睡觉、晚上打游戏，靠网购血液过日子。人类少女灯意外闯进她的生活后，两人开始了「不吸血、只吃布丁」的同居日常。不死者的漫长岁月，被一个普通高中生的每一天填满——她第一次觉得，活着好像也不是那么无聊的事。",
+   "characters": [
+    {
+     "name": "索菲·特瓦伊莱特",
+     "role": "主角 · 吸血鬼",
+     "desc": "活了几百年，如今沉迷游戏与网购，把「吸血」变成了订外卖。"
+    },
+    {
+     "name": "天野灯",
+     "role": "主角 · 人类少女",
+     "desc": "对吸血鬼一见倾心，主动搬来同住，胆子小但粘人。"
+    },
+    {
+     "name": "仓井珠理",
+     "role": "配角 · 灯的朋友",
+     "desc": "好奇又爱闹，对吸血鬼的真身兴致勃勃。"
+    },
+    {
+     "name": "夏木日向",
+     "role": "配角 · 索菲的旧识",
+     "desc": "同为吸血鬼，性格奔放，常提着酒上门。"
+    }
+   ]
+  },
+  {
+   "id": "a19",
+   "order": 19,
+   "title": "孤独摇滚",
+   "titleJa": "ぼっち・ざ・ろっく！",
+   "titleEn": "BOCCHI THE ROCK!",
+   "year": 2022,
+   "studio": "CloverWorks",
+   "format": "TV 动画",
+   "genres": [
+    "喜剧",
+    "音乐",
+    "日常"
+   ],
+   "tags": [],
+   "status": "confirmed",
+   "accent": "#EB3282",
+   "score": null,
+   "note": "",
+   "poster": "assets/posters/19.jpg",
+   "op": {
+    "kind": "OP",
+    "song": "",
+    "artist": "",
+    "src": "assets/op/19.mp4",
+    "remote": "",
+    "embed": "",
+    "start": 0,
+    "duration": 92,
+    "resolution": 720
+   },
+   "synopsis": "极度社恐的吉他手后藤一里，抱着「靠乐队成名就不用上学」的幻想练了三年琴，却连组队都不敢开口。被伊地知虹夏拉进下北泽的「结束乐队」后，她要学的不只是怎么弹，还有怎么在别人面前出声、怎么把一首歌唱完。天赋在指尖，障碍在喉咙，成长就在这两者之间。",
+   "characters": [
+    {
+     "name": "后藤一里",
+     "role": "主角 · 吉他手",
+     "desc": "网名「吉他英雄」，技术过硬，现实中紧张到说不完整一句话。"
+    },
+    {
+     "name": "伊地知虹夏",
+     "role": "配角 · 鼓手",
+     "desc": "结束乐队的发起人，开朗会照顾人，把一里硬拽进乐队。"
+    },
+    {
+     "name": "山田凉",
+     "role": "配角 · 贝斯手",
+     "desc": "音乐品味古怪的穷学生，冷静毒舌，是乐队的吐槽核心。"
+    },
+    {
+     "name": "喜多郁代",
+     "role": "配角 · 主唱兼吉他",
+     "desc": "阳光社牛，从逃跑的吉他手变成真正的主唱。"
+    }
+   ]
+  },
+  {
+   "id": "a20",
+   "order": 20,
+   "title": "我推的孩子",
+   "titleJa": "【推しの子】",
+   "titleEn": "OSHI NO KO",
+   "year": 2023,
+   "studio": "Doga Kobo",
+   "format": "TV 动画",
+   "genres": [
+    "剧情",
+    "悬疑",
+    "心理",
+    "超自然"
+   ],
+   "tags": [],
+   "status": "confirmed",
+   "accent": "#EF2F99",
+   "score": null,
+   "note": "",
+   "poster": "assets/posters/20.jpg",
+   "op": {
+    "kind": "OP",
+    "song": "",
+    "artist": "",
+    "src": "assets/op/20.mp4",
+    "remote": "",
+    "embed": "",
+    "start": 0,
+    "duration": 95,
+    "resolution": 720
+   },
+   "synopsis": "地方医院的医生五郎是偶像星野爱的死忠粉。爱秘密产子的那一晚，他被人杀害，又转生成了她的孩子之一。带着前世的记忆，他和妹妹露比一起闯进演艺圈。一个要查明母亲的死，一个要站上母亲站过的舞台——而这圈子里的光，从来照不到它自己的背面。",
+   "characters": [
+    {
+     "name": "星野爱",
+     "role": "核心 · 偶像",
+     "desc": "偶像团体 B 小町的 Center，笑容完美无瑕，却在笨拙地学着如何去爱。"
+    },
+    {
+     "name": "星野阿库亚",
+     "role": "主角 · 转生儿子",
+     "desc": "前世是医生，冷静早熟，一路追查母亲之死的真相。"
+    },
+    {
+     "name": "星野露比",
+     "role": "主角 · 转生女儿",
+     "desc": "前世是爱的小患者，天真直率，一心想成为像妈妈一样的偶像。"
+    },
+    {
+     "name": "有马加奈",
+     "role": "配角 · 童星",
+     "desc": "演技派但早已过气的天才童星，嘴硬心软。"
+    }
+   ]
+  },
+  {
+   "id": "a21",
+   "order": 21,
+   "title": "别当欧尼酱了",
+   "titleJa": "お兄ちゃんはおしまい！",
+   "titleEn": "ONIMAI: I'm Now Your Sister!",
+   "year": 2023,
+   "studio": "Studio Bind",
+   "format": "TV 动画",
+   "genres": [
+    "喜剧",
+    "擦边",
+    "日常"
+   ],
+   "tags": [],
+   "status": "confirmed",
+   "accent": "#498FD4",
+   "score": null,
+   "note": "",
+   "poster": "assets/posters/21.jpg",
+   "op": {
+    "kind": "OP",
+    "song": "",
+    "artist": "",
+    "src": "assets/op/21.mp4",
+    "remote": "",
+    "embed": "",
+    "start": 0,
+    "duration": 90,
+    "resolution": 720
+   },
+   "synopsis": "家里蹲的哥哥绪山真寻被天才妹妹美波里灌下药，一觉醒来变成了女孩子。他被逼着重返中学、交朋友、上体育课，从最初的抗拒到慢慢习惯这副身体。真正难的不是性别，而是重新学会和人相处——两年没出门的人，要先学会怎么在教室里坐满一整天。",
+   "characters": [
+    {
+     "name": "绪山真寻",
+     "role": "主角 · 原家里蹲",
+     "desc": "变成女孩后被迫出门社交，嘴上抗拒，身体很诚实地享受当下。"
+    },
+    {
+     "name": "绪山美波里",
+     "role": "配角 · 妹妹",
+     "desc": "天才科学家兼照顾者，实验的真正目的是把哥哥拉回社会。"
+    },
+    {
+     "name": "穗月枫",
+     "role": "配角 · 同学",
+     "desc": "班上的开朗女孩，最先接纳真寻。"
+    },
+    {
+     "name": "樱咲美绪",
+     "role": "配角 · 同学",
+     "desc": "内向胆小，和真寻意外投缘。"
+    }
+   ]
+  },
+  {
+   "id": "a22",
+   "order": 22,
+   "title": "通往夏天的隧道再见的出口",
+   "titleJa": "夏へのトンネル、さよならの出口",
+   "titleEn": "The Tunnel to Summer, the Exit of Goodbyes",
+   "year": 2022,
+   "studio": "CLAP",
+   "format": "剧场版",
+   "genres": [
+    "剧情",
+    "恋爱",
+    "超自然"
+   ],
+   "tags": [],
+   "status": "confirmed",
+   "accent": "#2FC4EF",
+   "score": null,
+   "note": "",
+   "poster": "assets/posters/22.jpg",
+   "op": {
+    "kind": "主题曲 MV",
+    "song": "",
+    "artist": "",
+    "src": "assets/op/22.mp4",
+    "remote": "",
+    "embed": "",
+    "start": 0,
+    "duration": 95,
+    "resolution": 720
+   },
+   "synopsis": "小镇的旧隧道里流传着传说：走进去就能得到想要的东西，代价是时间与年龄被抽走。失去妹妹的少年塔野与想逃离家庭的转学生花城一起踏入隧道，在借来的时间里寻找出口。一个人想把过去捞回来，一个人想把现在丢掉——他们必须决定，愿意为「想要的」付出多少年。",
+   "characters": [
+    {
+     "name": "塔野薰",
+     "role": "主角 · 高中生",
+     "desc": "妹妹意外去世后与父亲关系破裂，执着于隧道能换回失去的东西。"
+    },
+    {
+     "name": "花城杏子",
+     "role": "女主角 · 转学生",
+     "desc": "画家之女，冷静独立，愿意陪塔野一起把传说验证到底。"
+    },
+    {
+     "name": "塔野华铃",
+     "role": "配角 · 薰的妹妹",
+     "desc": "已故，是薰走进隧道的全部动机。"
+    }
+   ]
+  },
+  {
+   "id": "a23",
+   "order": 23,
+   "title": "跃动青春",
+   "titleJa": "スキップとローファー",
+   "titleEn": "Skip and Loafer",
+   "year": 2023,
+   "studio": "P.A.WORKS",
+   "format": "TV 动画",
+   "genres": [
+    "喜剧",
+    "恋爱",
+    "日常"
+   ],
+   "tags": [],
+   "status": "confirmed",
+   "accent": "#72D2EA",
+   "score": null,
+   "note": "",
+   "poster": "assets/posters/23.jpg",
+   "op": {
+    "kind": "OP",
+    "song": "",
+    "artist": "",
+    "src": "assets/op/23.mp4",
+    "remote": "",
+    "embed": "",
+    "start": 0,
+    "duration": 90,
+    "resolution": 720
+   },
+   "synopsis": "从乡下独自来东京升学的岩仓美津未，成绩第一、方向感为零，凭一股坦率硬闯进班级的人际网。她看穿了同桌志摩努力维持的「完美」，也笨拙地护住了他。两个人都在学着不那么勉强自己，也不那么怕让别人失望——青春期最难的一课，是允许自己普通。",
+   "characters": [
+    {
+     "name": "岩仓美津未",
+     "role": "主角 · 高一新生",
+     "desc": "石川县出身，认真直率，天然地把周围人一个个拉在一起。"
+    },
+    {
+     "name": "志摩聪介",
+     "role": "男主角 · 同桌",
+     "desc": "人气高、会读空气，却在讨好别人里弄丢了自己。"
+    },
+    {
+     "name": "江头美佳",
+     "role": "配角 · 同学",
+     "desc": "爱打扮的现实派，起初最看美津未不顺眼。"
+    },
+    {
+     "name": "久留米诚",
+     "role": "配角 · 同学",
+     "desc": "性格温和，班里的调停者。"
+    }
+   ]
+  },
+  {
+   "id": "a24",
+   "order": 24,
+   "title": "为美好的世界献上祝福红传说",
+   "titleJa": "この素晴らしい世界に祝福を！紅伝説",
+   "titleEn": "KONOSUBA -God's blessing on this wonderful world!- Legend of Crimson",
+   "year": 2019,
+   "studio": "J.C.STAFF",
+   "format": "剧场版",
+   "genres": [
+    "动作",
+    "冒险",
+    "喜剧",
+    "擦边"
+   ],
+   "tags": [],
+   "status": "confirmed",
+   "accent": "#49B2D4",
+   "score": null,
+   "note": "",
+   "poster": "assets/posters/24.jpg",
+   "op": {
+    "kind": "主题曲 MV",
+    "song": "",
+    "artist": "",
+    "src": "assets/op/24.mp4",
+    "remote": "",
+    "embed": "",
+    "start": 0,
+    "duration": 92,
+    "resolution": 720
+   },
+   "synopsis": "和真一行终于抵达惠惠的故乡红魔之乡，本想探亲休整，却撞上魔王军干部率领的机动要塞压境。爆裂魔法少女要在自家门口、在亲戚和乡亲面前证明自己；老家的规矩、师承的恩怨与一场温泉旅，把搞笑和热血搅成了同一锅。",
+   "characters": [
+    {
+     "name": "惠惠",
+     "role": "主角 · 爆裂魔法师",
+     "desc": "红魔族少女，一天一发爆裂魔法，中二病但实力是真的。"
+    },
+    {
+     "name": "佐藤和真",
+     "role": "主角 · 队伍领队",
+     "desc": "死宅冒险者，嘴毒、小算盘多，关键时刻却靠得住。"
+    },
+    {
+     "name": "阿库娅",
+     "role": "配角 · 水之女神",
+     "desc": "负责净化的废物女神，智力堪忧，惹事能力一流。"
+    },
+    {
+     "name": "达克妮斯",
+     "role": "配角 · 十字骑士",
+     "desc": "受虐狂圣骑士，防御力惊人，命中率为零。"
+    },
+    {
+     "name": "米米",
+     "role": "配角 · 惠惠的妹妹",
+     "desc": "红魔之乡的小小魔女，缠着和真不放。"
+    }
+   ]
+  },
+  {
+   "id": "a25",
+   "order": 25,
+   "title": "铃芽之旅",
+   "titleJa": "すずめの戸締まり",
+   "titleEn": "Suzume",
+   "year": 2022,
+   "studio": "CoMix Wave",
+   "format": "剧场版",
+   "genres": [
+    "冒险",
+    "奇幻",
+    "悬疑",
+    "超自然"
+   ],
+   "tags": [],
+   "status": "confirmed",
+   "accent": "#358FE9",
+   "score": null,
+   "note": "",
+   "poster": "assets/posters/25.jpg",
+   "op": {
+    "kind": "官方预告 PV",
+    "song": "すずめ feat. 十明",
+    "artist": "RADWIMPS",
+    "src": "assets/op/25.mp4",
+    "remote": "",
+    "embed": "",
+    "start": 0,
+    "duration": 86,
+    "resolution": 720,
+    "note": "电影无传统 OP；原片源为片尾字幕段（结局画面），已替换为官方预告 PV 的动画段落。"
+   },
+   "synopsis": "九州少女岩户铃芽遇见寻找「门」的青年草太，从此踏上横跨日本的旅程。她跟着他关上一扇扇引来灾厄的门，也在废墟里一次次听见过去的回音。要关的最后那道门在她自己的记忆里——那场地震带走的东西，还等着她去带回来。这是一场为了告别而出发的旅行。",
+   "characters": [
+    {
+     "name": "岩户铃芽",
+     "role": "主角 · 高中生",
+     "desc": "住在九州港口小镇，母亲死于地震，梦里总在找一个人。"
+    },
+    {
+     "name": "宗像草太",
+     "role": "男主角 · 关门师",
+     "desc": "旅行的青年，肩负关闭灾厄之门的职责，能被变成一把三条腿的椅子。"
+    },
+    {
+     "name": "大臣",
+     "role": "配角 · 要石之猫",
+     "desc": "从要石中解放的猫，行为乖张，牵着两人的旅程一路走。"
+    },
+    {
+     "name": "岩户环",
+     "role": "配角 · 铃芽的姨母",
+     "desc": "在渔协工作，把铃芽养大，对姐姐的死与自己的付出都难以释怀。"
+    }
+   ]
+  },
+  {
+   "id": "a26",
+   "order": 26,
+   "title": "为美好的世界献上爆焰",
+   "titleJa": "この素晴らしい世界に爆焔を！",
+   "titleEn": "KONOSUBA -An Explosion on This Wonderful World!",
+   "year": 2023,
+   "studio": "Drive",
+   "format": "TV 动画",
+   "genres": [
+    "冒险",
+    "喜剧",
+    "奇幻"
+   ],
+   "tags": [],
+   "status": "confirmed",
+   "accent": "#4949D4",
+   "score": null,
+   "note": "",
+   "poster": "assets/posters/26.jpg",
+   "op": {
+    "kind": "OP",
+    "song": "",
+    "artist": "",
+    "src": "assets/op/26.mp4",
+    "remote": "",
+    "embed": "",
+    "start": 0,
+    "duration": 95,
+    "resolution": 720
+   },
+   "synopsis": "外传。惠惠还在红魔之乡的时候，中二病和爆裂魔法已经点满。故事讲她为了学会爆裂魔法离家出走、与同班的芸芸抢学分也抢赏金，以及「一天只炸一次」的少女如何变成最强的爆裂魔法师。从头炸到尾，附带大量自我介绍和一点不服输的温柔。",
+   "characters": [
+    {
+     "name": "惠惠",
+     "role": "主角 · 红魔少女",
+     "desc": "痴迷爆裂魔法，每天只放一发，却坚称「这就是最强」。"
+    },
+    {
+     "name": "芸芸",
+     "role": "配角 · 竞争对手",
+     "desc": "红魔族的天才，认真努力，却总被惠惠带偏，朋友很少。"
+    },
+    {
+     "name": "唯唯",
+     "role": "配角 · 惠惠的母亲",
+     "desc": "红魔之乡的魔女，看得出女儿的中二，也看得懂她的认真。"
+    }
+   ]
+  },
+  {
+   "id": "a27",
+   "order": 27,
+   "title": "电影五等分的新娘",
+   "titleJa": "映画 五等分の花嫁",
+   "titleEn": "The Quintessential Quintuplets Movie",
+   "year": 2022,
+   "studio": "Bibury Animation Studios",
+   "format": "剧场版",
+   "genres": [
+    "喜剧",
+    "剧情",
+    "恋爱",
+    "日常"
+   ],
+   "tags": [],
+   "status": "confirmed",
+   "accent": "#6ACDFB",
+   "score": null,
+   "note": "",
+   "poster": "assets/posters/27.jpg",
+   "op": {
+    "kind": "主题曲 MV",
+    "song": "",
+    "artist": "",
+    "src": "assets/op/27.mp4",
+    "remote": "",
+    "embed": "",
+    "start": 0,
+    "duration": 88,
+    "resolution": 720
+   },
+   "synopsis": "剧场版完结篇。上杉风太郎与中野家五胞胎的恋爱终于要给出答案：学园祭的钟声、修学旅行那句没说完的话、毕业前的最后一个问题。他必须选一个人，也必须向另外四个人交代这五年——五份心意，只能有一份被接住。",
+   "characters": [
+    {
+     "name": "上杉风太郎",
+     "role": "主角 · 家庭教师",
+     "desc": "穷苦的优等生，靠补习五姐妹还清债务，迟钝却极其认真。"
+    },
+    {
+     "name": "中野一花",
+     "role": "配角 · 长女",
+     "desc": "想成为演员，成熟会照顾人，也最会把心思藏起来。"
+    },
+    {
+     "name": "中野二乃",
+     "role": "配角 · 次女",
+     "desc": "直率嘴硬，最会做饭，对感情最不肯让步。"
+    },
+    {
+     "name": "中野三玖",
+     "role": "配角 · 三女",
+     "desc": "内向爱历史，用行动而不是语言表达喜欢。"
+    },
+    {
+     "name": "中野四叶",
+     "role": "配角 · 四女",
+     "desc": "元气运动系，总把别人放在自己前面。"
+    },
+    {
+     "name": "中野五月",
+     "role": "配角 · 五女",
+     "desc": "认真又贪吃，以「母亲的样子」为目标。"
+    }
+   ]
+  },
+  {
+   "id": "a28",
+   "order": 28,
+   "title": "虚构推理",
+   "titleJa": "虚構推理",
+   "titleEn": "In/Spectre",
+   "year": 2020,
+   "studio": "Brain's Base",
+   "format": "TV 动画",
+   "genres": [
+    "喜剧",
+    "悬疑",
+    "恋爱",
+    "超自然"
+   ],
+   "tags": [],
+   "status": "confirmed",
+   "accent": "#8F49D4",
+   "score": null,
+   "note": "",
+   "poster": "assets/posters/28.jpg",
+   "op": {
+    "kind": "OP",
+    "song": "",
+    "artist": "",
+    "src": "assets/op/28.mp4",
+    "remote": "",
+    "embed": "",
+    "start": 0,
+    "duration": 92,
+    "resolution": 720
+   },
+   "synopsis": "曾是「妖怪们的智慧之神」的少女岩永琴子，与能看穿怪异的青年樱川九郎一起处理无法解释的事件。她的办法不是驱邪，而是编一个比真相更合理的说法，骗过世人的眼睛，把怪异的骚动平息下去。真相不重要，被相信才重要——所以她每次都讲得很好听。",
+   "characters": [
+    {
+     "name": "岩永琴子",
+     "role": "女主角 · 智慧之神",
+     "desc": "11 岁成为怪异的仲裁者，失去一条腿与一只眼，伶牙俐齿到不留情面。"
+    },
+    {
+     "name": "樱川九郎",
+     "role": "男主角 · 不死之身",
+     "desc": "吃过人鱼与件的肉，能预知并复原，性格冷淡却可靠。"
+    },
+    {
+     "name": "樱川六花",
+     "role": "配角 · 九郎的堂姐",
+     "desc": "冷静的谋略家，「钢人七濑」事件的中心人物。"
+    }
+   ]
+  },
+  {
+   "id": "a29",
+   "order": 29,
+   "title": "天使降临到我身边",
+   "titleJa": "私に天使が舞い降りた！",
+   "titleEn": "WATATEN!: an Angel Flew Down to Me",
+   "year": 2019,
+   "studio": "Doga Kobo",
+   "format": "TV 动画",
+   "genres": [
+    "喜剧",
+    "日常"
+   ],
+   "tags": [],
+   "status": "confirmed",
+   "accent": "#5580D7",
+   "score": null,
+   "note": "",
+   "poster": "assets/posters/29.jpg",
+   "op": {
+    "kind": "OP",
+    "song": "",
+    "artist": "",
+    "src": "assets/op/29.mp4",
+    "remote": "",
+    "embed": "",
+    "start": 0,
+    "duration": 95,
+    "resolution": 720
+   },
+   "synopsis": "怕生又痴迷可爱事物的大学生宫子，对小学生白咲花一见钟情。她以「一起做点心」为由接近，把家里改成工作室，还拉上妹妹日向当帮手。花冷淡、宫子热情，日向负责吵——这段被严防死守的忘年交，靠一块块点心、一次次厚脸皮维持着。",
+   "characters": [
+    {
+     "name": "星野宫子",
+     "role": "主角 · 大学生",
+     "desc": "宅女，痴迷一切可爱的东西，为了接近小花开始学做点心。"
+    },
+    {
+     "name": "白咲花",
+     "role": "主角 · 小学生",
+     "desc": "宫子妹妹的同学，天使般的可爱，其实很爱吃。"
+    },
+    {
+     "name": "星野日向",
+     "role": "配角 · 宫子的妹妹",
+     "desc": "姐控小学生，负责盯住姐姐的奇怪行为。"
+    },
+    {
+     "name": "姬坂乃爱",
+     "role": "配角 · 花的同学",
+     "desc": "自信过剩的小可爱，总想和小花比一比。"
+    }
+   ]
+  },
+  {
+   "id": "a30",
+   "order": 30,
+   "title": "游戏人生",
+   "titleJa": "ノーゲーム・ノーライフ",
+   "titleEn": "No Game, No Life",
+   "year": 2014,
+   "studio": "MADHOUSE",
+   "format": "TV 动画",
+   "genres": [
+    "冒险",
+    "喜剧",
+    "擦边",
+    "奇幻"
+   ],
+   "tags": [],
+   "status": "confirmed",
+   "accent": "#E382A2",
+   "score": null,
+   "note": "",
+   "poster": "assets/posters/30.jpg",
+   "op": {
+    "kind": "OP",
+    "song": "",
+    "artist": "",
+    "src": "assets/op/30.mp4",
+    "remote": "",
+    "embed": "",
+    "start": 0,
+    "duration": 87,
+    "resolution": 720
+   },
+   "synopsis": "在一切由游戏决定胜负的世界里，人类种「空白」兄妹从未输过。被召唤到异世界后，他们发现人类种只剩最后一座城。空负责撒谎和心理战，白负责计算与记忆——他们要把十六个种族逐一拉上赌桌，用规则把不可能变成胜率。这个世界没有战争，只有赌局。",
+   "characters": [
+    {
+     "name": "空",
+     "role": "主角 · 哥哥",
+     "desc": "18 岁家里蹲，擅长心理战与话术，社交却全靠妹妹。"
+    },
+    {
+     "name": "白",
+     "role": "主角 · 妹妹",
+     "desc": "11 岁天才，计算与记忆超群，一步也离不开哥哥。"
+    },
+    {
+     "name": "史蒂芬妮·多拉",
+     "role": "配角 · 人类种公主",
+     "desc": "一输再输的公主，负责被捉弄，也负责撑起笑点。"
+    },
+    {
+     "name": "吉普莉尔",
+     "role": "配角 · 天翼种",
+     "desc": "最强的天翼种，战败后成了空白的侍从。"
+    }
+   ]
+  },
+  {
+   "id": "a31",
+   "order": 31,
+   "title": "Re从零开始的异世界生活",
+   "titleJa": "Re:ゼロから始める異世界生活",
+   "titleEn": "Re:ZERO -Starting Life in Another World-",
+   "year": 2016,
+   "studio": "WHITE FOX",
+   "format": "TV 动画",
+   "genres": [
+    "动作",
+    "冒险",
+    "剧情",
+    "奇幻"
+   ],
+   "tags": [],
+   "status": "confirmed",
+   "accent": "#D44949",
+   "score": null,
+   "note": "",
+   "poster": "assets/posters/31.jpg",
+   "op": {
+    "kind": "OP",
+    "song": "",
+    "artist": "",
+    "src": "assets/op/31.mp4",
+    "remote": "",
+    "embed": "",
+    "start": 0,
+    "duration": 91,
+    "resolution": 720
+   },
+   "synopsis": "家里蹲少年菜月昴被召唤到异世界，唯一的能力是「死亡回归」——死去就回到某个时间点，记忆与痛楚全部保留。他一次次死、一次次重来，用失败堆出唯一能救下身边人的那条路。没有人记得他复读过多少次，代价是，只有他记得每一次失去。",
+   "characters": [
+    {
+     "name": "菜月昴",
+     "role": "主角 · 穿越者",
+     "desc": "「死亡回归」的持有者，弱小、会崩，却一次次重新站起来。"
+    },
+    {
+     "name": "爱蜜莉雅",
+     "role": "女主角 · 半精灵",
+     "desc": "王选候补之一，善良的理想主义者，被世人以「嫉妒魔女」的目光看待。"
+    },
+    {
+     "name": "雷姆",
+     "role": "配角 · 女仆",
+     "desc": "罗兹瓦尔宅邸的双胞胎女仆之一，曾杀死昴，后来最信他。"
+    },
+    {
+     "name": "拉姆",
+     "role": "配角 · 女仆",
+     "desc": "雷姆的姐姐，毒舌能干，对罗兹瓦尔忠心。"
+    },
+    {
+     "name": "碧翠丝",
+     "role": "配角 · 禁书库管理员",
+     "desc": "傲娇的精灵，守着禁书库和一个很久以前的约定。"
+    }
+   ]
+  },
+  {
+   "id": "a32",
+   "order": 32,
+   "title": "魔女之旅",
+   "titleJa": "魔女の旅々",
+   "titleEn": "Wandering Witch: The Journey of Elaina",
+   "year": 2020,
+   "studio": "C2C",
+   "format": "TV 动画",
+   "genres": [
+    "冒险",
+    "奇幻",
+    "日常"
+   ],
+   "tags": [],
+   "status": "confirmed",
+   "accent": "#5EA3FB",
+   "score": null,
+   "note": "",
+   "poster": "assets/posters/32.jpg",
+   "op": {
+    "kind": "OP",
+    "song": "",
+    "artist": "",
+    "src": "assets/op/32.mp4",
+    "remote": "",
+    "embed": "",
+    "start": 0,
+    "duration": 89,
+    "resolution": 720
+   },
+   "synopsis": "灰之魔女伊蕾娜骑着扫帚独自旅行，走过一个又一个国家：只允许一个人幸福的国家、把旅人做成标本的国家、被时间困住的国家。她只看、只记录，偶尔伸手，也偶尔装作没看见。旅行的意思是，不为每个故事负责——可她也不是每次都做得到。",
+   "characters": [
+    {
+     "name": "伊蕾娜",
+     "role": "主角 · 灰之魔女",
+     "desc": "天才魔女，自恋又现实，旅行是为了看世界，也为了自己。"
+    },
+    {
+     "name": "芙兰",
+     "role": "配角 · 师父",
+     "desc": "「星尘魔女」，随性又爱捉弄人，是伊蕾娜的魔法老师。"
+    },
+    {
+     "name": "沙耶",
+     "role": "配角 · 魔女",
+     "desc": "「炭之魔女」，把伊蕾娜当目标，热情又冒失。"
+    }
+   ]
+  },
+  {
+   "id": "a33",
+   "order": 33,
+   "title": "埃罗芒阿老师",
+   "titleJa": "エロマンガ先生",
+   "titleEn": "Eromanga Sensei",
+   "year": 2017,
+   "studio": "A-1 Pictures",
+   "format": "TV 动画",
+   "genres": [
+    "喜剧",
+    "剧情",
+    "擦边",
+    "恋爱"
+   ],
+   "tags": [],
+   "status": "confirmed",
+   "accent": "#49B9D4",
+   "score": null,
+   "note": "",
+   "poster": "assets/posters/33.jpg",
+   "op": {
+    "kind": "OP",
+    "song": "",
+    "artist": "",
+    "src": "assets/op/33.mp4",
+    "remote": "",
+    "embed": "",
+    "start": 0,
+    "duration": 91,
+    "resolution": 720
+   },
+   "synopsis": "高中生兼轻小说作家的和泉正宗，家里的妹妹纱雾是闭门不出的插画家——而他笔下的插画，正是妹妹画的。两人的「合作」不能公开，写作、截稿、与兄妹俩笨拙的相处，一起把这段关系往前推。一个写不出好结局，一个画不出自己的脸。",
+   "characters": [
+    {
+     "name": "和泉正宗",
+     "role": "主角 · 轻小说作家",
+     "desc": "高中出道，靠写作养家，最在意的就是妹妹。"
+    },
+    {
+     "name": "和泉纱雾",
+     "role": "女主角 · 插画家",
+     "desc": "笔名「埃罗芒阿老师」，重度社恐，只肯隔着门说话。"
+    },
+    {
+     "name": "山田妖精",
+     "role": "配角 · 作家",
+     "desc": "畅销轻小说家，任性又直球，把正宗当对手。"
+    },
+    {
+     "name": "千寿村征",
+     "role": "配角 · 作家",
+     "desc": "沉默寡言的才女作家，把正宗当作老师。"
+    }
+   ]
+  },
+  {
+   "id": "a34",
+   "order": 34,
+   "title": "堤亚穆帝国物语",
+   "titleJa": "ティアムーン帝国物語～断頭台から始まる、姫の転生逆転ストーリー～",
+   "titleEn": "Tearmoon Empire",
+   "year": 2023,
+   "studio": "SILVER LINK.",
+   "format": "TV 动画",
+   "genres": [
+    "喜剧",
+    "剧情",
+    "奇幻",
+    "恋爱"
+   ],
+   "tags": [],
+   "status": "confirmed",
+   "accent": "#D47849",
+   "score": null,
+   "note": "",
+   "poster": "assets/posters/34.jpg",
+   "op": {
+    "kind": "OP",
+    "song": "",
+    "artist": "",
+    "src": "assets/op/34.mp4",
+    "remote": "",
+    "embed": "",
+    "start": 0,
+    "duration": 90,
+    "resolution": 720
+   },
+   "synopsis": "被推上断头台的公主米雅睁开眼，发现自己回到了十二岁。为了避开那个结局，她开始「做好事」——开孤儿院、修路、拉拢未来会背叛她的人。可她越努力，周围人越把她当成深谋远虑的圣女，历史的走向反而更难预测。这一次，她要救的不只是自己。",
+   "characters": [
+    {
+     "name": "米雅·露娜·堤亚穆",
+     "role": "主角 · 公主",
+     "desc": "前世骄纵导致亡国，重生后为自保扮好人，结果意外造福全国。"
+    },
+    {
+     "name": "安妮",
+     "role": "配角 · 专属女仆",
+     "desc": "米雅最信任的人，冷静地收拾公主的每一个烂摊子。"
+    },
+    {
+     "name": "路德维希",
+     "role": "配角 · 近卫",
+     "desc": "帝国骑士，因米雅的「善政」而一点点改变对她的看法。"
+    }
+   ]
+  },
+  {
+   "id": "a35",
+   "order": 35,
+   "title": "葬送的芙莉莲",
+   "titleJa": "葬送のフリーレン",
+   "titleEn": "Frieren: Beyond Journey’s End",
+   "year": 2023,
+   "studio": "MADHOUSE",
+   "format": "TV 动画",
+   "genres": [
+    "冒险",
+    "剧情",
+    "奇幻"
+   ],
+   "tags": [],
+   "status": "confirmed",
+   "accent": "#49D449",
+   "score": null,
+   "note": "",
+   "poster": "assets/posters/35.jpg",
+   "op": {
+    "kind": "OP",
+    "song": "",
+    "artist": "",
+    "src": "assets/op/35.mp4",
+    "remote": "",
+    "embed": "",
+    "start": 0,
+    "duration": 91,
+    "resolution": 720
+   },
+   "synopsis": "勇者一行打倒魔王之后，精灵魔法使芙莉莲才意识到：对寿命漫长的她而言十年只是瞬间，对同伴却是大半生。五十年后她回到故地，人类已经老去。带着悔意，她收下新的弟子，重走那条路，去理解那些她曾以为来得及、其实早已错过的人。",
+   "characters": [
+    {
+     "name": "芙莉莲",
+     "role": "主角 · 精灵魔法使",
+     "desc": "千岁以上，魔力深不见底，收集奇怪的魔法，感情迟钝得可以。"
+    },
+    {
+     "name": "菲伦",
+     "role": "配角 · 弟子",
+     "desc": "海塔收养的战争孤儿，被芙莉莲带大，吐槽担当，魔法天赋惊人。"
+    },
+    {
+     "name": "修塔尔克",
+     "role": "配角 · 战士",
+     "desc": "艾泽的徒弟，胆小却力大无穷的斧战士。"
+    },
+    {
+     "name": "辛美尔",
+     "role": "配角 · 已故勇者",
+     "desc": "十年前讨伐魔王的勇者，芙莉莲迟来的理解与遗憾都指向他。"
+    }
+   ]
+  },
+  {
+   "id": "a36",
+   "order": 36,
+   "title": "女友成双",
+   "titleJa": "カノジョも彼女",
+   "titleEn": "Girlfriend, Girlfriend",
+   "year": 2021,
+   "studio": "Tezuka Productions",
+   "format": "TV 动画",
+   "genres": [
+    "喜剧",
+    "擦边",
+    "恋爱",
+    "日常"
+   ],
+   "tags": [],
+   "status": "confirmed",
+   "accent": "#8F49D4",
+   "score": null,
+   "note": "",
+   "poster": "assets/posters/36.jpg",
+   "op": {
+    "kind": "OP",
+    "song": "",
+    "artist": "",
+    "src": "assets/op/36.mp4",
+    "remote": "",
+    "embed": "",
+    "start": 0,
+    "duration": 90,
+    "resolution": 720
+   },
+   "synopsis": "高中生直也向心上人咲告白成功，转头又对另一个女孩渚心动。他没有隐瞒，而是选择坦白，并要求「两个人一起交往」。于是一场荒唐又认真的多重恋爱开始了——每个人都想不通，可每个人都认真地在过。规则是歪的，感情却是真的。",
+   "characters": [
+    {
+     "name": "向井直也",
+     "role": "主角 · 高中生",
+     "desc": "死心眼、行动力惊人，把「诚实地贪心」贯彻到底。"
+    },
+    {
+     "name": "佐木咲",
+     "role": "配角 · 女友",
+     "desc": "直也的青梅竹马，性格强势，却意外接受了这个提案。"
+    },
+    {
+     "name": "水濑渚",
+     "role": "配角 · 女友",
+     "desc": "内向努力的女孩，为了直也愿意接受一切。"
+    },
+    {
+     "name": "星崎理香",
+     "role": "配角 · 后辈",
+     "desc": "后来加入的第三位，执着又大胆。"
+    }
+   ]
+  },
+  {
+   "id": "a37",
+   "order": 37,
+   "title": "我心里危险的东西",
+   "titleJa": "僕の心のヤバイやつ",
+   "titleEn": "The Dangers in My Heart",
+   "year": 2023,
+   "studio": "Shin-Ei Animation",
+   "format": "TV 动画",
+   "genres": [
+    "喜剧",
+    "恋爱",
+    "日常"
+   ],
+   "tags": [],
+   "status": "confirmed",
+   "accent": "#D48F49",
+   "score": null,
+   "note": "",
+   "poster": "assets/posters/37.jpg",
+   "op": {
+    "kind": "OP",
+    "song": "",
+    "artist": "",
+    "src": "assets/op/37.mp4",
+    "remote": "",
+    "embed": "",
+    "start": 0,
+    "duration": 89,
+    "resolution": 720
+   },
+   "synopsis": "中二病少年市川京太郎，对班上的完美女生山田杏奈抱着一堆阴暗的想象。可真正接触后，他发现她只是个会在图书室偷吃零食、情绪写在脸上的怪人。敌意慢慢变成在意，两人在误会与靠近之间一寸寸缩短距离——青春期的喜欢，往往从「讨厌」开始。",
+   "characters": [
+    {
+     "name": "市川京太郎",
+     "role": "主角 · 中二少年",
+     "desc": "沉迷猎奇读物，自卑又敏感，慢慢学会为别人站出来。"
+    },
+    {
+     "name": "山田杏奈",
+     "role": "女主角 · 模特",
+     "desc": "高个子美少女，模特工作与吃零食两不误，迟钝又直接。"
+    },
+    {
+     "name": "关根萌子",
+     "role": "配角 · 山田的朋友",
+     "desc": "看穿一切的观察者，这段关系的助攻担当。"
+    }
+   ]
+  },
+  {
+   "id": "a38",
+   "order": 38,
+   "title": "家里蹲吸血姬的苦闷",
+   "titleJa": "ひきこまり吸血姫の悶々",
+   "titleEn": "The Vexations of a Shut-In Vampire Princess",
+   "year": 2023,
+   "studio": "project No.9",
+   "format": "TV 动画",
+   "genres": [
+    "动作",
+    "喜剧",
+    "奇幻"
+   ],
+   "tags": [],
+   "status": "confirmed",
+   "accent": "#D44949",
+   "score": null,
+   "note": "",
+   "poster": "assets/posters/38.jpg",
+   "op": {
+    "kind": "OP",
+    "song": "",
+    "artist": "",
+    "src": "assets/op/38.mp4",
+    "remote": "",
+    "embed": "",
+    "start": 0,
+    "duration": 92,
+    "resolution": 720
+   },
+   "synopsis": "名门吸血鬼的继承人可玛莉，其实是从没吸过血、战斗力为零的家里蹲。她被推上帝国将军之位，只好靠虚张声势、女仆的掩护和身边人的实力撑住场面。对外是恐怖的「杀戮之姬」，对内只想回房间躺着——名声越大，她越不敢说实话。",
+   "characters": [
+    {
+     "name": "可玛莉",
+     "role": "主角 · 吸血鬼将军",
+     "desc": "讨厌血、没有战斗力，却被迫扮演「帝国最强将军」。"
+    },
+    {
+     "name": "薇儿海兹",
+     "role": "配角 · 女仆",
+     "desc": "可玛莉的专属女仆，战力惊人，负责把谎言变成现实。"
+    },
+    {
+     "name": "萨库娜",
+     "role": "配角 · 部下",
+     "desc": "帝国的战士，对可玛莉忠心，也总被她拖累。"
+    }
+   ]
+  },
+  {
+   "id": "a39",
+   "order": 39,
+   "title": "关于我转生变成史莱姆这档事",
+   "titleJa": "転生したらスライムだった件",
+   "titleEn": "That Time I Got Reincarnated as a Slime",
+   "year": 2018,
+   "studio": "8-bit",
+   "format": "TV 动画",
+   "genres": [
+    "动作",
+    "冒险",
+    "喜剧",
+    "奇幻"
+   ],
+   "tags": [],
+   "status": "confirmed",
+   "accent": "#2FA1FA",
+   "score": null,
+   "note": "",
+   "poster": "assets/posters/39.jpg",
+   "op": {
+    "kind": "OP",
+    "song": "",
+    "artist": "",
+    "src": "assets/op/39.mp4",
+    "remote": "",
+    "embed": "",
+    "start": 0,
+    "duration": 90,
+    "resolution": 720
+   },
+   "synopsis": "被刺杀的中年上班族转生成洞窟里的一只史莱姆，获得「捕食者」与「大贤者」两项技能。他从给哥布林命名开始，收留狼、矮人、蜥蜴人，一步步建起多种族共存的魔国。他要做的不只是变强，而是让不同的种族愿意坐在同一张桌子前吃饭。",
+   "characters": [
+    {
+     "name": "利姆鲁·特恩佩斯特",
+     "role": "主角 · 史莱姆",
+     "desc": "原上班族三上悟，随和务实，靠解析与吞噬能力建国。"
+    },
+    {
+     "name": "大贤者",
+     "role": "配角 · 能力人格",
+     "desc": "利姆鲁体内的解析能力，冷静补足他所有的判断。"
+    },
+    {
+     "name": "红丸",
+     "role": "配角 · 大鬼族首领",
+     "desc": "被利姆鲁命名，忠诚骁勇，是魔国的军事核心。"
+    },
+    {
+     "name": "朱菜",
+     "role": "配角 · 巫女姬",
+     "desc": "红丸的妹妹，擅长料理与结界，撑起魔国的后勤。"
+    },
+    {
+     "name": "米莉姆",
+     "role": "配角 · 魔王",
+     "desc": "最古老的魔王之一，天真烂漫又强得离谱，把利姆鲁当朋友。"
+    }
+   ]
+  },
+  {
+   "id": "a40",
+   "order": 40,
+   "title": "败犬女主太多了",
+   "titleJa": "負けヒロインが多すぎる！",
+   "titleEn": "Makeine: Too Many Losing Heroines!",
+   "year": 2024,
+   "studio": "A-1 Pictures",
+   "format": "TV 动画",
+   "genres": [
+    "喜剧",
+    "恋爱",
+    "日常"
+   ],
+   "tags": [],
+   "status": "confirmed",
+   "accent": "#488FD6",
+   "score": null,
+   "note": "",
+   "poster": "assets/posters/40.jpg",
+   "op": {
+    "kind": "OP",
+    "song": "",
+    "artist": "",
+    "src": "assets/op/40.mp4",
+    "remote": "",
+    "embed": "",
+    "start": 0,
+    "duration": 89,
+    "resolution": 720
+   },
+   "synopsis": "转学生温水和彦撞见的，是一群刚在恋爱里输掉的女孩：被甩的青梅、被拒的学妹、放不下的姐姐。他成了她们的听众，也成了她们重新站起来的那根拐杖。可他自己那点心事，始终藏在最不起眼的角落——毕竟「败犬」这个词，从来不只属于她们。",
+   "characters": [
+    {
+     "name": "温水和彦",
+     "role": "主角 · 高二学生",
+     "desc": "阅读量惊人的旁观者，习惯退一步看人，意外成了败犬女主的收容所。"
+    },
+    {
+     "name": "八奈见杏菜",
+     "role": "女主角 · 败犬",
+     "desc": "青梅竹马被抢走的女孩，能吃、爱哭、不肯认输。"
+    },
+    {
+     "name": "烧盐柠檬",
+     "role": "配角 · 田径部",
+     "desc": "被拒的学妹，运动系，直来直往。"
+    },
+    {
+     "name": "小鞠知花",
+     "role": "配角 · 文艺部",
+     "desc": "内向的小说少女，社恐又固执。"
+    }
+   ]
+  },
+  {
+   "id": "a41",
+   "order": 41,
+   "title": "不时轻声地以俄语遮羞的邻座艾莉同学",
+   "titleJa": "時々ボソッとロシア語でデレる隣のアーリャさん",
+   "titleEn": "Alya Sometimes Hides Her Feelings in Russian",
+   "year": 2024,
+   "studio": "Doga Kobo",
+   "format": "TV 动画",
+   "genres": [
+    "喜剧",
+    "恋爱",
+    "日常"
+   ],
+   "tags": [],
+   "status": "confirmed",
+   "accent": "#D48F49",
+   "score": null,
+   "note": "",
+   "poster": "assets/posters/41.jpg",
+   "op": {
+    "kind": "OP",
+    "song": "",
+    "artist": "",
+    "src": "assets/op/41.mp4",
+    "remote": "",
+    "embed": "",
+    "start": 0,
+    "duration": 88,
+    "resolution": 720
+   },
+   "synopsis": "坐在久世政近旁边的，是银发混血美少女艾莉莎，成绩顶尖、脾气不小。她用俄语小声抱怨、告白、说真心话，以为没人听得懂——而政近其实听得一清二楚，只是装作没听到。两人就在这种单方面的「悄悄话」里越走越近，谁也没打算先把这层窗户纸捅破。",
+   "characters": [
+    {
+     "name": "艾莉莎·九条",
+     "role": "女主角 · 混血优等生",
+     "desc": "才貌双全，用俄语掩饰害羞，好强又可爱。"
+    },
+    {
+     "name": "久世政近",
+     "role": "男主角 · 同桌",
+     "desc": "日语英语都一般，俄语却听得懂；表面敷衍，其实很会照顾人。"
+    },
+    {
+     "name": "周防有希",
+     "role": "配角 · 妹妹",
+     "desc": "政近的妹妹，一口京都腔，爱看戏也爱撮合。"
+    },
+    {
+     "name": "玛丽亚·九条",
+     "role": "配角 · 姐姐",
+     "desc": "艾莉莎的姐姐，温柔天然。"
+    }
+   ]
+  },
+  {
+   "id": "a42",
+   "order": 42,
+   "title": "药屋少女的呢喃",
+   "titleJa": "薬屋のひとりごと",
+   "titleEn": "The Apothecary Diaries",
+   "year": 2023,
+   "studio": "OLM",
+   "format": "TV 动画",
+   "genres": [
+    "剧情",
+    "悬疑"
+   ],
+   "tags": [],
+   "status": "confirmed",
+   "accent": "#D44949",
+   "score": null,
+   "note": "",
+   "poster": "assets/posters/42.jpg",
+   "op": {
+    "kind": "OP",
+    "song": "",
+    "artist": "",
+    "src": "assets/op/42.mp4",
+    "remote": "",
+    "embed": "",
+    "start": 0,
+    "duration": 89,
+    "resolution": 720
+   },
+   "synopsis": "在花街长大的药师猫猫，被卖进后宫当宫女。她凭一味药识破皇子的怪病，从此被卷进宫廷里的谜团与权谋。宦官壬氏看中了她的脑子，把她一步步拖进深处——而她只想安静地试药、吐槽、离麻烦远一点，可惜麻烦总能认出她。",
+   "characters": [
+    {
+     "name": "猫猫",
+     "role": "主角 · 药师",
+     "desc": "花街出身，精通药理与毒物，理性毒舌，好奇心旺盛。"
+    },
+    {
+     "name": "壬氏",
+     "role": "男主角 · 宦官",
+     "desc": "后宫的管理者，美貌惊人，深藏心机，对猫猫格外执着。"
+    },
+    {
+     "name": "玉叶妃",
+     "role": "配角 · 妃子",
+     "desc": "受宠的妃子，猫猫最早的雇主。"
+    },
+    {
+     "name": "梨花妃",
+     "role": "配角 · 妃子",
+     "desc": "另一位妃子，与玉叶妃明争暗斗。"
+    }
+   ]
+  },
+  {
+   "id": "a43",
+   "order": 43,
+   "title": "打了三百年的史莱姆",
+   "titleJa": "スライム倒して300年、知らないうちにレベルMAXになってました",
+   "titleEn": "I've Been Killing Slimes for 300 Years and Maxed Out My Level",
+   "year": 2021,
+   "studio": "REVOROOT",
+   "format": "TV 动画",
+   "genres": [
+    "冒险",
+    "喜剧",
+    "奇幻",
+    "日常"
+   ],
+   "tags": [],
+   "status": "confirmed",
+   "accent": "#33A6EB",
+   "score": null,
+   "note": "",
+   "poster": "assets/posters/43.jpg",
+   "op": {
+    "kind": "OP",
+    "song": "",
+    "artist": "",
+    "src": "assets/op/43.mp4",
+    "remote": "",
+    "embed": "",
+    "start": 0,
+    "duration": 90,
+    "resolution": 720
+   },
+   "synopsis": "转生成为不老不死魔女的梓，为了打发时间打了三百年史莱姆，回过神已经是世界最强。她只想在高原上开间小屋、采药泡茶，可名声太大，勇者、魔王军、各国使者轮番找上门，悠闲生活总是开不了头。明明无敌，却连睡个懒觉都难。",
+   "characters": [
+    {
+     "name": "梓",
+     "role": "主角 · 不老魔女",
+     "desc": "转生者，实力早已溢出，仍把「悠闲生活」当唯一目标。"
+    },
+    {
+     "name": "莱卡",
+     "role": "配角 · 龙族少女",
+     "desc": "离家出走的龙，和梓同居，把世界最强当姐姐。"
+    },
+    {
+     "name": "哈尔卡拉",
+     "role": "配角 · 精灵",
+     "desc": "自称天才的精灵，常因自己的失误惹祸。"
+    },
+    {
+     "name": "法露法",
+     "role": "配角 · 史莱姆",
+     "desc": "由梓分出的史莱姆精灵，像妹妹一样黏人。"
+    }
+   ]
+  },
+  {
+   "id": "a44",
+   "order": 44,
+   "title": "我独自升级",
+   "titleJa": "俺だけレベルアップな件",
+   "titleEn": "Solo Leveling",
+   "year": 2024,
+   "studio": "A-1 Pictures",
+   "format": "TV 动画",
+   "genres": [
+    "动作",
+    "冒险",
+    "奇幻"
+   ],
+   "tags": [],
+   "status": "confirmed",
+   "accent": "#498FD4",
+   "score": null,
+   "note": "",
+   "poster": "assets/posters/44.jpg",
+   "op": {
+    "kind": "OP",
+    "song": "",
+    "artist": "",
+    "src": "assets/op/44.mp4",
+    "remote": "",
+    "embed": "",
+    "start": 0,
+    "duration": 89,
+    "resolution": 720
+   },
+   "synopsis": "世界各处出现连接异次元的门，猎人靠攻略地下城维生。被称为「人类最弱」的 E 级猎人成振宇在一次濒死中获得了「升级」的能力，从此可以像游戏角色一样无限变强。他从最底层开始一层层往上打，也一点点摸到系统背后的东西。",
+   "characters": [
+    {
+     "name": "成振宇",
+     "role": "主角 · E 级猎人",
+     "desc": "全猎人中最弱，获得系统之后可以无限升级。"
+    },
+    {
+     "name": "车海仁",
+     "role": "配角 · S 级猎人",
+     "desc": "韩国最强之一，对振宇另眼相看。"
+    },
+    {
+     "name": "刘辰浩",
+     "role": "配角 · 后辈",
+     "desc": "财阀继承人，死心塌地跟着振宇混。"
+    }
+   ]
+  },
+  {
+   "id": "a45",
+   "order": 45,
+   "title": "时光流逝饭菜依旧美味",
+   "titleJa": "日々は過ぎれど飯うまし",
+   "titleEn": "Food for the Soul",
+   "year": 2025,
+   "studio": "P.A.WORKS",
+   "format": "TV 动画",
+   "genres": [
+    "喜剧",
+    "日常"
+   ],
+   "tags": [],
+   "status": "confirmed",
+   "accent": "#D2EA72",
+   "score": null,
+   "note": "",
+   "poster": "assets/posters/45.jpg",
+   "op": {
+    "kind": "OP",
+    "song": "",
+    "artist": "",
+    "src": "assets/op/45.mp4",
+    "remote": "",
+    "embed": "",
+    "start": 0,
+    "duration": 89,
+    "resolution": 720
+   },
+   "synopsis": "五个刚升上大学的女孩子凑进同一个社团，围着厨房过日子。采买、下厨、吃饭、收拾，再把「今天吃什么」当成每天最重要的决定。季节换了，菜色跟着换；慢下来的生活里，做饭是唯一非要紧的事——也是她们确认「今天也过得不错」的方式。",
+   "characters": [
+    {
+     "name": "河合真子",
+     "role": "主角 · 大一新生",
+     "desc": "爱吃也擅长料理，性格内向，加入食文化研究社后生活开始变化。"
+    },
+    {
+     "name": "古馆久礼亚",
+     "role": "配角 · 社团大姐头",
+     "desc": "在老家食堂帮忙，可靠又会照顾人，偶尔也逞强。"
+    },
+    {
+     "name": "小川诗音",
+     "role": "配角 · 社长",
+     "desc": "真子的青梅竹马，开朗有行动力，做事从不计划。"
+    },
+    {
+     "name": "比嘉踯躅",
+     "role": "配角 · 社员",
+     "desc": "冷静又古怪的观察者，一遇突发状况就慌乱。"
+    },
+    {
+     "name": "星奈奈",
+     "role": "配角 · 社员",
+     "desc": "从拼图社转来，极度怕生，熟了之后判若两人。"
+    }
+   ]
+  },
+  {
+   "id": "a46",
+   "order": 46,
+   "title": "拉撒路",
+   "titleJa": "ラザロ",
+   "titleEn": "LAZARUS",
+   "year": 2025,
+   "studio": "MAPPA",
+   "format": "TV 动画",
+   "genres": [
+    "动作",
+    "科幻",
+    "惊悚"
+   ],
+   "tags": [],
+   "status": "confirmed",
+   "accent": "#D7A355",
+   "score": null,
+   "note": "",
+   "poster": "assets/posters/46.jpg",
+   "op": {
+    "kind": "OP",
+    "song": "",
+    "artist": "",
+    "src": "assets/op/46.mp4",
+    "remote": "",
+    "embed": "",
+    "start": 0,
+    "duration": 89,
+    "resolution": 720
+   },
+   "synopsis": "2052 年，奇迹镇痛剂「哈普那」让世界再也没有痛苦——三年后，它开始杀人。五名特工组成「LAZARUS」，要在三十天内找到消失的开发者斯金纳博士。追查的路上，他们要穿过一个被「无痛」麻痹了三十年的世界，也慢慢发现这场灾难从设计之初就是一场审判。",
+   "characters": [
+    {
+     "name": "阿克塞尔",
+     "role": "主角 · 特工",
+     "desc": "巴西人，跑酷高手，多次越狱的惯犯，为自由接下任务。"
+    },
+    {
+     "name": "道格",
+     "role": "配角 · 战术指挥",
+     "desc": "尼日利亚人，团队的头脑，曾把斯金纳当偶像。"
+    },
+    {
+     "name": "克莉丝",
+     "role": "配角 · 枪械专家",
+     "desc": "俄罗斯人，开朗直率的御姐，酒与枪都不离手。"
+    },
+    {
+     "name": "艾蕾娜",
+     "role": "配角 · 黑客",
+     "desc": "15 岁的天才黑客，代号「MAD SCREAMER」，不擅长与人相处。"
+    },
+    {
+     "name": "斯金纳博士",
+     "role": "核心 · 反派",
+     "desc": "三座诺贝尔奖的神经学家，哈普那的发明者，如今是世界的敌人。"
+    }
+   ]
+  },
+  {
+   "id": "a47",
+   "order": 47,
+   "title": "舞冰的祈愿",
+   "titleJa": "メダリスト",
+   "titleEn": "Medalist",
+   "year": 2025,
+   "studio": "ENGI",
+   "format": "TV 动画",
+   "genres": [
+    "剧情",
+    "心理",
+    "运动"
+   ],
+   "tags": [],
+   "status": "confirmed",
+   "accent": "#6ADAFB",
+   "score": null,
+   "note": "",
+   "poster": "assets/posters/47.jpg",
+   "op": {
+    "kind": "OP",
+    "song": "",
+    "artist": "",
+    "src": "assets/op/47.mp4",
+    "remote": "",
+    "embed": "",
+    "start": 0,
+    "duration": 90,
+    "resolution": 720
+   },
+   "synopsis": "小学五年级的结束祈第一次踏上冰面就被吸引，遇上无处可去的前选手明浦路司。一个想要金牌，一个想留在冰上。天赋、执念和身体条件都不站在她这边，两人还是从零开始，一路从地方赛场挤向世界级的花样滑冰。摔倒是日常，站起来才是技术。",
+   "characters": [
+    {
+     "name": "结束祈",
+     "role": "主角 · 小学生选手",
+     "desc": "倔强、不服输，被同学排挤却从不让步，目标是奥运金牌。"
+    },
+    {
+     "name": "明浦路司",
+     "role": "男主角 · 教练",
+     "desc": "曾有选手梦的冰上舞者，把自己的遗憾押在这个学生身上。"
+    },
+    {
+     "name": "狼嵜光",
+     "role": "配角 · 天才选手",
+     "desc": "同龄却已站在顶端的天才少女，是祈必须越过去的那道墙。"
+    }
+   ]
+  },
+  {
+   "id": "a48",
+   "order": 48,
+   "title": "月刊少女野崎君",
+   "titleJa": "月刊少女野崎くん",
+   "titleEn": "Monthly Girls' Nozaki-kun",
+   "year": 2014,
+   "studio": "Doga Kobo",
+   "format": "TV 动画",
+   "genres": [
+    "喜剧",
+    "恋爱",
+    "日常"
+   ],
+   "tags": [],
+   "status": "confirmed",
+   "accent": "#FB9B6A",
+   "score": null,
+   "note": "",
+   "poster": "assets/posters/48.jpg",
+   "op": {
+    "kind": "主题曲 MV · 去水印",
+    "song": "",
+    "artist": "",
+    "src": "assets/op/48.mp4",
+    "remote": "",
+    "embed": "",
+    "start": 0,
+    "duration": 95,
+    "resolution": 720,
+    "note": "已换成去水印的 MV 片源，截取正片段落（约 95 秒）。"
+   },
+   "synopsis": "女高中生佐仓千代鼓起勇气告白，得到的回答是「要不要来当我的漫画助手？」原来她喜欢的人，是画少女漫画的糙汉野崎梅太郎。漫画家们的恋爱全在错误的方向上狂奔：取材、截稿、误解，一个都没落下。她画的每一笔都在告白，他每一格都在取材。",
+   "characters": [
+    {
+     "name": "野崎梅太郎",
+     "role": "主角 · 少女漫画家",
+     "desc": "身高体壮的男高中生，笔名梦野咲子，把身边的一切都当素材。"
+    },
+    {
+     "name": "佐仓千代",
+     "role": "女主角 · 助手",
+     "desc": "暗恋野崎的少女，画技出色，吐槽与涂黑都是她的活。"
+    },
+    {
+     "name": "御子柴实琴",
+     "role": "配角 · 助手",
+     "desc": "负责「女主角」的作画，嘴上嫌弃，画起来比谁都认真。"
+    },
+    {
+     "name": "濑尾结月",
+     "role": "配角 · 歌手",
+     "desc": "野崎的中学同学，歌声扰人却毫无自觉。"
+    }
+   ]
+  },
+  {
+   "id": "a49",
+   "order": 49,
+   "title": "魔女与使魔",
+   "titleJa": "ウィッチウォッチ",
+   "titleEn": "WITCH WATCH",
+   "year": 2025,
+   "studio": "Bibury Animation Studios",
+   "format": "TV 动画",
+   "genres": [
+    "喜剧",
+    "剧情",
+    "奇幻",
+    "恋爱"
+   ],
+   "tags": [],
+   "status": "confirmed",
+   "accent": "#E38282",
+   "score": null,
+   "note": "",
+   "poster": "assets/posters/49.jpg",
+   "op": {
+    "kind": "OP",
+    "song": "",
+    "artist": "",
+    "src": "assets/op/49.mp4",
+    "remote": "",
+    "embed": "",
+    "start": 0,
+    "duration": 90,
+    "resolution": 720
+   },
+   "synopsis": "鬼族少年乙木守仁被家里安排去当青梅竹马若月妮可的使魔。妮可立志成为独当一面的魔女，法术却常常打偏；守仁嘴上抱怨，动手比谁都快。两人的同居生活每天都在爆炸边缘，感情也一样——一个用魔法闯祸，一个用拳头收场。",
+   "characters": [
+    {
+     "name": "若月妮可",
+     "role": "主角 · 见习魔女",
+     "desc": "为了成为独当一面的魔女搬到东京，法术常常打偏。"
+    },
+    {
+     "name": "乙木守仁",
+     "role": "男主角 · 使魔",
+     "desc": "鬼族后代，被迫当妮可的使魔，嘴上抱怨，动手比谁都快。"
+    },
+    {
+     "name": "风祭监志",
+     "role": "配角 · 天狗",
+     "desc": "妮可的青梅竹马之一，风属性，热血又爱逞强。"
+    }
+   ]
+  },
+  {
+   "id": "a50",
+   "order": 50,
+   "title": "沉默魔女的秘密",
+   "titleJa": "サイレント・ウィッチ 沈黙の魔女の隠しごと",
+   "titleEn": "Secrets of the Silent Witch",
+   "year": 2025,
+   "studio": "Studio Gokumi",
+   "format": "TV 动画",
+   "genres": [
+    "剧情",
+    "奇幻"
+   ],
+   "tags": [],
+   "status": "confirmed",
+   "accent": "#49A6D4",
+   "score": null,
+   "note": "",
+   "poster": "assets/posters/50.jpg",
+   "op": {
+    "kind": "OP",
+    "song": "",
+    "artist": "",
+    "src": "assets/op/50.mp4",
+    "remote": "",
+    "embed": "",
+    "start": 0,
+    "duration": 95,
+    "resolution": 720
+   },
+   "synopsis": "里迪尔王国七贤者之一的「沉默魔女」莫妮卡，是史上第一个无咏唱施法者。她发明这招，只因为太怕在人前开口。如今她被派去潜入贵族学园，暗中保护第二王子——一个听到陌生人说话就会晕的魔女，要在满是人的地方活下去，还得装作普通学生。",
+   "characters": [
+    {
+     "name": "莫妮卡·埃瓦雷特",
+     "role": "主角 · 沉默魔女",
+     "desc": "16 岁的七贤者，天才却极度社恐，听见陌生人说话就会晕。"
+    },
+    {
+     "name": "费利克斯·里迪尔",
+     "role": "配角 · 第二王子",
+     "desc": "学园学生会长，温文尔雅的王子，也是被暗杀的目标。"
+    },
+    {
+     "name": "尼禄",
+     "role": "配角 · 使魔",
+     "desc": "黑猫模样的使魔，能说人话，专门负责安抚莫妮卡。"
+    },
+    {
+     "name": "路易斯·米勒",
+     "role": "配角 · 结界魔术师",
+     "desc": "同为七贤者，把最麻烦的任务丢给莫妮卡的同僚。"
+    }
+   ]
+  },
+  {
+   "id": "a51",
+   "order": 51,
+   "title": "超时空辉夜姬",
+   "titleJa": "超時空カグヤ姫",
+   "titleEn": "Chou Jikuu Kaguya-hime",
+   "year": 2026,
+   "studio": "",
+   "format": "剧场版",
+   "genres": [
+    "奇幻",
+    "科幻"
+   ],
+   "tags": [],
+   "status": "confirmed",
+   "accent": "#D449D4",
+   "score": null,
+   "note": "",
+   "poster": "assets/posters/51.jpg",
+   "op": {
+    "kind": "主题曲 MV",
+    "song": "",
+    "artist": "",
+    "src": "assets/op/51.mp4",
+    "remote": "",
+    "embed": "",
+    "start": 0,
+    "duration": 74,
+    "resolution": 720,
+    "note": "用户提供的 1080p 动画片段，整段约 74 秒，转为 720p。"
+   },
+   "synopsis": "东京高中生酒寄彩叶在回家的路上捡到一个婴儿，转眼他就长成了同龄少女，自称辉夜姬。两人在虚拟世界「月读」里开直播，一个写歌，一个唱歌，靠才华把直播间顶到了顶端。日子刚要变好，月球那边伸出手，要把她接回去。",
+   "characters": [
+    {
+     "name": "酒寄彩叶",
+     "role": "主角 · 高中生",
+     "desc": "打工与学业两头烧的 17 岁少女，在「月读」里写歌赚零钱。"
+    },
+    {
+     "name": "辉夜",
+     "role": "主角 · 谜之少女",
+     "desc": "从电线杆里诞生的少女，任性又耀眼，一开口就能抓住整个直播间。"
+    },
+    {
+     "name": "月见八千代",
+     "role": "配角 · 人气主播",
+     "desc": "「月读」的管理者，彩叶最仰慕的直播主。"
+    }
+   ],
+   "mvs": [
+    {
+     "id": "51-1",
+     "title": "Remember",
+     "group": "剧中歌",
+     "src": "assets/mv/51_1.mp4",
+     "duration": 234,
+     "resolution": 720
+    },
+    {
+     "id": "51-2",
+     "title": "星降る海",
+     "group": "剧中歌",
+     "src": "assets/mv/51_2.mp4",
+     "duration": 142,
+     "resolution": 720
+    },
+    {
+     "id": "51-3",
+     "title": "ワールドイズマイン + Ex-Otogibanashi",
+     "group": "剧中 Live",
+     "src": "assets/mv/51_3.mp4",
+     "duration": 212,
+     "resolution": 720
+    },
+    {
+     "id": "51-4",
+     "title": "瞬間、シンフォニー",
+     "group": "剧中歌",
+     "src": "assets/mv/51_4.mp4",
+     "duration": 263,
+     "resolution": 720
+    },
+    {
+     "id": "51-5",
+     "title": "Reply",
+     "group": "剧中歌",
+     "src": "assets/mv/51_5.mp4",
+     "duration": 269,
+     "resolution": 720
+    }
+   ]
+  },
+  {
+   "id": "a52",
+   "order": 52,
+   "title": "破碎的世界与无法唱歌的未来",
+   "titleJa": "プロジェクトセカイ 壊れたセカイと歌えないミク",
+   "titleEn": "COLORFUL STAGE! The Movie: A Miku Who Can't Sing",
+   "year": 2025,
+   "studio": "P.A.WORKS",
+   "format": "剧场版",
+   "genres": [
+    "剧情",
+    "音乐"
+   ],
+   "tags": [],
+   "status": "confirmed",
+   "accent": "#498FD4",
+   "score": null,
+   "note": "",
+   "poster": "assets/posters/52.jpg",
+   "op": {
+    "kind": "主题曲 MV",
+    "song": "",
+    "artist": "",
+    "src": "assets/op/52.mp4",
+    "remote": "",
+    "embed": "",
+    "start": 0,
+    "duration": 95,
+    "resolution": 720
+   },
+   "synopsis": "在「世界」里，音乐消失了，初音未来也唱不出声。星乃一歌与 Leo/need 的伙伴循着一段残响走进崩坏的 Sekai，一边找回各自丢掉的东西，一边想办法把歌还回去。要救的不只是虚拟歌手，还有那个不敢开口的自己。",
+   "characters": [
+    {
+     "name": "星乃一歌",
+     "role": "主角 · Leo/need 主唱",
+     "desc": "不擅长表达，靠歌声说话的高中生。"
+    },
+    {
+     "name": "天马咲希",
+     "role": "配角 · 键盘",
+     "desc": "元气担当，把分散的伙伴一个个重新拉在一起。"
+    },
+    {
+     "name": "望月穗波",
+     "role": "配角 · 鼓",
+     "desc": "温柔可靠，是队伍的支点。"
+    },
+    {
+     "name": "日野森志步",
+     "role": "配角 · 贝斯",
+     "desc": "寡言的实力派，用最低的音撑住整首歌。"
+    },
+    {
+     "name": "初音未来",
+     "role": "核心 · 虚拟歌手",
+     "desc": "存在于「世界」的歌声，却因为世界崩坏而失去声音。"
+    }
+   ],
+   "mvs": [
+    {
+     "id": "52-1",
+     "title": "SToRY",
+     "group": "Leo/need",
+     "src": "assets/mv/52_1.mp4",
+     "duration": 111,
+     "resolution": 720
+    },
+    {
+     "id": "52-2",
+     "title": "FUN!!",
+     "group": "MORE MORE JUMP!",
+     "src": "assets/mv/52_2.mp4",
+     "duration": 91,
+     "resolution": 720
+    },
+    {
+     "id": "52-3",
+     "title": "ファイアダンス",
+     "group": "Vivid BAD SQUAD",
+     "src": "assets/mv/52_3.mp4",
+     "duration": 85,
+     "resolution": 720
+    },
+    {
+     "id": "52-4",
+     "title": "スマイル・シンフォニー",
+     "group": "Wonderlands×Showtime",
+     "src": "assets/mv/52_4.mp4",
+     "duration": 90,
+     "resolution": 720
+    },
+    {
+     "id": "52-5",
+     "title": "そこに在る、光",
+     "group": "25时、Nightcord见",
+     "src": "assets/mv/52_5.mp4",
+     "duration": 97,
+     "resolution": 720
+    }
+   ]
+  },
+  {
+   "id": "a53",
+   "order": 53,
+   "title": "与你相恋到生命尽头",
+   "titleJa": "きみが死ぬまで恋をしたい",
+   "titleEn": "I Want to Love You Till Your Dying Day",
+   "year": 2026,
+   "studio": "ROLL2",
+   "format": "TV 动画",
+   "genres": [
+    "百合",
+    "剧情",
+    "奇幻",
+    "恋爱"
+   ],
+   "tags": [],
+   "status": "confirmed",
+   "accent": "#6AB4FB",
+   "score": null,
+   "note": "OP 为 ReoNa 演唱的《Amore》，取自 2026 年 TV 动画；经 BV1bqMh6ZER5 核对确认。",
+   "poster": "assets/posters/53.jpg",
+   "op": {
+    "kind": "OP",
+    "song": "Amore",
+    "artist": "ReoNa",
+    "src": "assets/op/53.mp4",
+    "remote": "",
+    "embed": "",
+    "start": 0,
+    "duration": 95,
+    "resolution": 720
+   },
+   "synopsis": "这是一个人人天生拥有「魔法」的世界。在兼作国家战用魔术武器育成机关的孤儿院里，失去家人的孩子被培养成战争的工具，死亡对他们而言如同家常便饭，连悲伤都不被允许。14 岁的席娜对室友的战死早已麻木，直到某个夜晚，她遇见浑身是血、凭空出现的神秘少女美美——美美次日转入她的班级，传闻她是学校的秘密武器。两人的相遇，一点点撬开了席娜封闭的内心。在朝不保夕的战火中，少女们相互扶持，在废墟般的日常里守望相助，也紧紧抓住了那份笨拙而珍贵的爱。",
+   "characters": [
+    {
+     "name": "杜滋琪·席娜",
+     "role": "主角 · 战争孤儿院少女",
+     "desc": "14 岁，在育成机关中长大，对同伴的死亡习以为常、内心麻木，直到遇见美美才重新找回情感的波动。"
+    },
+    {
+     "name": "卡嘉莉·美美",
+     "role": "主角 · 神秘转学生",
+     "desc": "浑身是血突然出现在席娜面前的少女，次日转入同一班级，被传为学校的秘密武器。"
+    },
+    {
+     "name": "黎吉·星兰",
+     "role": "配角 · 席娜的同学",
+     "desc": "与亚里是情侣，在残酷的校园生活中与席娜等人相互扶持。"
+    },
+    {
+     "name": "莫德·亚里",
+     "role": "配角 · 席娜的同学",
+     "desc": "性格温和，与星兰相恋，是少女们之间难得的温暖来源。"
+    }
+   ]
+  }
+ ]
+}

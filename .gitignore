@@ -1,0 +1,30 @@
+# 备份文件
+*.bak*
+
+# 部署与临时工作目录
+deploy/
+_tmp/
+_geo/
+_edge_verify/
+
+# 截图旧目录（已迁移到 docs/screenshots/）
+.screenshots/
+
+# Python 缓存
+__pycache__/
+
+# 本地工具与临时脚本
+tools/
+
+# 日志
+*.log
+
+# 操作系统 / 编辑器生成文件
+.DS_Store
+
+# 依赖目录（本项目当前无依赖，保留以防误加）
+node_modules/
+
+# 原始素材目录（即便本仓库当前不存在，也显式忽略，防止误提交第三方版权素材）
+AnimeCollection/
+BV1HLz9BJEgi_dl/
